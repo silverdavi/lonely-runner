@@ -1,8 +1,12 @@
 # Mathematical statements and proof overview
 
-Let $n \ge 1$, $V = \{v_1, \dots, v_n\} \subset \mathbb{Z}_{>0}$ be a set of $n$ distinct positive integer speeds, $\|x\| = \min_{z \in \mathbb{Z}} |x - z|$, and
-$$\mathrm{ML}(V) = \max_{t \in \mathbb{R}} \min_{v \in V} \|t v\|.$$
-The lonely runner conjecture $\mathrm{LRC}(n)$ asserts $\mathrm{ML}(V) \ge 1/(n+1)$ for all $n$-element sets $V \subset \mathbb{Z}_{>0}$. A set $V$ is *tight* if $\mathrm{ML}(V) = 1/(n+1)$.
+Let $n \ge 1$ and let $V = \{v_1, \dots, v_n\}$ be a set of $n$ distinct positive integer speeds. Write $\lVert x \rVert$ for the distance from $x \in \mathbb{R}$ to the nearest integer, and define
+
+```math
+\mathrm{ML}(V) = \max_{t \in \mathbb{R}} \min_{v \in V} \lVert t v \rVert, \qquad \lVert x \rVert = \min_{z \in \mathbb{Z}} \lvert x - z \rvert.
+```
+
+The lonely runner conjecture $\mathrm{LRC}(n)$ asserts $\mathrm{ML}(V) \ge 1/(n+1)$ for every $n$-element set $V$ of positive integers. A set $V$ is *tight* if $\mathrm{ML}(V) = 1/(n+1)$.
 
 ## 1. Small cases ($n \le 4$) in Lean 4
 
@@ -26,7 +30,7 @@ Suppose $v = (v_1, \dots, v_K)$ is a primitive counterexample ($\gcd(v_1, \dots,
 \log D_{16} + \sum_{q \in P_{16}} \log q = 487.827736939\dots > 487.82, \qquad \log D_{17} + \sum_{q \in P_{17}} \log q = 561.989374310\dots > 561.98.
 ```
 
-## 3. General-$n$ theorems
+## 3. Theorems for every $n$
 
 ### Theorem A (prime-reflection bounded-speed theorem; Lean 4 core in `BoundedLRC.lean`)
 For every $n \ge 1$ and every prime $q$ with $(3n + 4)/2 \le q \le 2n + 1$, every $n$-subset $V \subseteq \{1, \dots, q - 1\}$ satisfies $\mathrm{ML}(V) \ge 1/(n+1)$. Consequently, $\mathrm{LRC}(n)$ holds whenever $\max V \le 1.9n$ for all $n \ge 1$, and no non-trivial subset of $\{1, \dots, q-1\}$ is tight for primes $q \in [(3n+2)/2, 2n+1]$.
