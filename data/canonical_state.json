@@ -4,7 +4,7 @@
   "repository_url": "https://github.com/silverdavi/lonely-runner",
   "palomar_repository_url": "https://github.com/silverdavi/lonely-runner-palomar",
   "zenodo_concept_doi": "10.5281/zenodo.24641893",
-  "zenodo_version_doi": "10.5281/zenodo.24641894",
+  "zenodo_version_doi": "10.5281/zenodo.24662550",
   "convention": {
     "definition": "LRC(k) denotes k nonzero positive integer speeds (k + 1 total runners including the stationary runner 0).",
     "examples": {
