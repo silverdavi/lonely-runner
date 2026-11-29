@@ -15,14 +15,16 @@ Suppose $v = (v_1, \dots, v_K)$ is a primitive counterexample ($\gcd(v_1, \dots,
 1. **Product upper bound:** $\log \prod_{i=1}^K v_i < B_K$, obtained from Korkine–Zolotarev reduced flag bases (`FlagGeometry.lean`), relation-space cell classification, kernel-torus emptiness certificates, subspace rounding (`TorusPoints.lean`, `NearestPlane.lean`), and staged `PB`-to-`PD` and $R^{++}$ closure (`StagedBounds.lean`, `RppBound.lean`).
    - At $K = 16$: $B_{16} = 487.82$ (scenario bound $468.663097$).
    - At $K = 17$: $B_{17} = 561.98$ (scenario bound $551.074377$).
-2. **Forced prime-power divisor:** $D_K \mid \prod_{i=1}^K v_i$, combining unconditional $\operatorname{lcm}(2, \dots, K+1) \mid \prod v_i$ with hypothesis-free leafless $2$-adic and $3$-adic lifting trees:
+2. **Forced prime-power divisor:** $D_K \mid \prod_{i=1}^K v_i$, combining unconditional $\mathrm{lcm}(2, \dots, K+1) \mid \prod v_i$ with hypothesis-free leafless $2$-adic and $3$-adic lifting trees:
    - $D_{16} = 2^7 \cdot 3^4 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 882{,}161{,}280$.
    - $D_{17} = 2^8 \cdot 3^4 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 1{,}764{,}322{,}560$.
 3. **Prime divisibility gates:** $q \mid \prod_{i=1}^K v_i$ for every prime $q \in P_K$ via exhaustive level-1 modular cover enumeration and dyadic lifting or weighted-shift closure (`ProductionRoutes.lean`), discharging tight orbits above $Q_0(K)$ ($Q_0(16) = 257$ via the $\mathbb{F}_{17}$ polynomial method in `Lemma11.lean`; $Q_0(17) = 336$ via the interval model and prime-power CRT in `Tight.lean`).
-   - At $K = 16$: $P_{16} = \{q \text{ prime} : 257 \le q \le 733\}$ (76 primes, all 76 certified; `numeric16_prod` in `ProductionNumerics.lean`), giving
-     $$\log D_{16} + \sum_{q \in P_{16}} \log q = 487.827736939\dots > 487.82.$$
-   - At $K = 17$: $P_{17} = \{31, 53, 71\} \cup \{q \text{ prime} : 173 \le q \le 719,\; q \ne 181\}$ (91 primes; `numeric17_prod` in `ProductionNumerics.lean`), giving
-     $$\log D_{17} + \sum_{q \in P_{17}} \log q = 561.989374310\dots > 561.98.$$
+   - At $K = 16$: $P_{16} = \{q \text{ prime} : 257 \le q \le 733\}$ (76 primes, all 76 certified; `numeric16_prod` in `ProductionNumerics.lean`).
+   - At $K = 17$: $P_{17} = \{31, 53, 71\} \cup \{q \text{ prime} : 173 \le q \le 719,\; q \ne 181\}$ (91 primes; `numeric17_prod` in `ProductionNumerics.lean`).
+
+```math
+\log D_{16} + \sum_{q \in P_{16}} \log q = 487.827736939\dots > 487.82, \qquad \log D_{17} + \sum_{q \in P_{17}} \log q = 561.989374310\dots > 561.98.
+```
 
 ## 3. General-$n$ theorems
 

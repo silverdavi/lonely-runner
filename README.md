@@ -14,13 +14,22 @@
 
 Computer-assisted proofs, open prime-gate cover certificates, standalone dual-implementation verifiers, and a 42-file Lean 4 + Mathlib formalization proving the lonely runner conjecture for up to **18 runners** ($1 \le k \le 17$ distinct positive integer speeds), alongside five families of theorems valid for all $n$.
 
-**Convention.** $\mathrm{LRC}(k)$ denotes $k$ distinct positive integer speeds ($k + 1$ total runners on a unit circular track, including the stationary runner at speed $0$): for all distinct $v_1, \dots, v_k \in \mathbb{Z}_{>0}$, there exists $t \in \mathbb{R}$ such that $\|t v_i\| \ge 1/(k+1)$ for every $i$, where $\|x\| = \min_{z \in \mathbb{Z}} |x - z|$. Under this indexing, $k = 16$ is 17 runners and $k = 17$ is 18 runners.
+**Convention.** $\mathrm{LRC}(k)$ denotes $k$ distinct positive integer speeds ($k + 1$ total runners on a unit circular track, including the stationary runner at speed $0$): for all distinct $v_1, \dots, v_k \in \mathbb{Z}_{>0}$, there exists $t \in \mathbb{R}$ such that $\lVert t v_i \rVert \ge 1/(k+1)$ for every $i$, where $\lVert x \rVert = \min_{z \in \mathbb{Z}} \lvert x - z \rvert$. Under this indexing, $k = 16$ is 17 runners and $k = 17$ is 18 runners.
 
-<p align="center">
-  <img src="./figures/f1_lonely_runner.png" width="94%" alt="Lonely runner geometry on the unit circle for speeds {1, 2, 3}" />
-  <br />
-  <sub><b>Figure 1.</b> Four runners ($k = 3$, speeds $\{1, 2, 3\}$ plus the stationary runner $0$): at $t = 1/4$ and $t = 3/4$ every moving runner lies outside the forbidden arc $(-1/4, 1/4) \bmod 1$, achieving simultaneous distance $1/4$ from the origin.</sub>
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="48%" valign="top">
+      <img src="./figures/f1_lonely_runner.png" width="100%" alt="Lonely runner geometry on the unit circle for speeds {1, 2, 3}" />
+      <br />
+      <sub><b>Figure 1.</b> Four runners (<i>k</i> = 3, speeds {1, 2, 3} plus stationary runner 0): at <i>t</i> = 1/4 and <i>t</i> = 3/4 every moving runner lies outside the forbidden arc (&minus;1/4, 1/4) mod 1, achieving simultaneous distance 1/4.</sub>
+    </td>
+    <td align="center" width="52%" valign="top">
+      <img src="./figures/f2_prime_trick.png" width="100%" alt="Product bound progression and prime-sieve closure at k = 17 and k = 16" />
+      <br />
+      <sub><b>Figure 2.</b> Successive product-bound reductions lower the log-product ceiling to 561.98 at <i>K</i> = 17 (<b>a</b>, 91 primes) and 487.82 at <i>K</i> = 16 (<b>b</b>, 76 primes), dropping the heaviest top primes until log <i>D<sub>K</sub></i> + &Sigma; log <i>q</i> crosses the ceiling.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -34,8 +43,8 @@ Computer-assisted proofs, open prime-gate cover certificates, standalone dual-im
 | **$k = 17$** | **18** | Lowered bound $B_{17} = 561.98$ (scenario $551.0744$), divisor $D_2 = 1{,}764{,}322{,}560$, **91** primes $\{31,53,71\} \cup ([173,719]\setminus\{181\})$ ($\log D_2 + \sum \log q = 561.9894$, `39,200` core-hours) | Dual-tester replay (`data/k17_primes.tsv`) + Lean 4 (`LRC17/`) |
 | **Bounded speeds** | All $n$ | Prime reflection on $\{1, \dots, q-1\}$ for $(3n+4)/2 \le q \le 2n+1$, giving $\max V \le 1.9n \implies \mathrm{LRC}(n)$ for all $n \ge 1$ | Prime core in Lean 4 (`BoundedLRC.lean`) + prime-gap derivation |
 | **Single deletion (Zhang Q8.4)** | All $n$ | Exact upper-half formula $\mathrm{ML}([n]\setminus\{r\}) = 1/r$ ($n/2 < r \le n$) and $\mathrm{ML}([n]\setminus\{r\}) > 1/n$ for all $n \ge 3$, $1 \le r \le n-1$ | Pure Lean 4 kernel (`GeneralN/DeletionLRC.lean`; `0 sorry`) |
-| **Arbitrary 2-modifications** | All $n$ | Every $n$-set $V \subset \mathbb{Z}_{>0}$ with $\|V \cap [n]\| \ge n - 2$ satisfies $\mathrm{LRC}(n)$ ($\|V \setminus [n]\| \ge 3$ for any counterexample) | Complete analytic and finite-case proof ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
-| **Tight 2-modifications** | All $n \ge 3$ | $\max V < (1.51\log(n+1) + 52)(n+1) = O(n\log n)$ (Zhang Q8.2 for $\|R\|=2$); full classification for $p \le n/2$ and all pairs up to $n = 510{,}509$ | Complete proof + exact enumeration ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
+| **Arbitrary 2-modifications** | All $n$ | Every $n$-set $V \subset \mathbb{Z}_{>0}$ with $\lvert V \cap [n] \rvert \ge n - 2$ satisfies $\mathrm{LRC}(n)$ ($\lvert V \setminus [n] \rvert \ge 3$ for any counterexample) | Complete analytic and finite-case proof ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
+| **Tight 2-modifications** | All $n \ge 3$ | $\max V < (1.51\log(n+1) + 52)(n+1) = O(n\log n)$ (Zhang Q8.2 for $\lvert R \rvert = 2$); full classification for $p \le n/2$ and all pairs up to $n = 510{,}509$ | Complete proof + exact enumeration ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
 | **Three doubling chains** | All $n$ | Partition into $\le 3$ chains $\{a_i 2^j\}$ gives $\mathrm{ML}(V) \ge 1/(n+1)$; $c \ge 3$ chains give $\mathrm{ML}(V) > 1/(n + c - 15/8)$ | Complete proof ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
 
 ---
@@ -44,17 +53,17 @@ Computer-assisted proofs, open prime-gate cover certificates, standalone dual-im
 
 Assume $\mathrm{LRC}(m)$ for all $m < K$ and let $v = (v_1, \dots, v_K)$ be a primitive counterexample to $\mathrm{LRC}(K)$. A counterexample is ruled out once known divisors of $\prod_{i=1}^K v_i$ exceed an a priori upper bound on $\log \prod_{i=1}^K v_i$:
 
-1. **Six product-bound refinements.** Starting from Allikvere's geometry-of-numbers flag bound ($587.25$ at $K = 16$; $686.60$ at $K = 17$), relation-space covolume sharpening, low-rank cell classification, Theorem K kernel-torus LP certificates, prefix gcd rounding (Theorems P and P1), multi-step flag bounds, and non-circular staged closure (`Lemma PB` + `Lemma R++`) lower the log-product ceiling by $99.43$ nats at $K = 16$ and $124.62$ nats at $K = 17$:
-   $$\log \prod_{i=1}^{16} v_i < 487.82 \quad (\text{scenario } 468.6631), \qquad \log \prod_{i=1}^{17} v_i < 561.98 \quad (\text{scenario } 551.0744).$$
-2. **Forced prime-power divisors.** Unconditional divisibility $\operatorname{lcm}(2, \dots, K+1) \mid \prod v_i$ combined with leafless $2$-adic and $3$-adic lifting trees forces $D_{16} = 2^7 \cdot 3^4 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 882{,}161{,}280$ at $K = 16$ and $D_{17} = 2 D_{16} = 1{,}764{,}322{,}560$ at $K = 17$.
-3. **Weighted-gain search (`sbdd4`) and prime divisibility gates.** The `sbdd4` branch-and-bound engine orders residue classes by marginal arc-coverage gain and prunes subtrees via an exact Lagrangian prefix cap, visiting **21 to 49 times fewer search nodes** than `sbdd2`. Paired with small-prime lifting trees (`31, 53, 71`), 14-cover divisibility closure (`257..317` at $K=16$), dual-tester minimal-cover census closure (`173..397` non-clean primes at $K=17$), and tight-orbit lifting above $Q_0(16) = 257$ and $Q_0(17) = 336$, every prime $q \in P_K$ divides $\prod v_i$:
-   $$\log D_{16} + \sum_{q \in P_{16}} \log q = 487.8277369 > 487.82, \qquad \log D_{17} + \sum_{q \in P_{17}} \log q = 561.9893743 > 561.98.$$
+1. **Six product-bound refinements.** Starting from Allikvere's geometry-of-numbers flag bound ($587.25$ at $K = 16$; $686.60$ at $K = 17$), relation-space covolume sharpening, low-rank cell classification, Theorem K kernel-torus LP certificates, prefix gcd rounding (Theorems P and P1), multi-step flag bounds, and non-circular staged closure (`Lemma PB` + `Lemma R++`) lower the log-product ceiling by $99.43$ nats at $K = 16$ and $124.62$ nats at $K = 17$.
+2. **Forced prime-power divisors.** Unconditional divisibility $\mathrm{lcm}(2, \dots, K+1) \mid \prod v_i$ combined with leafless $2$-adic and $3$-adic lifting trees forces $D_{16} = 2^7 \cdot 3^4 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 882{,}161{,}280$ at $K = 16$ and $D_{17} = 2 D_{16} = 1{,}764{,}322{,}560$ at $K = 17$.
+3. **Weighted-gain search (`sbdd4`) and prime divisibility gates.** The `sbdd4` branch-and-bound engine orders residue classes by marginal arc-coverage gain and prunes subtrees via an exact Lagrangian prefix cap, visiting **21 to 49 times fewer search nodes** than `sbdd2`. Paired with small-prime lifting trees (`31, 53, 71`), 14-cover divisibility closure (`257..317` at $K=16$), dual-tester minimal-cover census closure (`173..397` non-clean primes at $K=17$), and tight-orbit lifting above $Q_0(16) = 257$ and $Q_0(17) = 336$, every prime $q \in P_K$ divides $\prod v_i$.
 
-<p align="center">
-  <img src="./figures/f2_prime_trick.png" width="96%" alt="Product bound progression and prime-sieve closure at k = 16 and k = 17" />
-  <br />
-  <sub><b>Figure 2.</b> Left: successive product-bound reductions shrink the required prime list from 94 to 76 primes at $K = 16$ and from 110 to 91 primes at $K = 17$. Right: cumulative log-divisor capacity $\log D_K + \sum \log q$ crosses the lowered ceiling $B_K$.</sub>
-</p>
+```math
+\log \prod_{i=1}^{16} v_i < 487.82 < 487.8277369 = \log D_{16} + \sum_{q \in P_{16}} \log q
+```
+
+```math
+\log \prod_{i=1}^{17} v_i < 561.98 < 561.9893743 = \log D_{17} + \sum_{q \in P_{17}} \log q
+```
 
 ---
 
@@ -64,14 +73,14 @@ Full proofs appear in the [manuscript PDF](./paper/lonely-runner-k17.pdf) and [`
 
 1. **Bounded speeds ($\max V \le 1.9n$).** Whenever a prime $q$ satisfies $(3n+4)/2 \le q \le 2n+1$, setting $t = r/q$ via prime reflection proves $\mathrm{LRC}(n)$ on every $n$-subset of $\{1, \dots, q-1\}$ ([`BoundedLRC.lean`](./lean/LRC17/LonelyRunner/BoundedLRC.lean)). Combining this window with explicit prime-gap bounds proves $\mathrm{LRC}(n)$ whenever $\max V \le 1.9n$ for all $n \ge 1$.
 2. **Single-runner deletion and Zhang's Question 8.4 (Lean 4).** Deleting speed $r$ in the upper half $n/2 < r \le n$ gives the exact maximum loneliness $\mathrm{ML}([n]\setminus\{r\}) = 1/r$; across the full range $1 \le r \le n-1$ ($n \ge 3$), $\mathrm{ML}([n]\setminus\{r\}) > 1/n$ ([`DeletionLRC.lean`](./lean/GeneralN/DeletionLRC.lean)).
-3. **Arbitrary two-entry modifications.** Every $n$-element set $V \subset \mathbb{Z}_{>0}$ satisfying $|V \cap [n]| \ge n - 2$ has $\mathrm{ML}(V) \ge 1/(n+1)$ for all $n \ge 1$.
-4. **Tight two-entry modifications (Zhang's Questions 8.1 and 8.2 for $|R| = 2$).** Any tight two-entry modification of $[n]$ satisfies $\max V < (1.51\log(n+1) + 52)(n+1) = O(n\log n)$ for all $n \ge 3$, with a complete parametric classification for $p \le n/2$ and an exhaustive census up to $n = 510{,}509$.
-5. **Three doubling chains.** Any speed set $V$ partitioned into at most three doubling chains $\{a_i 2^j\}$ satisfies $\mathrm{ML}(V) \ge 1/(|V| + 1)$, and $c \ge 3$ chains satisfy $\mathrm{ML}(V) > 1/(|V| + c - 15/8)$.
+3. **Arbitrary two-entry modifications.** Every $n$-element set $V \subset \mathbb{Z}_{>0}$ satisfying $\lvert V \cap [n] \rvert \ge n - 2$ has $\mathrm{ML}(V) \ge 1/(n+1)$ for all $n \ge 1$.
+4. **Tight two-entry modifications (Zhang's Questions 8.1 and 8.2 for $\lvert R \rvert = 2$).** Any tight two-entry modification of $[n]$ satisfies $\max V < (1.51\log(n+1) + 52)(n+1) = O(n\log n)$ for all $n \ge 3$, with a complete parametric classification for $p \le n/2$ and an exhaustive census up to $n = 510{,}509$.
+5. **Three doubling chains.** Any speed set $V$ partitioned into at most three doubling chains $\{a_i 2^j\}$ satisfies $\mathrm{ML}(V) \ge 1/(\lvert V \rvert + 1)$, and $c \ge 3$ chains satisfy $\mathrm{ML}(V) > 1/(\lvert V \rvert + c - 15/8)$.
 
 <p align="center">
-  <img src="./figures/f3_towards_larger_k_and_more_sets.png" width="96%" alt="Per-prime search scaling and general-n speed families" />
+  <img src="./figures/f3_towards_larger_k_and_more_sets.png" width="92%" alt="Per-prime search scaling and general-n speed families" />
   <br />
-  <sub><b>Figure 3.</b> Left: empirical $q^{7.8}$ search-cost scaling across prime gates and the 21–49x speedup of <code>sbdd4</code> over <code>sbdd2</code>. Right: infinite families of speed sets settled across all $n$ alongside the finite frontier $k \le 17$.</sub>
+  <sub><b>Figure 3.</b> <b>a</b>: empirical per-prime core-hour scaling across prime gates and the 23&times; list-total cost reduction of <code>sbdd4</code> over <code>sbdd2</code> at <i>K</i> = 17. <b>b</b>: bounded-speed regimes (1.9<i>n</i> for all <i>n</i>, exact finite searches up to 8<i>n</i>) and unbounded general-<i>n</i> families (two-entry modifications of [<i>n</i>] and &le; 3 doubling chains).</sub>
 </p>
 
 ---
