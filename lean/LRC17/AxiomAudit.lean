@@ -9,10 +9,10 @@ public import LonelyRunner.UpTo15.InductionLadder
 @[expose] public section
 
 /-!
-# Independent Axiom Audit for `LRC17` (All 30 Modules)
+# Independent Axiom Audit for `LRC17` (All 70 Modules)
 
-Runs `#print axioms` on every major theorem across all 25 core `LonelyRunner` modules,
-`LonelyRunner.lean`, and all 4 `LonelyRunner/UpTo15` modules.
+Runs `#print axioms` on every major theorem across all core `LonelyRunner` modules,
+`LonelyRunner/LRC7/*`, `LonelyRunner.lean`, and all 4 `LonelyRunner/UpTo15` modules.
 -/
 
 open LonelyRunner
@@ -376,5 +376,22 @@ open LonelyRunner
 #print axioms hypH_succ
 #print axioms hypH_succ_iff_forall_le
 #print axioms hypH_16_of_sieves
+#print axioms hypH_16_of_sieves_from7
+#print axioms hypH_16_of_sieves_from8
 #print axioms lrc_up_to_17_of_optionB
 #print axioms hasLR_finset_of_card_le_15
+
+-- 30. LRC4.lean, LRC5.lean, LRC6.lean, LRC7.lean (unconditional K = 4..7)
+#print axioms lrc_four
+#print axioms hypH_five
+#print axioms LRC567.coord_le_of_counterexample
+#print axioms lrc_five
+#print axioms hypH_six
+#print axioms lrc_six
+#print axioms hypH_seven
+#print axioms lrc_seven
+#print axioms hypH_eight
+
+-- 31. ProductionNumerics.lean, ProductionRoutes.lean, RppBound.lean, FlagGeometry.lean
+#print axioms numeric16_prod
+#print axioms numeric17_prod

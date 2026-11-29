@@ -29,6 +29,9 @@ public import LonelyRunner.ProductionNumerics
 public import LonelyRunner.ProductionRoutes
 public import LonelyRunner.RppBound
 public import LonelyRunner.LRC4
+public import LonelyRunner.LRC5
+public import LonelyRunner.LRC6
+public import LonelyRunner.LRC7
 public import LonelyRunner.FlagGeometry
 
 @[expose] public section

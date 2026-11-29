@@ -3,7 +3,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "description": "Lean 4 + Mathlib formalizations (42 zero-sorry modules), search and verification code, per-prime cover certificates, and figures for the lonely runner conjecture up to 18 runners (k <= 17 nonzero speeds) and general-n theorems.",
+  "description": "Lean 4 + Mathlib formalizations (77 zero-sorry modules proving LRC(0..7) unconditionally in the kernel and the K = 8..17 architecture), search and verification code, per-prime cover certificates, and figures for the lonely runner conjecture up to 18 runners (k <= 17 nonzero speeds) and general-n theorems.",
   "creators": [
     {
       "name": "Silver, David H.",

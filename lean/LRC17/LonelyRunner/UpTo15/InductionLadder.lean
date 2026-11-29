@@ -9,6 +9,8 @@ public import LonelyRunner.CertCheckers
 public import LonelyRunner.UpTo15.TightPrime
 public import LonelyRunner.UpTo15.Level1Bridge
 public import LonelyRunner.UpTo15.FlagNumerics
+public import LonelyRunner.LRC6
+public import LonelyRunner.LRC7
 
 @[expose] public section
 
@@ -244,6 +246,73 @@ theorem hypH_16_of_sieves
   have H7  : HypH 7  := hypH_succ H6 L6
   have L7  : LRC 7   := lrc7_of_sieve  (hcov 7  (by decide) (by decide)) H7  (hq7 H7)
   have H8  : HypH 8  := hypH_succ H7 L7
+  have L8  : LRC 8   := lrc8_of_sieve  (hcov 8  (by decide) (by decide)) H8  (hq8 H8)
+  have H9  : HypH 9  := hypH_succ H8 L8
+  have L9  : LRC 9   := lrc9_of_sieve  (hcov 9  (by decide) (by decide)) H9  (hq9 H9)
+  have H10 : HypH 10 := hypH_succ H9 L9
+  have L10 : LRC 10  := lrc10_of_sieve (hcov 10 (by decide) (by decide)) H10 (hq10 H10)
+  have H11 : HypH 11 := hypH_succ H10 L10
+  have L11 : LRC 11  := lrc11_of_sieve (hcov 11 (by decide) (by decide)) H11 (hq11 H11)
+  have H12 : HypH 12 := hypH_succ H11 L11
+  have L12 : LRC 12  := lrc12_of_sieve (hcov 12 (by decide) (by decide)) H12 (hq12 H12)
+  have H13 : HypH 13 := hypH_succ H12 L12
+  have L13 : LRC 13  := lrc13_of_sieve (hcov 13 (by decide) (by decide)) H13 (hq13 H13)
+  have H14 : HypH 14 := hypH_succ H13 L13
+  have L14 : LRC 14  := lrc14_of_sieve (hcov 14 (by decide) (by decide)) H14 (hq14 H14)
+  have H15 : HypH 15 := hypH_succ H14 L14
+  have L15 : LRC 15  := lrc15_of_sieve (hcov 15 (by decide) (by decide)) H15 (hq15 H15)
+  exact hypH_succ H15 L15
+
+/-- **Inductive Ladder from the unconditional base `HypH 7`** (`LRC5.lean`, `LRC6.lean`:
+`LRC 5`, `LRC 6` kernel-checked without hypotheses).  Only the sieve steps `K = 7 .. 15` remain as
+hypotheses. -/
+theorem hypH_16_of_sieves_from7
+    (hcov : ∀ K, 7 ≤ K → K ≤ 15 → HypFlagCovolume K)
+    (hq7  : HypH 7  → ∀ v : Fin 7  → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P7,  q ∣ ∏ i, v i)
+    (hq8  : HypH 8  → ∀ v : Fin 8  → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P8,  q ∣ ∏ i, v i)
+    (hq9  : HypH 9  → ∀ v : Fin 9  → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P9,  q ∣ ∏ i, v i)
+    (hq10 : HypH 10 → ∀ v : Fin 10 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P10, q ∣ ∏ i, v i)
+    (hq11 : HypH 11 → ∀ v : Fin 11 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P11, q ∣ ∏ i, v i)
+    (hq12 : HypH 12 → ∀ v : Fin 12 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P12, q ∣ ∏ i, v i)
+    (hq13 : HypH 13 → ∀ v : Fin 13 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P13, q ∣ ∏ i, v i)
+    (hq14 : HypH 14 → ∀ v : Fin 14 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P14, q ∣ ∏ i, v i)
+    (hq15 : HypH 15 → ∀ v : Fin 15 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P15, q ∣ ∏ i, v i) :
+    HypH 16 := by
+  have H7  : HypH 7  := hypH_seven
+  have L7  : LRC 7   := lrc7_of_sieve  (hcov 7  (by decide) (by decide)) H7  (hq7 H7)
+  have H8  : HypH 8  := hypH_succ H7 L7
+  have L8  : LRC 8   := lrc8_of_sieve  (hcov 8  (by decide) (by decide)) H8  (hq8 H8)
+  have H9  : HypH 9  := hypH_succ H8 L8
+  have L9  : LRC 9   := lrc9_of_sieve  (hcov 9  (by decide) (by decide)) H9  (hq9 H9)
+  have H10 : HypH 10 := hypH_succ H9 L9
+  have L10 : LRC 10  := lrc10_of_sieve (hcov 10 (by decide) (by decide)) H10 (hq10 H10)
+  have H11 : HypH 11 := hypH_succ H10 L10
+  have L11 : LRC 11  := lrc11_of_sieve (hcov 11 (by decide) (by decide)) H11 (hq11 H11)
+  have H12 : HypH 12 := hypH_succ H11 L11
+  have L12 : LRC 12  := lrc12_of_sieve (hcov 12 (by decide) (by decide)) H12 (hq12 H12)
+  have H13 : HypH 13 := hypH_succ H12 L12
+  have L13 : LRC 13  := lrc13_of_sieve (hcov 13 (by decide) (by decide)) H13 (hq13 H13)
+  have H14 : HypH 14 := hypH_succ H13 L13
+  have L14 : LRC 14  := lrc14_of_sieve (hcov 14 (by decide) (by decide)) H14 (hq14 H14)
+  have H15 : HypH 15 := hypH_succ H14 L14
+  have L15 : LRC 15  := lrc15_of_sieve (hcov 15 (by decide) (by decide)) H15 (hq15 H15)
+  exact hypH_succ H15 L15
+
+/-- **Inductive Ladder from the unconditional base `HypH 8`** (`LRC5.lean`, `LRC6.lean`,
+`LRC7.lean`: `LRC 5`, `LRC 6`, `LRC 7` kernel-checked without hypotheses).  Only the sieve steps
+`K = 8 .. 15` remain as hypotheses. -/
+theorem hypH_16_of_sieves_from8
+    (hcov : ∀ K, 8 ≤ K → K ≤ 15 → HypFlagCovolume K)
+    (hq8  : HypH 8  → ∀ v : Fin 8  → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P8,  q ∣ ∏ i, v i)
+    (hq9  : HypH 9  → ∀ v : Fin 9  → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P9,  q ∣ ∏ i, v i)
+    (hq10 : HypH 10 → ∀ v : Fin 10 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P10, q ∣ ∏ i, v i)
+    (hq11 : HypH 11 → ∀ v : Fin 11 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P11, q ∣ ∏ i, v i)
+    (hq12 : HypH 12 → ∀ v : Fin 12 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P12, q ∣ ∏ i, v i)
+    (hq13 : HypH 13 → ∀ v : Fin 13 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P13, q ∣ ∏ i, v i)
+    (hq14 : HypH 14 → ∀ v : Fin 14 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P14, q ∣ ∏ i, v i)
+    (hq15 : HypH 15 → ∀ v : Fin 15 → ℕ, IsCounterexample v → IsPrimitive v → ∀ q ∈ P15, q ∣ ∏ i, v i) :
+    HypH 16 := by
+  have H8  : HypH 8  := hypH_eight
   have L8  : LRC 8   := lrc8_of_sieve  (hcov 8  (by decide) (by decide)) H8  (hq8 H8)
   have H9  : HypH 9  := hypH_succ H8 L8
   have L9  : LRC 9   := lrc9_of_sieve  (hcov 9  (by decide) (by decide)) H9  (hq9 H9)

@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "snapshot_utc": "2026-11-29T11:58:00Z",
+  "schema_version": "1.0.1",
+  "snapshot_utc": "2026-11-29T19:55:00Z",
   "repository_url": "https://github.com/silverdavi/lonely-runner",
   "palomar_repository_url": "https://github.com/silverdavi/lonely-runner-palomar",
   "zenodo_concept_doi": "10.5281/zenodo.24641893",
@@ -14,11 +14,12 @@
   },
   "claim_status": {
     "current_tier": "C",
-    "unconditional_lean4": "k <= 4 (1 to 5 runners)",
+    "unconditional_lean4": "k <= 7 (1 to 8 runners, including Rosenfeld's 8-runner theorem)",
     "audited_closed_sieve_cases": [16, 17],
     "lowk_independent_recertification": "k = 3..15 closed and audited (387/387 primes, NO GAP)",
     "general_n_audited": [
       "max V <= 1.9n implies LRC(n) for all n >= 1 (prime-reflection theorem)",
+      "Elementary coordinate ceiling v_i <= (n(n+1)/2)^(n-1) under HypH(n) (Lean 4)",
       "Exact upper-half deletion ML([n] \\ {r}) = 1/r for n/2 < r <= n (Lean 4)",
       "Resolution of Zhang Open Question 8.4: ML([n] \\ {r}) > 1/n for all n >= 3, 1 <= r <= n - 1 (Lean 4)",
       "Arbitrary two-entry modifications: |V cap [n]| >= n - 2 implies LRC(n) for all n >= 1",
@@ -28,11 +29,11 @@
     ]
   },
   "cases": {
-    "k0_to_k4": {
-      "runners": "1..5",
+    "k0_to_k7": {
+      "runners": "1..8",
       "status": "PROVED_LEAN4",
-      "lean_theorems": ["lrc_zero", "lrc_one", "lrc_two", "lrc_three", "lrc_four", "hypH_four", "hypH_five"],
-      "literature": "Betke-Wills (1972), Cusick (1973), Cusick-Pomerance (1984), Bienia et al. (1998)"
+      "lean_theorems": ["lrc_zero", "lrc_one", "lrc_two", "lrc_three", "lrc_four", "lrc_five", "lrc_six", "lrc_seven", "hypH_eight", "LRC567.coord_le_of_counterexample"],
+      "literature": "Wills (1967), Betke-Wills (1972), Cusick (1973), Cusick-Pomerance (1984), Bienia et al. (1998), Bohman-Holzman-Kleitman (2001), Renault (2004), Barajas-Serra (2008), Rosenfeld (Math. Comp. 2026)"
     },
     "k5_to_k15": {
       "runners": "6..16",
@@ -114,9 +115,9 @@
     }
   },
   "lean4_summary": {
-    "zero_sorry_file_count": 42,
+    "zero_sorry_file_count": 77,
     "packages": {
-      "LRC17": {"files": 35, "zero_sorry": true, "max_lines": 2458, "axiom_audit_passed": true},
+      "LRC17": {"files": 70, "zero_sorry": true, "max_lines": 65874, "axiom_audit_passed": true},
       "LRC16": {"files": 6, "zero_sorry": true, "axiom_audit_passed": true},
       "GeneralN": {"files": 1, "zero_sorry": true, "audited_no_gap": true}
     },
