@@ -1,0 +1,23 @@
+{
+  "title": "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "Lean 4 + Mathlib formalizations (42 zero-sorry modules), search and verification code, per-prime cover certificates, and figures for the lonely runner conjecture up to 18 runners (k <= 17 nonzero speeds) and general-n theorems.",
+  "creators": [
+    {
+      "name": "Silver, David H.",
+      "orcid": "0000-0002-3071-304X",
+      "affiliation": "Remiza"
+    }
+  ],
+  "keywords": [
+    "lonely runner conjecture",
+    "Diophantine approximation",
+    "view-obstruction",
+    "Lean 4",
+    "computer-assisted proof",
+    "geometry of numbers",
+    "combinatorial number theory"
+  ]
+}
