@@ -12,6 +12,8 @@
 
 </div>
 
+> **Update (19 runners, $K = 18$):** The 19-runner case ($K = 18$) is now also proved (102/102 prime gates certified, independent final audit `NO GAP`), together with Lean 4 formalizations of prime-count two-layer reductions, dyadic critical-split witnesses, and crossing the $2K$ barrier. See the [**`k18` branch**](https://github.com/silverdavi/lonely-runner/tree/k18), the [**`k18-v1.0.0` release**](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0), and the companion Zenodo archive [**`10.5281/zenodo.24822931`**](https://doi.org/10.5281/zenodo.24822931). The `main` branch below remains frozen at the $K \le 17$ (up to 18 runners) release (`10.5281/zenodo.24641893`).
+
 Unconditional computer-assisted proofs, open prime-gate cover certificates, dual-implementation replay verifiers, and a 77-file Lean 4 + Mathlib formalization proving the lonely runner conjecture up to **18 runners** ($1 \le K \le 17$ distinct positive integer speeds, with $1 \le K \le 7$ proved unconditionally inside the Lean 4 kernel), accompanied by five families of theorems valid for every $n$.
 
 **Convention.** $\mathrm{LRC}(K)$ denotes $K$ distinct positive integer speeds ($K + 1$ total runners on a unit circular track, including the stationary runner at speed $0$). For every set of $K$ distinct positive integers $v_1, \dots, v_K$, there exists a time $t \in \mathbb{R}$ with $\lVert t v_i \rVert \ge 1/(K+1)$ for all $1 \le i \le K$, where $\lVert x \rVert$ is the distance from $x$ to the nearest integer. Under this indexing, $K = 16$ is the 17-runner case and $K = 17$ is the 18-runner case.
