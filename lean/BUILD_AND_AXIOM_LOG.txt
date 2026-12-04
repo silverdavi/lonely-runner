@@ -1,0 +1,478 @@
+=== LonelyRunnerK18 Clean Verification & Axiom Audit ===
+Toolchain: leanprover/lean4:v4.36.0 (leanprover--lean4---v4.36.0/bin/lean)
+Mathlib:   fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Root:      ./lean
+
+--- [1/3] Static Source Audit (sorry / admit / axiom / native_decide) ---
+  Static source audit PASSED across 27 .lean files (0 sorry, 0 admit, 0 axiom, 0 native_decide).
+
+--- [2/3] Clean Compilation from Scratch (rm -rf .build, -j 2) ---
+  [01/26] lean -j 2 LonelyRunner/Defs.lean
+  [02/26] lean -j 2 LonelyRunner/Glue.lean
+  [03/26] lean -j 2 LonelyRunner/GlueNumerics.lean
+  [04/26] lean -j 2 LonelyRunner/Shift.lean
+LonelyRunner/Shift.lean:248:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+  [05/26] lean -j 2 LonelyRunner/Search.lean
+LonelyRunner/Search.lean:79:0: warning: automatically included section variable(s) unused in theorem `LonelyRunner.Search.IsCover.mono`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+LonelyRunner/Search.lean:208:2: warning: `@[expose]` has no effect; this declaration would be exposed by default
+LonelyRunner/Search.lean:228:52: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+LonelyRunner/Search.lean:217:0: warning: automatically included section variable(s) unused in theorem `LonelyRunner.Search.weight_le_sum_gain`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+LonelyRunner/Search.lean:254:2: warning: `@[expose]` has no effect; this declaration would be exposed by default
+LonelyRunner/Search.lean:411:49: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+  [06/26] lean -j 2 LonelyRunner/TopSum.lean
+LonelyRunner/TopSum.lean:60:0: warning: automatically included section variable(s) unused in theorem `LonelyRunner.Search.isTop_topSum`:
+  [DecidableEq X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+  [07/26] lean -j 2 LonelyRunner/Criterion.lean
+LonelyRunner/Criterion.lean:82:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+  [08/26] lean -j 2 LonelyRunner/Waste.lean
+  [09/26] lean -j 2 LonelyRunner/Tight.lean
+  [10/26] lean -j 2 LonelyRunner/Lemma11.lean
+  [11/26] lean -j 2 LonelyRunner/ForcedDivisors.lean
+  [12/26] lean -j 2 LonelyRunner/SmallLRC.lean
+  [13/26] lean -j 2 LonelyRunner/CertCheckers.lean
+  [14/26] lean -j 2 LonelyRunner/BoundedLRC.lean
+  [15/26] lean -j 2 LonelyRunner/Level1Cover.lean
+  [16/26] lean -j 2 LonelyRunner/UpTo15/TightPrime.lean
+  [17/26] lean -j 2 LonelyRunner/UpTo15/Level1Bridge.lean
+  [18/26] lean -j 2 LonelyRunner/ProductionNumerics.lean
+  [19/26] lean -j 2 LonelyRunner/ProductionRoutes.lean
+  [20/26] lean -j 2 LonelyRunner/K18Numerics.lean
+  [21/26] lean -j 2 LonelyRunner/K18Sieve.lean
+  [22/26] lean -j 2 LonelyRunner/DyadicHorn.lean
+  [23/26] lean -j 2 LonelyRunner/PrimeTwoLayer.lean
+  [24/26] lean -j 2 LonelyRunner/DyadicCriticalSplit.lean
+  [25/26] lean -j 2 LonelyRunner/BoundedBeyond2K.lean
+  [26/26] lean -j 2 LonelyRunnerK18.lean
+  Clean build PASSED (26/26 modules compiled with 0 errors).
+
+--- [3/3] Kernel Axiom & Signature Audit (AxiomAuditK18.lean) ---
+lcm_Icc_2_19 : (Finset.Icc 2 19).lcm id = D18
+'LonelyRunner.lcm_Icc_2_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+@forced_lcm_dvd_prod_18 : ∀ {v : Fin 18 → ℕ}, IsCounterexample v → D18 ∣ ∏ i, v i
+'LonelyRunner.forced_lcm_dvd_prod_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+tight_18_325 : Tight 18 325
+'LonelyRunner.tight_18_325' depends on axioms: [propext, Classical.choice, Quot.sound]
+tight_18_343 : Tight 18 343
+'LonelyRunner.tight_18_343' depends on axioms: [propext, Classical.choice, Quot.sound]
+mem_P18_I_L5_iff : ∀ (q : ℕ),
+  q ∈ P18_I_L5 ↔
+    q = 31 ∨ q = 37 ∨ q = 53 ∨ q = 71 ∨ q = 73 ∨ 127 ≤ q ∧ q ≤ 733 ∧ q ≠ 139 ∧ q ≠ 229 ∧ q ≠ 233 ∧ Nat.Prime q
+'LonelyRunner.mem_P18_I_L5_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+numeric18_I_L5 : 609.3 < Real.log ↑D18 + ∑ q ∈ P18_I_L5.toFinset, Real.log ↑q
+'LonelyRunner.numeric18_I_L5' depends on axioms: [propext, Classical.choice, Quot.sound]
+numeric18_I_L4b : 609.3 < Real.log ↑D18 + ∑ q ∈ P18_I_L4b.toFinset, Real.log ↑q
+'LonelyRunner.numeric18_I_L4b' depends on axioms: [propext, Classical.choice, Quot.sound]
+numeric18_II_L1 : 606.3 < Real.log ↑D18 + ∑ q ∈ P18_II_L1.toFinset, Real.log ↑q
+'LonelyRunner.numeric18_II_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pdd_exponent_bound : ∀ {n : ℕ} (v : Fin n → ℕ),
+  (∀ (i : Fin n), 0 < v i) →
+    ∀ (D : ℕ),
+      1 ≤ D →
+        ∀ (Q : Finset ℕ),
+          (∀ q ∈ Q, Nat.Prime q ∧ ¬q ∣ D) →
+            D * ∏ q ∈ Q, q ∣ ∏ i, v i →
+              ∀ (d : ℕ),
+                1 ≤ d →
+                  ∀ (M : Finset (Fin n)),
+                    (∀ i ∈ M, d ∣ v i) →
+                      1 ≤ M.card →
+                        (d ^ (M.card - 1) * ∏ q ∈ Q, q) * ∏ p ∈ D.primeFactors, p ^ pddExp D p M.card ≤ ∏ i, v i
+'LonelyRunner.pdd_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@prime_dvd_of_hybrid_route_18 : ∀ {q s0 Q0 : ℕ},
+  Nat.Prime q →
+    19 < q →
+      HypH 18 →
+        325 ≤ Q0 →
+          ∀ (L_cens L_tree : Set (Finset ℕ)),
+            (∀ (C : Finset ℕ),
+                Search.IsMinCover (coveredTimes 18 q) C →
+                  C ⊆ foldedUniv q →
+                    s0 < C.card → C.card ≤ 18 → ∃ a, ¬↑q ∣ a ∧ Finset.image (fun x => fold q (a * ↑x)) C ∈ L_cens) →
+              (∀ C₀ ∈ L_cens,
+                  C₀ ⊆ foldedUniv q →
+                    s0 < C₀.card →
+                      C₀.card ≤ 18 →
+                        ∀ (F : Multiset ℕ),
+                          F.card = 18 - C₀.card →
+                            (∀ y ∈ F, y ∈ foldedUniv q) →
+                              ∃ e,
+                                ∀ (w : Fin 18 → ℤ),
+                                  WitnessFree 18 (2 ^ e * q) w → foldClasses q w = C₀.val + F → Alt 18 q Q0 e w) →
+                (∀ (C : Finset ℕ),
+                    Search.IsMinCover (coveredTimes 18 q) C →
+                      C ⊆ foldedUniv q →
+                        C.card ≤ s0 → C.card ≤ 18 → ∃ a, ¬↑q ∣ a ∧ Finset.image (fun x => fold q (a * ↑x)) C ∈ L_tree) →
+                  (∀ C₀ ∈ L_tree,
+                      C₀ ⊆ foldedUniv q →
+                        C₀.card ≤ s0 →
+                          C₀.card ≤ 18 →
+                            ∀ (F : Multiset ℕ),
+                              F.card = 18 - C₀.card →
+                                (∀ y ∈ F, y ∈ foldedUniv q) →
+                                  ∃ e,
+                                    ∀ (w : Fin 18 → ℤ),
+                                      WitnessFree 18 (2 ^ e * q) w → foldClasses q w = C₀.val + F → Alt 18 q Q0 e w) →
+                    ∀ (v : Fin 18 → ℕ), IsCounterexample v → IsPrimitive v → q ∣ ∏ i, v i
+'LonelyRunner.prime_dvd_of_hybrid_route_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+@prime_dvd_of_hybrid_route_18_s17 : ∀ {q Q0 : ℕ},
+  Nat.Prime q →
+    19 < q →
+      HypH 18 →
+        325 ≤ Q0 →
+          ∀ (L_cens L_tree : Set (Finset ℕ)),
+            (∀ (C : Finset ℕ),
+                Search.IsMinCover (coveredTimes 18 q) C →
+                  C ⊆ foldedUniv q → C.card = 18 → ∃ a, ¬↑q ∣ a ∧ Finset.image (fun x => fold q (a * ↑x)) C ∈ L_cens) →
+              (∀ C₀ ∈ L_cens,
+                  C₀ ⊆ foldedUniv q →
+                    C₀.card = 18 →
+                      ∃ e,
+                        ∀ (w : Fin 18 → ℤ), WitnessFree 18 (2 ^ e * q) w → foldClasses q w = C₀.val → Alt 18 q Q0 e w) →
+                (∀ (C : Finset ℕ),
+                    Search.IsMinCover (coveredTimes 18 q) C →
+                      C ⊆ foldedUniv q →
+                        C.card ≤ 17 → ∃ a, ¬↑q ∣ a ∧ Finset.image (fun x => fold q (a * ↑x)) C ∈ L_tree) →
+                  (∀ C₀ ∈ L_tree,
+                      C₀ ⊆ foldedUniv q →
+                        C₀.card ≤ 17 →
+                          ∀ (F : Multiset ℕ),
+                            F.card = 18 - C₀.card →
+                              (∀ y ∈ F, y ∈ foldedUniv q) →
+                                ∃ e,
+                                  ∀ (w : Fin 18 → ℤ),
+                                    WitnessFree 18 (2 ^ e * q) w → foldClasses q w = C₀.val + F → Alt 18 q Q0 e w) →
+                    ∀ (v : Fin 18 → ℕ), IsCounterexample v → IsPrimitive v → q ∣ ∏ i, v i
+'LonelyRunner.prime_dvd_of_hybrid_route_18_s17' depends on axioms: [propext, Classical.choice, Quot.sound]
+@prime_dvd_of_pure_tree_route_18 : ∀ {q Q0 : ℕ},
+  Nat.Prime q →
+    19 < q →
+      HypH 18 →
+        325 ≤ Q0 →
+          ∀ (L_tree : Set (Finset ℕ)),
+            (∀ (C : Finset ℕ),
+                Search.IsMinCover (coveredTimes 18 q) C →
+                  C ⊆ foldedUniv q → C.card ≤ 18 → ∃ a, ¬↑q ∣ a ∧ Finset.image (fun x => fold q (a * ↑x)) C ∈ L_tree) →
+              (∀ C₀ ∈ L_tree,
+                  C₀ ⊆ foldedUniv q →
+                    C₀.card ≤ 18 →
+                      ∀ (F : Multiset ℕ),
+                        F.card = 18 - C₀.card →
+                          (∀ y ∈ F, y ∈ foldedUniv q) →
+                            ∃ e,
+                              ∀ (w : Fin 18 → ℤ),
+                                WitnessFree 18 (2 ^ e * q) w → foldClasses q w = C₀.val + F → Alt 18 q Q0 e w) →
+                ∀ (v : Fin 18 → ℕ), IsCounterexample v → IsPrimitive v → q ∣ ∏ i, v i
+'LonelyRunner.prime_dvd_of_pure_tree_route_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+lrc18_of_sieve_and_routes : HypH 18 →
+  (∀ (v : Fin 18 → ℕ), IsCounterexample v → IsPrimitive v → Real.log (∏ i, ↑(v i)) < 609.3) →
+    (∀ q ∈ P18_I_L5, HybridPrimeGate18 q) → LRC 18
+'LonelyRunner.lrc18_of_sieve_and_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_horn_iff : ∀ {K q : ℕ},
+  1 ≤ K →
+    Nat.Prime q →
+      K + 1 < q →
+        q < 2 * (K + 1) →
+          ∀ {W : Finset (ZMod (2 * q))},
+            (∀ w ∈ W, w.val % q ≠ 0) →
+              (∀ w ∈ W, -w ∈ W) →
+                (blocksModTwoMul K q W ↔
+                  (∀ x ∈ foldedUniv q, evenLift q x ∈ W ∨ oddLift q x ∈ W) ∧
+                    (hornMixedClasses q W ∪ hornPureEvenClasses q W).Nonempty ∧
+                      ∀ x ∈ foldedUniv q,
+                        foldedMul q 2 x ∉ hornMixedClasses q W →
+                          (∀ r ∈ hornOddSteps K q, foldedMul q r x ∉ hornMixedClasses q W) →
+                            (∀ r ∈ hornOddSteps K q, foldedMul q r x ∈ hornPureEvenClasses q W) →
+                              foldedMul q 2 x ∈ hornPureEvenClasses q W)
+'LonelyRunner.dyadic_horn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_horn_not_all_pure_even : ∀ {K q : ℕ},
+  1 ≤ K →
+    Nat.Prime q →
+      2 < q →
+        ∀ {v : Fin K → ℕ},
+          IsPrimitive v →
+            (∀ (i : Fin K), ¬q ∣ v i) →
+              have W := Finset.image (fun i => ↑(v i)) Finset.univ ∪ Finset.image (fun i => -↑(v i)) Finset.univ;
+              (hornMixedClasses q W).Nonempty ∨ hornPureEvenClasses q W ≠ foldedUniv q
+'LonelyRunner.dyadic_horn_not_all_pure_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@card_periodicHornWords_eq_trace : ∀ {d : ℕ} (hd : 0 < d), {b | isHornCyclicWord hd b = true}.card = hornTrace32 d
+'LonelyRunner.card_periodicHornWords_eq_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+q37_horn_traces : (hornTrace32 1, hornTrace32 2, hornTrace32 3, hornTrace32 6, hornTrace32 9, hornTrace32 18) =
+    (2, 2, 5, 29, 77, 16157) ∧
+  Nat.card { b // isHornCyclicWord pos18 b = true ∧ ∃ t, b t = true } = 16156 ∧
+    Nat.card { E // E ⊆ foldedUniv 37 ∧ isHornSubset37 E = true ∧ E.Nonempty } = 16156 ∧
+      Nat.card (Quotient (MulAction.orbitRel (Multiplicative (ZMod 18)) PrimHornWord18)) = 905
+'LonelyRunner.q37_horn_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+@killSet_card_le_two : ∀ {p : ℕ} [inst : NeZero p] {u : ℕ}, Nat.Prime p → ¬p ∣ u → ∀ (x : ℝ), (killSet p u x).card ≤ 2
+'LonelyRunner.killSet_card_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@descent_light_layer : ∀ {p s : ℕ},
+  Nat.Prime p →
+    ∀ {A C : Finset ℕ},
+      (∀ a ∈ A, 0 < a) →
+        (∀ a ∈ A, a.factorization p = s) →
+          A.card ≤ (p - 1) / 2 →
+            (∀ c ∈ C, p ^ (s + 1) ∣ c) →
+              ∀ {t₀ : ℝ},
+                (∀ c ∈ C, 1 / ↑p ≤ dist1 (t₀ * ↑c)) →
+                  ∃ j < p, ∀ v ∈ A ∪ C, 1 / ↑p ≤ dist1 ((t₀ + ↑j / ↑p ^ (s + 1)) * ↑v)
+'LonelyRunner.descent_light_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@lrc_pred_prime_iff_heavyPairs : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      (LRC (p - 1) ↔
+        ∀ (U W : Finset ℕ),
+          IsHeavyPair p U W → ∃ x j, (∀ w ∈ W, 1 / ↑p ≤ dist1 (↑w * x)) ∧ ∀ u ∈ U, 1 / ↑p ≤ dist1 (↑u * (x + ↑j) / ↑p))
+'LonelyRunner.lrc_pred_prime_iff_heavyPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_partition_of_no_witness : ∀ {p S : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      S ≤ 1 →
+        2 ^ (S + 1) ≤ dyadicH p →
+          ∀ {U W : Finset ℕ},
+            (∀ u ∈ U, 0 < u) →
+              (∀ u ∈ U, ¬p ∣ u) →
+                U.card = (p + 1) / 2 →
+                  (∀ w ∈ W, 0 < w) →
+                    (∀ w ∈ W, ¬2 ^ (S + 1) ∣ w) →
+                      (∀ (k : ℤ),
+                          (∃ u ∈ U, dist1 (↑u * (↑k / ↑(dyadicH p * p))) < 1 / ↑p) ∨
+                            ∃ w ∈ W, dist1 (↑(p * w) * (↑k / ↑(dyadicH p * p))) < 1 / ↑p) →
+                        ∃ E ∈ U,
+                          dyadicH p ∣ E ∧
+                            (∀ u ∈ U.erase E, ¬2 ^ (S + 1) ∣ u) ∧
+                              ∀ (c : ℕ),
+                                S + 1 ≤ c →
+                                  c ≤ Nat.log 2 (p - 1) →
+                                    (↑(U.erase E)).PairwiseDisjoint (badBlock (2 ^ c) p) ∧
+                                      (U.erase E).biUnion (badBlock (2 ^ c) p) = dyadicUnits (2 ^ c) p
+'LonelyRunner.dyadic_partition_of_no_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@parity_obstruction_dyadic : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      p % 4 = 3 →
+        ∀ {U₀ : Finset ℕ},
+          U₀.card = (p - 1) / 2 →
+            (∀ u ∈ U₀, 0 < u) →
+              (∀ u ∈ U₀, ¬p ∣ u) →
+                ((∀ u ∈ U₀, u % 2 = 1) →
+                    (∀ (c : ℕ),
+                        2 ≤ c →
+                          c ≤ Nat.log 2 (p - 1) →
+                            (↑U₀).PairwiseDisjoint (badBlock (2 ^ c) p) ∧
+                              U₀.biUnion (badBlock (2 ^ c) p) = dyadicUnits (2 ^ c) p) →
+                      ∀ (d : ℕ), 1 ≤ d → d < dyadicH p → d % 2 = 1 → quadChi p ↑d = 1) ∧
+                  ((∀ u ∈ U₀, ¬4 ∣ u) →
+                    ∀ (r : ℕ),
+                      2 ≤ r →
+                        r + 1 ≤ Nat.log 2 (p - 1) →
+                          (↑U₀).PairwiseDisjoint (badBlock (2 ^ r) p) ∧
+                              U₀.biUnion (badBlock (2 ^ r) p) = dyadicUnits (2 ^ r) p →
+                            (↑U₀).PairwiseDisjoint (badBlock (2 ^ (r + 1)) p) ∧
+                                U₀.biUnion (badBlock (2 ^ (r + 1)) p) = dyadicUnits (2 ^ (r + 1)) p →
+                              (∀ (d : ℕ), 1 ≤ d → d < 2 ^ (r - 1) → d % 2 = 1 → quadChi p ↑d = 1) →
+                                ∀ (d : ℕ), 1 ≤ d → d < 2 ^ r → d % 2 = 1 → quadChi p ↑d = 1)
+'LonelyRunner.parity_obstruction_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@vandermonde_odd_moment : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ {U₀ : Finset ℕ},
+        U₀.card = (p - 1) / 2 →
+          (∀ u ∈ U₀, u % 2 = 1) →
+            (∀ u ∈ U₀, ¬p ∣ u) →
+              (∀ (c : ℕ),
+                  1 ≤ c →
+                    c ≤ Nat.log 2 (p - 1) →
+                      (↑U₀).PairwiseDisjoint (badBlock (2 ^ c) p) ∧
+                        U₀.biUnion (badBlock (2 ^ c) p) = dyadicUnits (2 ^ c) p) →
+                ∃ j,
+                  1 ≤ j ∧
+                    j ≤ p - 2 ∧ j % 2 = 1 ∧ ∀ (c : ℕ), 2 ≤ c → c ≤ Nat.log 2 (p - 1) → oddMomentMod p (2 ^ c) j = 0
+'LonelyRunner.vandermonde_odd_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_odd_nonres_lt_H : ∀ {p : ℕ},
+  Nat.Prime p → p % 4 = 3 → 5 ≤ p → ∃ d, 1 ≤ d ∧ d < dyadicH p ∧ d % 2 = 1 ∧ quadChi p ↑d = -1
+'LonelyRunner.exists_odd_nonres_lt_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_odd_nonres_lt_half_H : ∀ {p : ℕ},
+  Nat.Prime p → p % 4 = 3 → 19 ≤ p → ∃ d, 1 ≤ d ∧ d < dyadicH p / 2 ∧ d % 2 = 1 ∧ quadChi p ↑d = -1
+'LonelyRunner.exists_odd_nonres_lt_half_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+@checkOddMomentsPrime_of_prime_le_5000 : ∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → p ≤ 5000 → checkOddMomentsPrime p = true
+'LonelyRunner.checkOddMomentsPrime_of_prime_le_5000' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_critical_odd_mod4_eq_3 : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      p % 4 = 3 →
+        ∀ {U W : Finset ℕ},
+          (∀ u ∈ U, 0 < u) →
+            (∀ u ∈ U, ¬p ∣ u) →
+              U.card = (p + 1) / 2 →
+                (∀ w ∈ W, 0 < w) →
+                  W.card ≤ (p - 3) / 2 →
+                    (∀ w ∈ W, w % 2 = 1) →
+                      ∃ k,
+                        (∀ u ∈ U, 1 / ↑p ≤ dist1 (↑u * (↑k / ↑(dyadicH p * p)))) ∧
+                          ∀ w ∈ W, 1 / ↑p ≤ dist1 (↑(p * w) * (↑k / ↑(dyadicH p * p)))
+'LonelyRunner.dyadic_critical_odd_mod4_eq_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_critical_odd_of_moments : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      (∀ (j : ℕ),
+          1 ≤ j → j ≤ p - 2 → j % 2 = 1 → ∃ c ∈ Finset.Icc 2 (Nat.log 2 (p - 1)), oddMomentMod p (2 ^ c) j ≠ 0) →
+        ∀ {U W : Finset ℕ},
+          (∀ u ∈ U, 0 < u) →
+            (∀ u ∈ U, ¬p ∣ u) →
+              U.card = (p + 1) / 2 →
+                (∀ w ∈ W, 0 < w) →
+                  W.card ≤ (p - 3) / 2 →
+                    (∀ w ∈ W, w % 2 = 1) →
+                      ∃ k,
+                        (∀ u ∈ U, 1 / ↑p ≤ dist1 (↑u * (↑k / ↑(dyadicH p * p)))) ∧
+                          ∀ w ∈ W, 1 / ↑p ≤ dist1 (↑(p * w) * (↑k / ↑(dyadicH p * p)))
+'LonelyRunner.dyadic_critical_odd_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_critical_odd_le_5000 : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      p ≤ 5000 →
+        ∀ {U W : Finset ℕ},
+          (∀ u ∈ U, 0 < u) →
+            (∀ u ∈ U, ¬p ∣ u) →
+              U.card = (p + 1) / 2 →
+                (∀ w ∈ W, 0 < w) →
+                  W.card ≤ (p - 3) / 2 →
+                    (∀ w ∈ W, w % 2 = 1) →
+                      ∃ k,
+                        (∀ u ∈ U, 1 / ↑p ≤ dist1 (↑u * (↑k / ↑(dyadicH p * p)))) ∧
+                          ∀ w ∈ W, 1 / ↑p ≤ dist1 (↑(p * w) * (↑k / ↑(dyadicH p * p)))
+'LonelyRunner.dyadic_critical_odd_le_5000' depends on axioms: [propext, Classical.choice, Quot.sound]
+@dyadic_critical_mixed_ge_19 : ∀ {p : ℕ},
+  Nat.Prime p →
+    19 ≤ p →
+      p % 4 = 3 →
+        ∀ {U W : Finset ℕ},
+          (∀ u ∈ U, 0 < u) →
+            (∀ u ∈ U, ¬p ∣ u) →
+              U.card = (p + 1) / 2 →
+                (∀ w ∈ W, 0 < w) →
+                  W.card ≤ (p - 3) / 2 →
+                    (∀ w ∈ W, ¬4 ∣ w) →
+                      ∃ k,
+                        (∀ u ∈ U, 1 / ↑p ≤ dist1 (↑u * (↑k / ↑(dyadicH p * p)))) ∧
+                          ∀ w ∈ W, 1 / ↑p ≤ dist1 (↑(p * w) * (↑k / ↑(dyadicH p * p)))
+'LonelyRunner.dyadic_critical_mixed_ge_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+p7_grid_blocked : ∀ (k : ℤ),
+  (∃ u ∈ {2, 4, 6, 10}, dist1 (↑u * (↑k / ↑(dyadicH 7 * 7))) < 1 / 7) ∨
+    ∃ w ∈ {1, 2}, dist1 (↑(7 * w) * (↑k / ↑(dyadicH 7 * 7))) < 1 / 7
+'LonelyRunner.p7_grid_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+p11_grid_blocked : ∀ (k : ℤ),
+  (∃ u ∈ {2, 8, 10, 18, 50, 74}, dist1 (↑u * (↑k / ↑(dyadicH 11 * 11))) < 1 / 11) ∨
+    ∃ w ∈ {1, 2, 3, 5}, dist1 (↑(11 * w) * (↑k / ↑(dyadicH 11 * 11))) < 1 / 11
+'LonelyRunner.p11_grid_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+@bad_perturbed_iff : ∀ {N c x v : ℕ} {a : ℤ} {s : ℝ},
+  3 ≤ N →
+    1 ≤ c →
+      c ≤ N - 1 →
+        IsCoprime a ↑(2 * N + c) →
+          1 ≤ x →
+            x ≤ 2 * N + c - 1 →
+              a * ↑x ≡ 1 [ZMOD ↑(2 * N + c)] →
+                0 ≤ s →
+                  1 ≤ v →
+                    v ≤ 2 * N →
+                      have D := 2 * N + c;
+                      have t := ↑a / ↑D + s / (↑N * ↑D);
+                      dist1 (t * ↑v) < 1 / ↑N ↔
+                        ↑v ≡ 2 * ↑x [ZMOD ↑D] ∧ ↑v * s < ↑c ∨
+                          ↑v ≡ ↑x [ZMOD ↑D] ∧ ↑v * s < ↑N + ↑c ∨
+                            ↑v ≡ -↑x [ZMOD ↑D] ∧ ↑v * s < 3 * ↑N + ↑c ∨
+                              ↑v ≡ -2 * ↑x [ZMOD ↑D] ∧ ↑v * s < 4 * ↑N + ↑c ∨
+                                ∃ m,
+                                  3 ≤ m ∧
+                                    ↑v ≡ -↑m * ↑x [ZMOD ↑D] ∧ (↑m - 2) * ↑N - ↑c < ↑v * s ∧ ↑v * s < (↑m + 2) * ↑N + ↑c
+'LonelyRunner.bad_perturbed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@bad_singleton_shift : ∀ {N c y x : ℕ} {a : ℤ},
+  3 ≤ N →
+    1 ≤ c →
+      3 * c ≤ N →
+        (2 * N + c) % 2 = 1 →
+          1 ≤ y →
+            y ≤ 2 * N →
+              y.Coprime (2 * N + c) →
+                1 ≤ x →
+                  x ≤ 2 * N + c - 1 →
+                    a * ↑y ≡ 2 [ZMOD ↑(2 * N + c)] →
+                      a * ↑x ≡ 1 [ZMOD ↑(2 * N + c)] →
+                        have D := 2 * N + c;
+                        have t := ↑a / ↑D + ↑c / (↑y * ↑N * ↑D);
+                        dist1 (t * ↑y) = 1 / ↑N ∧
+                          ∀ (v : ℕ),
+                            1 ≤ v →
+                              v ≤ 2 * N →
+                                dist1 (t * ↑v) < 1 / ↑N →
+                                  ↑v ≡ ↑x [ZMOD ↑D] ∨ ↑v ≡ -↑x [ZMOD ↑D] ∨ ↑v ≡ -↑y [ZMOD ↑D] ∨ v ∈ blockerSet N c y
+'LonelyRunner.bad_singleton_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@hasLR_of_prime_offset_explicit : ∀ {K c : ℕ},
+  1 ≤ c →
+    3 * c ≤ K + 1 →
+      Nat.Prime (2 * (K + 1) + c) →
+        ∀ {V : Finset ℕ},
+          V.card = K →
+            (∀ v ∈ V, 1 ≤ v ∧ v ≤ 2 * (K + 1) - 2 * c + 2) →
+              have N := K + 1;
+              have D := 2 * N + c;
+              ∃ a,
+                IsCoprime a ↑D ∧
+                  ((∀ v ∈ V, 1 / ↑N ≤ dist1 (↑a / ↑D * ↑v)) ∨
+                    ∃ y ∈ V, ∀ v ∈ V, 1 / ↑N ≤ dist1 ((↑a / ↑D + ↑c / (↑y * ↑N * ↑D)) * ↑v))
+'LonelyRunner.hasLR_of_prime_offset_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@hasLR_of_prime_offset : ∀ {K c : ℕ},
+  1 ≤ c →
+    3 * c ≤ K + 1 →
+      Nat.Prime (2 * (K + 1) + c) →
+        ∀ {V : Finset ℕ},
+          V.card = K → (∀ v ∈ V, 1 ≤ v ∧ v ≤ 2 * (K + 1) - 2 * c + 2) → ∃ t, ∀ v ∈ V, 1 / (↑K + 1) ≤ dist1 (t * ↑v)
+'LonelyRunner.hasLR_of_prime_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@hasLR_of_two_mul_add_three_prime : ∀ {K : ℕ},
+  Nat.Prime (2 * K + 3) →
+    ∀ {V : Finset ℕ}, V.card = K → (∀ v ∈ V, 1 ≤ v ∧ v ≤ 2 * K + 2) → ∃ t, ∀ v ∈ V, 1 / (↑K + 1) ≤ dist1 (t * ↑v)
+'LonelyRunner.hasLR_of_two_mul_add_three_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@hasLR_punctured_triple_box : ∀ {K : ℕ},
+  Nat.Prime (2 * K + 3) →
+    (∀ (V : Finset ℕ),
+        V.card = K → (∀ v ∈ V, 1 ≤ v ∧ v ≤ 3 * K + 2 ∧ v ≠ 2 * K + 3) → ∃ t, ∀ v ∈ V, 1 / (↑K + 1) ≤ dist1 (t * ↑v)) ∧
+      (Nat.Prime (K + 1) →
+        ∀ (V : Finset ℕ),
+          V.card = K → (∀ v ∈ V, 1 ≤ v ∧ v ≤ 3 * K + 3 ∧ v ≠ 2 * K + 3) → ∃ t, ∀ v ∈ V, 1 / (↑K + 1) ≤ dist1 (t * ↑v))
+'LonelyRunner.hasLR_punctured_triple_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+  Axiom audit PASSED (38 declarations verified; all axioms subset of {propext, Classical.choice, Quot.sound}).
+
+=== ALL K18 LEAN 4 CHECKS PASSED (26/26 modules, 0 sorry, 0 admit, 0 custom axiom, 0 native_decide) ===

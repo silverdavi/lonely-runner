@@ -1,9 +1,9 @@
 {
-  "title": "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners",
+  "title": "The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
-  "description": "Lean 4 + Mathlib formalizations (77 zero-sorry modules proving LRC(0..7) unconditionally in the kernel and the K = 8..17 architecture), search and verification code, per-prime cover certificates, and figures for the lonely runner conjecture up to 18 runners (k <= 17 nonzero speeds) and general-n theorems.",
+  "description": "Computer-assisted proof of the lonely runner conjecture for 19 runners (K = 18 nonzero speeds; 102/102 prime gates certified, audited NO GAP), a 28-file zero-sorry Lean 4 + Mathlib formalization (covering the K = 18 reduction spine, dyadic Horn rule, prime-count two-layer equivalence, dyadic critical-split witnesses, and signed-class doubling beyond 2K), sanitized prime ledgers, and standalone verification scripts.",
   "creators": [
     {
       "name": "Silver, David H.",

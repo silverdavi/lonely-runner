@@ -1,25 +1,25 @@
 <div align="center">
 
-<h1>Lonely runner conjecture up to 18 runners and theorems for every <i>n</i></h1>
+<h1>The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems</h1>
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24641893.svg)](https://doi.org/10.5281/zenodo.24641893)
-[![Manuscript PDF](https://img.shields.io/badge/manuscript-PDF%20(11%20pp)-0F766E)](./paper/lonely-runner-k17.pdf)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-77%20files%20%C2%B7%200%20sorry-1D4ED8)](./lean/)
-[![Prime Gates](https://img.shields.io/badge/certificates-554%20prime%20gates-6D28D9)](https://doi.org/10.5281/zenodo.24641893)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24822931.svg)](https://doi.org/10.5281/zenodo.24822931)
+[![Manuscript PDF](https://img.shields.io/badge/manuscript-PDF%20(27%20pp)-0F766E)](./paper/lonely-runner-k18.pdf)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-28%20files%20%C2%B7%200%20sorry-1D4ED8)](./lean/)
+[![Prime Gates](https://img.shields.io/badge/K%3D18%20gates-102%20%2F%20102%20certified-6D28D9)](./data/k18_primes.tsv)
 [![License: MIT](https://img.shields.io/badge/license-MIT-334155)](./LICENSE)
 
-[**Manuscript (PDF)**](./paper/lonely-runner-k17.pdf) · [**Theorem catalog**](./proofs/THEOREMS.md) · [**Lean 4 suite**](./lean/) · [**Prime ledgers**](./data/) · [**Palomar package**](https://github.com/silverdavi/lonely-runner-palomar) · [**Zenodo archive**](https://doi.org/10.5281/zenodo.24641893)
+[**Manuscript (PDF)**](./paper/lonely-runner-k18.pdf) · [**Theorem catalog**](./proofs/THEOREMS_K18.md) · [**Lean 4 suite**](./lean/) · [**Prime ledger**](./data/k18_primes.tsv) · [**Prior `K <= 17` (`main`)**](https://github.com/silverdavi/lonely-runner) · [**Zenodo (`K <= 17`)**](https://doi.org/10.5281/zenodo.24641893)
 
 </div>
 
-Unconditional computer-assisted proofs, open prime-gate cover certificates, dual-implementation replay verifiers, and a 77-file Lean 4 + Mathlib formalization proving the lonely runner conjecture up to **18 runners** ($1 \le K \le 17$ distinct positive integer speeds, with $1 \le K \le 7$ proved unconditionally inside the Lean 4 kernel), accompanied by five families of theorems valid for every $n$.
+Computer-assisted proof of the lonely runner conjecture for **19 runners** ($K = 18$ distinct positive integer speeds; all `102 / 102` prime gates certified, independent final audit verdict `NO GAP`), accompanied by a **28-file** zero-`sorry` Lean 4 + Mathlib formalization and two unconditional general-$n$ companion theorems proved inside the Lean 4 kernel. Combined with the `K <= 17` (up to 18 runners) release on [`main`](https://github.com/silverdavi/lonely-runner) ([Zenodo `10.5281/zenodo.24641893`](https://doi.org/10.5281/zenodo.24641893)), this establishes the lonely runner conjecture up to 19 runners.
 
-**Convention.** $\mathrm{LRC}(K)$ denotes $K$ distinct positive integer speeds ($K + 1$ total runners on a unit circular track, including the stationary runner at speed $0$). For every set of $K$ distinct positive integers $v_1, \dots, v_K$, there exists a time $t \in \mathbb{R}$ with $\lVert t v_i \rVert \ge 1/(K+1)$ for all $1 \le i \le K$, where $\lVert x \rVert$ is the distance from $x$ to the nearest integer. Under this indexing, $K = 16$ is the 17-runner case and $K = 17$ is the 18-runner case.
+**Convention.** $\mathrm{LRC}(K)$ denotes $K$ distinct positive integer speeds ($K + 1$ total runners on a unit circular track, including the stationary runner at speed $0$). For every set of $K$ distinct positive integers $v_1, \dots, v_K$, there exists a time $t \in \mathbb{R}$ with $\lVert t v_i \rVert \ge 1/(K+1)$ for all $1 \le i \le K$, where $\lVert x \rVert$ is the distance from $x$ to the nearest integer. Under this indexing, $K = 18$ is the 19-runner case.
 
 <p align="center">
-  <img src="./figures/f1_lonely_runner.png" width="520" alt="Lonely runner geometry on the unit circle and period timeline for speeds 1, 2, 3" />
+  <img src="./figures/f1_k18_pipeline.png" width="760" alt="K = 18 prime-sieve closure across all 102 certified primes and six verification routes" />
   <br />
-  <sub><b>Figure 1.</b> Four runners (<i>K</i> = 3, moving speeds {1, 2, 3} plus stationary runner 0). <b>a</b>: at <i>t</i> = 1/4 every moving runner lies at distance at least 1/4 from 0 on the unit circle. <b>b</b>: shaded bands mark times when each runner enters the forbidden arc (&minus;1/4, 1/4) mod 1; only <i>t</i> = 1/4 and <i>t</i> = 3/4 avoid all three bands.</sub>
+  <sub><b>Figure 1.</b> The 102-prime ledger <i>Q</i><sub>18</sub> = {31, 37, 53, 71, 73} &cup; ([127, 733] \ {139, 229, 233}) and its six certification routes (5 pure divisor trees, 31 hybrid tree-plus-census primes, 48 clean <code>sbdd4</code> gates, 10 standard <code>BLOCK=1</code> gates, 6 accelerated <code>BLOCK=1</code> gates, and 2 <code>C1V4</code> row-shard gates), closing log <i>D</i><sub>18</sub> + &Sigma; log <i>q</i> = 615.293767 &gt; 609.3 (margin +5.993767 nats).</sub>
 </p>
 
 ---
@@ -28,84 +28,63 @@ Unconditional computer-assisted proofs, open prime-gate cover certificates, dual
 
 | Scope | Runners | Method and invariants | Verification layer |
 |---|---:|---|---|
-| **$K = 1 \dots 7$** | 2–8 | Direct algebraic proofs ($K \le 4$) plus proved ceiling $v_i \le (n(n+1)/2)^{n-1}$ and `decide +kernel` prime-sieve replay ($K = 5, 6, 7$, including Rosenfeld's 8-runner theorem `lrc_seven`) | Pure Lean 4 kernel ([`SmallLRC.lean`](./lean/LRC17/LonelyRunner/SmallLRC.lean), [`LRC4.lean`](./lean/LRC17/LonelyRunner/LRC4.lean)--[`LRC7.lean`](./lean/LRC17/LonelyRunner/LRC7.lean); `0 sorry`, `0 native_decide`) |
-| **$K = 3 \dots 15$** | 4–16 | Uniform open-cover recertification across all **387** prime gates (`1,000` core-hours), removing reliance on unrefereed preprints | Open cover replay + Lean 4 ladder ([`UpTo15/`](./lean/LRC17/LonelyRunner/UpTo15/)) |
-| **$K = 16$** | **17** | Lowered bound $B_{16} = 487.82$ (scenario $468.6631$), divisor $D_1 = 882{,}161{,}280$, **76** primes $257 \dots 733$ ($\log D_1 + \sum \log q = 487.8277$, `36,500` core-hours) | Open cover replay ([`data/k16_primes.tsv`](./data/k16_primes.tsv)) + Lean 4 ([`LRC16/`](./lean/LRC16/), [`LRC17/`](./lean/LRC17/)) |
-| **$K = 17$** | **18** | Lowered bound $B_{17} = 561.98$ (scenario $551.0744$), divisor $D_2 = 1{,}764{,}322{,}560$, **91** primes $\{31,53,71\} \cup ([173,719]\setminus\{181\})$ ($\log D_2 + \sum \log q = 561.9894$, `39,200` core-hours) | Dual-tester replay ([`data/k17_primes.tsv`](./data/k17_primes.tsv)) + Lean 4 ([`LRC17/`](./lean/LRC17/)) |
-| **Bounded speeds** | All $n$ | Prime reflection on $\{1, \dots, q-1\}$ for $(3n+4)/2 \le q \le 2n+1$, giving $\max V \le 1.9n \Rightarrow \mathrm{LRC}(n)$ for all $n \ge 1$ | Prime core in Lean 4 ([`BoundedLRC.lean`](./lean/LRC17/LonelyRunner/BoundedLRC.lean)) + prime-gap bound |
-| **Single deletion (Zhang Q8.4)** | All $n$ | Exact upper-half formula $\mathrm{ML}([n]\setminus\{r\}) = 1/r$ ($n \ge 2$, $n/2 < r \le n$) and $\mathrm{ML}([n]\setminus\{r\}) > 1/n$ ($n \ge 3$, $1 \le r \le n-1$) | Pure Lean 4 kernel ([`DeletionLRC.lean`](./lean/GeneralN/DeletionLRC.lean); `0 sorry`) |
-| **Arbitrary 2-modifications** | All $n$ | Every $n$-element set $V$ of positive integers with $\lvert V \cap [n] \rvert \ge n - 2$ satisfies $\mathrm{LRC}(n)$ | Analytic and finite-case proof ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
-| **Tight 2-modifications** | All $n \ge 3$ | $\max V < (1.51\log(n+1) + 52)(n+1) = O(n\log n)$ (Zhang Q8.2 for $\lvert R \rvert = 2$); full classification for $p \le n/2$ and all pairs up to $n = 510{,}509$ | Analytic proof + exact enumeration ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
-| **Three doubling chains** | All $n$ | Partition into at most 3 chains $\{a_i 2^j\}$ gives $\mathrm{ML}(V) \ge 1/(n+1)$; $c \ge 3$ chains give $\mathrm{ML}(V) > 1/(n + c - 15/8)$ | Analytic and prime-grid proof ([`proofs/THEOREMS.md`](./proofs/THEOREMS.md)) |
+| **$K = 18$ (`Theorem 1.1` & `1.2`)** | **19** | Bound $B_{18} = 609.3$ (scenario $607.814054$ at cell `(5, 7)`), forced divisor $D_{18} = 232{,}792{,}560$, tight threshold $Q_T = 325$, **102 / 102** primes certified ($\log D_{18} + \sum \log q = 615.293767$, margin $+5.993767$) | Audited `NO GAP` ([`data/k18_primes.tsv`](./data/k18_primes.tsv)) + Lean 4 spine ([`K18Numerics.lean`](./lean/LonelyRunner/K18Numerics.lean), [`LedgerK18.lean`](./lean/LonelyRunner/LedgerK18.lean), [`K18Sieve.lean`](./lean/LonelyRunner/K18Sieve.lean)) |
+| **Dyadic Horn rule (`Proposition 2.5`)** | $N < q < 2N$ | Exact equivalence for $\frac{1}{2q}\mathbb{Z}$ blocking on the $q$-unit branch; worked $K = 18, q = 37$ transfer-matrix trace (`16,156` words, `905` Burnside orbits) | Pure Lean 4 kernel ([`DyadicHorn.lean`](./lean/LonelyRunner/DyadicHorn.lean); `0 sorry`, `0 native_decide`) |
+| **Prime-count two-layer & critical split (`Theorem 1.3`)** | All prime $p \ge 5$ | Induction-free two-layer equivalence for $\mathrm{LRC}(p - 1)$; dyadic $\frac{1}{Hp}\mathbb{Z}$ witnesses for odd critical splits ($p \equiv 3 \pmod 4$ and all 667 primes $5 \le p \le 5000$) and mixed critical splits ($p \equiv 3 \pmod 4$, sharp onset $p \ge 19$) | Pure Lean 4 kernel ([`PrimeTwoLayer.lean`](./lean/LonelyRunner/PrimeTwoLayer.lean), [`DyadicCriticalSplit.lean`](./lean/LonelyRunner/DyadicCriticalSplit.lean); `0 sorry`) + [`verify_companion_theorems.py`](./repro/verify_companion_theorems.py) |
+| **Crossing the $2K$ barrier (`Theorem 1.4`)** | All $K$ with $2K+3$ prime | Signed-class doubling orbits prove $\mathrm{LRC}(K)$ on $[1, 2K+2]$, the punctured triple-width box $[1, 3K+2]\setminus\{2K+3\}$ (and $[1, 3K+3]\setminus\{2K+3\}$ when $K+1$ is prime), and the prime-offset window $D = 2N + c$ | Pure Lean 4 kernel ([`BoundedBeyond2K.lean`](./lean/LonelyRunner/BoundedBeyond2K.lean); `0 sorry`) + [`verify_companion_theorems.py`](./repro/verify_companion_theorems.py) |
 
 ---
 
-## Frontier prime sieve ($K = 16$ and $K = 17$)
+## Frontier prime sieve (`K = 18`, 19 runners)
 
-Assume $\mathrm{LRC}(m)$ for all $m < K$ and suppose $v = (v_1, \dots, v_K)$ is a primitive counterexample to $\mathrm{LRC}(K)$. A counterexample is ruled out once known divisors of $\prod_{i=1}^K v_i$ exceed an upper bound on $\log \prod_{i=1}^K v_i$:
+Assume $\mathrm{LRC}(m)$ for all $m < 18$ (established in [`10.5281/zenodo.24641893`](https://doi.org/10.5281/zenodo.24641893)) and suppose $v = (v_1, \dots, v_{18})$ is a primitive counterexample to $\mathrm{LRC}(18)$.
 
-1. **Six product-bound refinements.** Starting from Allikvere's geometry-of-numbers flag bound ($587.25$ at $K = 16$; $686.60$ at $K = 17$), relation-space covolume sharpening, low-rank cell classification, Theorem K kernel-torus LP certificates, prefix gcd rounding (Theorems P and P1), multi-step flag bounds, and non-circular staged closure (`Lemma PB` + `Lemma R++`) lower the log-product ceiling by $99.43$ nats at $K = 16$ and $124.62$ nats at $K = 17$.
-2. **Forced prime-power divisors.** Unconditional divisibility $\mathrm{lcm}(2, \dots, K+1) \mid \prod v_i$ paired with leafless $2$-adic and $3$-adic lifting trees forces $D_{16} = 2^7 \cdot 3^4 \cdot 5 \cdot 7 \cdot 11 \cdot 13 \cdot 17 = 882{,}161{,}280$ at $K = 16$ and $D_{17} = 2 D_{16} = 1{,}764{,}322{,}560$ at $K = 17$.
-3. **Weighted-gain search (`sbdd4`) and prime divisibility gates.** The `sbdd4` branch-and-bound engine orders residue classes by marginal arc-coverage gain and prunes subtrees via an exact Lagrangian prefix cap, visiting **21 to 49 times fewer search nodes** than `sbdd2`. Combined with small-prime lifting trees (`31, 53, 71`), 14-cover divisibility closure (`257..317` at $K = 16$), dual-tester minimal-cover census closure (31 census primes at $K = 17$), and tight-orbit lifting above $Q_0(16) = 257$ and $Q_0(17) = 336$, every prime $q \in P_K$ divides $\prod v_i$.
-
-```math
-\log \prod_{i=1}^{16} v_i < 487.82 < 487.8277369 = \log D_{16} + \sum_{q \in P_{16}} \log q
-```
+1. **Product upper bound ($B_{18} = 609.3$).** Carrying the audited prime-free bound chain (Theorem R, Lemma PB, Lemma $R^{++}$, squarefree-cofactor gain Lemma 3.1 `pdd_exponent_bound`, greedy-run basis symmetry Theorem 3.2, and audited low-rank relation-cell determinant caps) to $K = 18$ gives a scenario maximum of $607.814054$ at cell $(5, 7)$, strictly below $B_{18} = 609.3$.
+2. **Forced divisor and prime-modulus tight orbits.** Unconditional divisibility forces $D_{18} = \mathrm{lcm}(2, \dots, 19) = 232{,}792{,}560 \mid \prod_{i=1}^{18} v_i$ (`forced_lcm_dvd_prod_18`). Because $N = 19$ is prime, the $\mathbb{F}_{19}$ polynomial method discharges tight orbits above $Q_T = 325$ (`tight_18_325`).
+3. **102 certified prime divisibility gates.** Every prime $q \in \mathcal{Q}_{18} = \{31, 37, 53, 71, 73\} \cup (\{q \text{ prime} : 127 \le q \le 733\} \setminus \{139, 229, 233\})$ divides $\prod_{i=1}^{18} v_i$ across six audited routes (`5` pure divisor trees, `31` hybrid tree-plus-census primes, `48` clean `sbdd4` gates, `10` `BLOCK=1` gates, `6` accelerated `BLOCK=1` gates with pinned binaries verified by `ROWSCHECK` and `VERIFY_BLOCK`, and `2` `C1V4` row-shard gates).
 
 ```math
-\log \prod_{i=1}^{17} v_i < 561.98 < 561.9893743 = \log D_{17} + \sum_{q \in P_{17}} \log q
+\log \prod_{i=1}^{18} v_i < 609.3 < 615.2937673939\dots = \log D_{18} + \sum_{q \in \mathcal{Q}_{18}} \log q
 ```
-
-<p align="center">
-  <img src="./figures/f2_prime_trick.png" width="560" alt="Product bound progression and prime-sieve closure at K = 17 and K = 16" />
-  <br />
-  <sub><b>Figure 2.</b> Successive product-bound reductions lower the log-product ceiling to 561.98 at <i>K</i> = 17 (<b>a</b>, 91 primes, margin +0.0094 nats) and 487.82 at <i>K</i> = 16 (<b>b</b>, 76 primes, margin +0.0077 nats), dropping the heaviest top primes until log <i>D<sub>K</sub></i> + &Sigma; log <i>q</i> exceeds the ceiling.</sub>
-</p>
 
 ---
 
-## Five theorems for every $n$
+## Companion theorems for every $n$
 
-Full proofs appear in the [manuscript PDF](./paper/lonely-runner-k17.pdf) and [`proofs/THEOREMS.md`](./proofs/THEOREMS.md):
+Full statements and proof summaries appear in the [manuscript PDF](./paper/lonely-runner-k18.pdf) and [`proofs/THEOREMS_K18.md`](./proofs/THEOREMS_K18.md):
 
-1. **Bounded speeds ($\max V \le 1.9n$).** Whenever a prime $q$ satisfies $(3n+4)/2 \le q \le 2n+1$, prime reflection at $t = r/q$ proves $\mathrm{LRC}(n)$ on every $n$-element subset of $\{1, \dots, q-1\}$ ([`BoundedLRC.lean`](./lean/LRC17/LonelyRunner/BoundedLRC.lean)). Combining this window with explicit prime-gap bounds proves $\mathrm{LRC}(n)$ whenever $\max V \le 1.9n$ for all $n \ge 1$.
-2. **Single-runner deletion and Zhang's Question 8.4 (Lean 4).** Deleting speed $r$ in the upper half $n/2 < r \le n$ ($n \ge 2$) gives the exact maximum loneliness $\mathrm{ML}([n]\setminus\{r\}) = 1/r$; across the full range $1 \le r \le n-1$ ($n \ge 3$), $\mathrm{ML}([n]\setminus\{r\}) > 1/n$ ([`DeletionLRC.lean`](./lean/GeneralN/DeletionLRC.lean)).
-3. **Arbitrary two-entry modifications.** Every $n$-element set $V$ of positive integers satisfying $\lvert V \cap [n] \rvert \ge n - 2$ has $\mathrm{ML}(V) \ge 1/(n+1)$ for all $n \ge 1$.
-4. **Tight two-entry modifications (Zhang's Questions 8.1 and 8.2 for $\lvert R \rvert = 2$).** Every tight two-entry modification of $[n]$ satisfies $\max V < (1.51\log(n+1) + 52)(n+1) = O(n\log n)$ for all $n \ge 3$, with a complete parametric classification for $p \le n/2$ and an exact census up to $n = 510{,}509$.
-5. **Three doubling chains.** Every speed set $V$ partitioned into at most three doubling chains $\{a_i 2^j\}$ satisfies $\mathrm{ML}(V) \ge 1/(\lvert V \rvert + 1)$, and $c \ge 3$ chains satisfy $\mathrm{ML}(V) > 1/(\lvert V \rvert + c - 15/8)$.
+1. **Prime-count two-layer equivalence and dyadic critical splits (`Theorem 1.3`).** For any prime $p \ge 5$, $\mathrm{LRC}(p - 1)$ reduces without induction on smaller $K$ to heavy-layer pairs $V = U \cup pW$. At the critical split $|U| = (p+1)/2$, $|W| \le (p-3)/2$ with unbounded heights, the dyadic grid $\frac{1}{Hp}\mathbb{Z}$ ($H = 2^{\lfloor \log_2(p-1) \rfloor}$) always contains a witness for odd $W$ when $p \equiv 3 \pmod 4$ and for all $667$ primes $5 \le p \le 5000$, and for mixed $W$ ($4 \nmid w$) when $p \equiv 3 \pmod 4$ with sharp onset $p \ge 19$ (grid-blocked at $p = 7, 11$).
+2. **Crossing the $2K$ barrier via signed-class doubling orbits (`Theorem 1.4`).** When $2K + 3$ is prime, every $K$-subset of $[1, 2K+2]$ and every $K$-subset of the punctured triple-width box $[1, 3K+2] \setminus \{2K+3\}$ satisfies $\mathrm{LRC}(K)$ (extending to $[1, 3K+3] \setminus \{2K+3\}$ when $K + 1$ is also prime), as does every $K$-subset of $[1, 2N - 2c + 2]$ whenever $D = 2N + c$ is prime with $1 \le c \le N/3$.
 
 <p align="center">
-  <img src="./figures/f3_towards_larger_k_and_more_sets.png" width="820" alt="Per-prime search scaling and solved speed families for every n" />
+  <img src="./figures/f2_companion_boundaries.png" width="760" alt="Dyadic critical-split onset at p = 19 and signed-class doubling boxes beyond 2K" />
   <br />
-  <sub><b>Figure 3.</b> <b>a</b>: Apple-silicon core-hours per prime gate <i>q</i> and the 23&times; list-total cost reduction from lowered bounds and <code>sbdd4</code> at <i>K</i> = 17. <b>b</b>: bounded-speed regimes (1.9<i>n</i> for all <i>n</i>, exact finite searches up to 8<i>n</i>) and unbounded families settled for all <i>n</i> (arbitrary two-entry modifications of [<i>n</i>] and at most 3 doubling chains).</sub>
+  <sub><b>Figure 2.</b> Sharp boundaries of the two unconditional companion theorems: dyadic odd-moment nonvanishing and mixed critical-split onset at <i>p</i> = 19 (<b>Theorem 1.3</b>) and signed-class doubling orbit coverage on [1, 2<i>K</i> + 2] and the punctured triple-width box [1, 3<i>K</i> + 2] \ {2<i>K</i> + 3} (<b>Theorem 1.4</b>).</sub>
 </p>
 
 ---
 
 ## Lean 4 formalization and trust boundary
 
-All **77** Lean 4 files in [`lean/`](./lean/) compile under `leanprover/lean4:v4.36.0` with **zero `sorry`**, **zero `native_decide`**, and **zero custom axioms** (`#print axioms` checked across 317 declarations in [`AxiomAudit.lean`](./lean/LRC17/AxiomAudit.lean), using only `[propext, Classical.choice, Quot.sound]`).
+All **28** Lean 4 files in [`lean/`](./lean/) compile under `leanprover/lean4:v4.36.0` (Mathlib `fc4f59e5`) with **zero `sorry`**, **zero `admit`**, **zero `native_decide`**, and **zero custom axioms** (`#print axioms` checked in [`AxiomAuditK18.lean`](./lean/AxiomAuditK18.lean), depending only on `{propext, Classical.choice, Quot.sound}`).
 
-- **Unconditional kernel theorems (zero external hypotheses):** `lrc_zero` .. `lrc_seven` and `hypH_eight` ($K \le 7$, up to 8 runners, including Rosenfeld's eight-runner theorem), `LRC567.coord_le_of_counterexample` ($v_i \le (n(n+1)/2)^{n-1}$), `zhang_question_8_4` and `dist1_deletion_upper_half_ge`, `hasLR_of_prime_reflection` and `hasLR_of_two_mul_add_one_prime`, and `tight_of_succ_prime` / `tight_16_257`. Fifteen unconditional theorems are packaged for Comparator verification in [`silverdavi/lonely-runner-palomar`](https://github.com/silverdavi/lonely-runner-palomar).
-- **Parameterized frontier architecture ($K = 8 \dots 17$):** Formalizes the prime-sieve contradiction glue, exact rational and integer log inequalities for the 76-prime and 91-prime lists ([`ProductionNumerics.lean`](./lean/LRC17/LonelyRunner/ProductionNumerics.lean)), weighted shifts and cost tables for general $K$, `sbdd4` weighted-gain and orbit-pruning completeness ([`Search.lean`](./lean/LRC17/LonelyRunner/Search.lean), [`Level1Bridge.lean`](./lean/LRC17/LonelyRunner/UpTo15/Level1Bridge.lean)), census / 14-cover / tree / sporadic tight-orbit routes ([`ProductionRoutes.lean`](./lean/LRC17/LonelyRunner/ProductionRoutes.lean)), Schur-complement covolumes ([`FlagGeometry.lean`](./lean/LRC17/LonelyRunner/FlagGeometry.lean)), and Lemma $R^{++}$ / `PB`-to-`PD` staged closure ([`RppBound.lean`](./lean/LRC17/LonelyRunner/RppBound.lean)), taking the finite cover certificates and Korkine–Zolotarev reduced-basis bound as explicit hypotheses. Formalizing this stack caught seven hypothesis and boundary bugs before the production runs.
+- **Unconditional kernel theorems (zero external hypotheses):** `forced_lcm_dvd_prod_18`, `tight_18_325`, `tight_18_343`, `numeric18_ledger` / `numeric18_I_L5` (`log D18 + sum log q > 609.3` via `decide +kernel`), `pdd_exponent_bound`, `dyadic_horn_iff` and `q37_horn_traces` (`Proposition 2.5`), `lrc_pred_prime_iff_heavyPairs`, `dyadic_critical_odd_mod4_eq_3`, `dyadic_critical_odd_le_5000`, `dyadic_critical_mixed_ge_19`, `p7_grid_blocked`, `p11_grid_blocked` (`Theorem 1.3`), and `hasLR_of_two_mul_add_three_prime`, `hasLR_punctured_triple_box`, `hasLR_of_prime_offset` (`Theorem 1.4`).
+- **Parameterized `K = 18` reduction spine and standing hypothesis (H5):** `lrc18_of_arrows_ledger` ([`LedgerK18.lean`](./lean/LonelyRunner/LedgerK18.lean)) and `lrc18_of_sieve_and_routes` ([`K18Sieve.lean`](./lean/LonelyRunner/K18Sieve.lean)) formalize the prime-sieve contradiction taking $\mathrm{HypH}(18)$ ($K \le 17$), the audited product bound $\log \prod v_i < 609.3$, and the 102 per-prime divisibility certificates as explicit hypotheses. As at $K = 17$, the sharded level-1 `sbdd4` cover lists carry standing computational hypothesis H5 (completeness cross-checked on sampled tasks of every prime against independent `sbdd2` via `C1V4`). The independent final audit verdict is `NO GAP` (frozen evidence manifest SHA-256 `c80a1ec6636f87485ec9f31b1b8587ff7b5928e63e4f9ccf9b61cc76848f8af5`).
 
 <details>
-<summary><b>Module map across <code>lean/</code> (click to expand)</b></summary>
+<summary><b>Module map across <code>lean/</code> (28 files, click to expand)</b></summary>
 
 | Path | Role |
 |---|---|
-| `lean/LRC17/LonelyRunner/SmallLRC.lean`, `LRC4.lean` | Unconditional algebraic proofs of `LRC 0` .. `LRC 4` (`hypH_five`) |
-| `lean/LRC17/LonelyRunner/LRC5.lean`, `LRC6.lean`, `LRC7.lean`, `LRC7/*` | Unconditional ceiling $v_i \le (n(n+1)/2)^{n-1}$ + `decide +kernel` sieve proofs of `LRC 5` .. `LRC 7` (`hypH_eight`, 35 modules) |
-| `lean/GeneralN/DeletionLRC.lean` | Exact upper-half deletion loneliness `1/r` (`n >= 2`) and affirmative proof of Zhang's Question 8.4 |
-| `lean/LRC17/LonelyRunner/BoundedLRC.lean` | Prime-reflection theorem for speed sets in `{1, ..., q - 1}` |
-| `lean/LRC17/LonelyRunner/Lemma11.lean`, `UpTo15/TightPrime.lean` | Polynomial-method tight-orbit lifting `Tight K (K^2 + 1)` for all prime `K + 1` |
-| `lean/LRC17/LonelyRunner/Glue.lean`, `GlueNumerics.lean`, `ProductionNumerics.lean` | Prime-sieve log-product contradiction and kernel-checked 76-prime and 91-prime inequalities |
-| `lean/LRC17/LonelyRunner/Shift.lean`, `Budget.lean`, `BudgetTables.lean` | Weighted shift for general `K`, gcd cost tables (`N = 17, 18`), and divisor budget bounds |
-| `lean/LRC17/LonelyRunner/Search.lean`, `Level1Cover.lean`, `ForcedDivisors.lean` | `sbdd4` weighted-gain `(B)`/`(E)` pruning, unit-orbit canonization, and prime-power forced divisors |
-| `lean/LRC17/LonelyRunner/Criterion.lean`, `CertCheckers.lean`, `ProductionRoutes.lean`, `Tight.lean` | Dyadic lifting, census Lemma R, 14-cover divisibility, small-prime trees, and tight-orbit routes |
-| `lean/LRC17/LonelyRunner/FlagGeometry.lean`, `FlagBound.lean`, `RppBound.lean`, `ProductBound.lean` | Ellipsoidal inclusion, Schur-complement covolume, `R++`, `TorusPoints.lean`, `NearestPlane.lean`, `Waste.lean`, `Rounding.lean`, and two-stage `PB -> PD` (`Staged.lean`, `StagedBounds.lean`) |
-| `lean/LRC17/LonelyRunner/UpTo15/FlagNumerics.lean`, `Level1Bridge.lean`, `InductionLadder.lean` | `K = 4 .. 15` algebraic flag sieve and unified `K = 0 .. 17` inductive ladder |
-| `lean/LRC17/LonelyRunner/Master.lean`, `lean/LRC17/AxiomAudit.lean` | Master assembly theorems and `#print axioms` verification across 310+ declarations |
+| `lean/LonelyRunner/K18Numerics.lean` | `D18`, `forced_lcm_dvd_prod_18`, `tight_18_325`, `tight_18_343`, and kernel-checked `K = 18` log inequalities |
+| `lean/LonelyRunner/LedgerK18.lean` | Close-out 102-prime list `P18_ledger`, `numeric18_ledger`, single-prime drop variants, and `lrc18_of_arrows_ledger` |
+| `lean/LonelyRunner/K18Sieve.lean` | Squarefree-cofactor gain `pdd_exponent_bound`, hybrid/pure-tree route bridges (Theorem H), and `lrc18_of_sieve_and_routes` |
+| `lean/LonelyRunner/DyadicHorn.lean` | `Proposition 2.5`: `dyadic_horn_iff` and kernel verification of the `K = 18, q = 37` trace (`16,156` words, `905` orbits) |
+| `lean/LonelyRunner/PrimeTwoLayer.lean` | `Theorem 1.3(a)`: induction-free prime-count two-layer equivalence `lrc_pred_prime_iff_heavyPairs` |
+| `lean/LonelyRunner/DyadicCriticalSplit.lean` | `Theorem 1.3(b)-(c)`: odd-moment nonvanishing (`5 <= p <= 5000`), `p = 3 (mod 4)` mixed onset at `p >= 19`, and `p = 7, 11` grid blocks |
+| `lean/LonelyRunner/BoundedBeyond2K.lean` | `Theorem 1.4(a)-(c)`: signed-class doubling orbits on `[1, 2K+2]`, punctured triple-width box, and prime-offset window |
+| `lean/LonelyRunner/*.lean`, `UpTo15/*.lean` | 19 shared core modules from `LRC17` (`Defs`, `Glue`, `Shift`, `Search`, `Tight`, `Lemma11`, `ProductionNumerics`, `ProductionRoutes`, etc.) |
+| `lean/LonelyRunnerK18.lean`, `AxiomAuditK18.lean` | Root umbrella module and `#print axioms` audit across all crosswalk declarations |
 
 </details>
 
@@ -113,59 +92,50 @@ All **77** Lean 4 files in [`lean/`](./lean/) compile under `leanprover/lean4:v4
 
 ## Reproducing the verification
 
-### 1. Build the Lean 4 formalization and check axioms (~37 minutes; ~4 minutes for core spine)
+### 1. Verify the `K = 18` ledger and companion theorems (< 2 seconds, Python standard library only)
 
 ```bash
-cd lean/LRC17
+python3 repro/verify_k18_ledger.py
+python3 repro/verify_companion_theorems.py
+```
+
+### 2. Build the Lean 4 formalization and verify checksums
+
+```bash
+cd lean
+shasum -a 256 -c LEAN_SHA256SUMS.txt
 lake exe cache get
 lake build
 ```
-
-Verify file digests against [`lean/LEAN_SHA256SUMS.txt`](./lean/LEAN_SHA256SUMS.txt):
-
-```bash
-cd lean && shasum -a 256 -c LEAN_SHA256SUMS.txt
-```
-
-### 2. Verify and replay prime-gate cover certificates
-
-Download the certificate archives from the [GitHub Release](https://github.com/silverdavi/lonely-runner/releases/tag/v1.0.0) or [Zenodo (`10.5281/zenodo.24641893`)](https://doi.org/10.5281/zenodo.24641893):
-
-```bash
-# Verify archive checksums
-shasum -a 256 -c SHA256SUMS.txt
-
-# If downloading split (> 2 GiB) assets from GitHub Releases, reassemble first:
-cat certificates-k17-v1.0.0.tar.part-* > certificates-k17-v1.0.0.tar
-cat certificates-k3-to-k15-v1.0.0.tar.part-* > certificates-k3-to-k15-v1.0.0.tar
-```
-
-Standalone C++ and Python replay checkers (`check17r_v3.py`, `check17r.py`, `assemble17.sh`) are bundled in `lonely-runner-source-and-lean4-v1.0.0.tar.gz` and replay all 554 prime gates (`387` across $K = 3 \dots 15$, `76` at $K = 16$, and `91` at $K = 17$) in under 4 hours on one workstation.
 
 ---
 
 ## Repository structure
 
 ```text
-lonely-runner/
+lonely-runner (branch: k18)/
 ├── paper/
-│   └── lonely-runner-k17.pdf        # Compiled 11-page manuscript
-├── figures/                         # Vector PDFs and 300-dpi PNGs (f1, f2, f3)
+│   └── lonely-runner-k18.pdf              # Compiled manuscript
+├── figures/                               # Vector PDFs and 300-dpi PNGs (f1, f2)
 ├── proofs/
-│   └── THEOREMS.md                  # Complete theorem statements and proof overview
+│   └── THEOREMS_K18.md                    # Theorem catalog and proof overview
 ├── data/
-│   ├── canonical_state.json         # Machine-readable verification ledger
-│   ├── k16_primes.tsv               # 76 certified K = 16 prime gates + SHA-256 digests
-│   ├── k17_primes.tsv               # 91 certified K = 17 prime gates + SHA-256 digests
-│   └── citations_k3_15.md           # Literature and independent recertification table
+│   ├── canonical_state_k18.json           # Machine-readable K = 18 verification ledger
+│   ├── k18_primes.tsv                     # 102 certified K = 18 prime gates + SHA-256 digests
+│   └── accel_packages_sha256.tsv          # 6 accelerated BLOCK=1 packages (ROWSCHECK + VERIFY_BLOCK)
 ├── lean/
-│   ├── LRC17/                       # Unified 70-file Lake package (K = 0..17 + all-n)
-│   ├── GeneralN/DeletionLRC.lean    # Standalone Zhang Question 8.4 formalization
-│   ├── LRC16/                       # Standalone 6-file K = 16 modules
-│   └── LEAN_SHA256SUMS.txt          # Per-file SHA-256 manifest (77 zero-sorry files + AxiomAudit)
-├── CITATION.cff                     # Citation metadata (Concept DOI 10.5281/zenodo.24641893)
-├── .zenodo.json                     # Zenodo archival metadata
-└── LICENSE                          # MIT License
+│   ├── LonelyRunner/                      # 26 Lean 4 modules (19 shared core + 7 K = 18 / all-n modules)
+│   ├── LonelyRunnerK18.lean               # Root umbrella module
+│   ├── AxiomAuditK18.lean                 # Automated #print axioms verification
+│   ├── LEAN_SHA256SUMS.txt                # Per-file SHA-256 manifest (28 zero-sorry files)
+│   ├── lakefile.toml, lean-toolchain      # Pinned Lean 4.36.0 + Mathlib fc4f59e5
+│   └── check_k18.sh                       # Standalone clean-build and axiom audit script
+├── repro/
+│   ├── verify_k18_ledger.py               # 90-digit decimal ledger and prime-list verifier
+│   └── verify_companion_theorems.py       # Exact verification of Theorems 1.3 and 1.4
+├── CITATION.cff                           # Citation metadata (Concept DOI 10.5281/zenodo.24822931)
+├── .zenodo.json                           # Zenodo archival metadata
+└── LICENSE                                # MIT License
 ```
 
 ---
@@ -173,13 +143,13 @@ lonely-runner/
 ## Citation
 
 ```bibtex
-@misc{silver2026lonelyrunner,
+@misc{silver2026lonelyrunnerk18,
   author       = {Silver, David H.},
-  title        = {Unconditional computer-assisted proofs and {Lean 4} verification of the lonely runner conjecture up to 18 runners},
+  title        = {The lonely runner conjecture for 19 runners and unconditional {Lean 4} companion theorems},
   year         = {2026},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24641893},
-  url          = {https://github.com/silverdavi/lonely-runner}
+  doi          = {10.5281/zenodo.24822931},
+  url          = {https://github.com/silverdavi/lonely-runner/tree/k18}
 }
 ```
 

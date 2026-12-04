@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, Lean formalization, or certificate archive, please cite it using the metadata below."
-title: "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners"
+title: "The lonely runner conjecture for 19 runners and unconditional Lean 4 companion theorems"
 type: software
 authors:
   - family-names: "Silver"
@@ -8,11 +8,11 @@ authors:
     orcid: "https://orcid.org/0000-0002-3071-304X"
     affiliation: "Remiza"
     email: "david@remiza.ai"
-doi: "10.5281/zenodo.24641893"
-repository-code: "https://github.com/silverdavi/lonely-runner"
-url: "https://github.com/silverdavi/lonely-runner"
+doi: "10.5281/zenodo.24822931"
+repository-code: "https://github.com/silverdavi/lonely-runner/tree/k18"
+url: "https://github.com/silverdavi/lonely-runner/tree/k18"
 license: MIT
-date-released: "2026-11-29"
+date-released: "2026-12-04"
 keywords:
   - lonely runner conjecture
   - Diophantine approximation
