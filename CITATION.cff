@@ -10,6 +10,7 @@ authors:
     email: "david@remiza.ai"
 repository-code: "https://github.com/silverdavi/lonely-runner"
 url: "https://github.com/silverdavi/lonely-runner"
+doi: "10.5281/zenodo.25305946"
 license: MIT
 version: "2.0.0"
 date-released: "2026-12-16"

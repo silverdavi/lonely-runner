@@ -2,6 +2,7 @@
 
 <h1>The lonely runner conjecture: subproblems, machinery, barriers, and Lean 4 formalizations</h1>
 
+[![DOI v2.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
 [![Manuscript PDF](https://img.shields.io/badge/manuscript-PDF%20(34%20pp%20%C2%B7%20103%20refs)-0F766E)](./paper/lonely-runner-subproblems-barriers-sota.pdf)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-15%20packages%20%C2%B7%200%20sorry-1D4ED8)](./lean_sota/)
 [![Finite Frontier](https://img.shields.io/badge/unconditional-k%20%E2%89%A4%2018%20(19%20runners)-6D28D9)](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0)
@@ -116,6 +117,7 @@ See [`CITATION.cff`](./CITATION.cff). If you cite the panoramic survey, barriers
   author       = {Silver, David H.},
   title        = {Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture},
   year         = {2026},
-  howpublished = {GitHub and Zenodo archive, \url{https://github.com/silverdavi/lonely-runner}}
+  doi          = {10.5281/zenodo.25305946},
+  howpublished = {Zenodo and GitHub archive, \url{https://doi.org/10.5281/zenodo.25305946}}
 }
 ```
