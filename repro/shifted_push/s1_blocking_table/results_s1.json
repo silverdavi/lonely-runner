@@ -1,0 +1,1251 @@
+{
+  "task": "S1_exact_signed_shifted_blocking_table_b6_to_b25",
+  "definition": "b_N is the minimum number s of pairwise distinct nonzero signed real speeds v_1..v_s and phases phi_1..phi_s in R/Z covering R/Z by closed arcs ||v_i * t - phi_i|| <= 1/N (preventing strict clearance > 1/N). The universal adversarial whole-trajectory replacement threshold for N actual runners is b_N - 2.",
+  "summary_b_6_to_b_25": {
+    "6": 3,
+    "7": 4,
+    "8": 4,
+    "9": 5,
+    "10": 5,
+    "11": 6,
+    "12": 6,
+    "13": 7,
+    "14": 8,
+    "15": 9,
+    "16": 9,
+    "17": 10,
+    "18": 10,
+    "19": 11,
+    "20": 11,
+    "21": 12,
+    "22": 13,
+    "23": 13,
+    "24": 13,
+    "25": 14
+  },
+  "summary_replacement_threshold_6_to_25": {
+    "6": 1,
+    "7": 2,
+    "8": 2,
+    "9": 3,
+    "10": 3,
+    "11": 4,
+    "12": 4,
+    "13": 5,
+    "14": 6,
+    "15": 7,
+    "16": 7,
+    "17": 8,
+    "18": 8,
+    "19": 9,
+    "20": 9,
+    "21": 10,
+    "22": 11,
+    "23": 11,
+    "24": 11,
+    "25": 12
+  },
+  "N22_resolution": {
+    "b_22": 13,
+    "replacement_threshold": 11,
+    "note_on_dichotomy": "Size 11 is excluded both by monotonicity b_22 >= b_21 = 12 and by the four-frequency Fourier bound (clearance > 1/22 + 1/84700). The remaining 12-row branch reduces to 58,948 one-nonunit unit cores (all excluded on 11k meshes for k <= 7) and 279,678 primitive 12-unit magnitude lists of height <= 896 and lcm <= 50,280 (all excluded for both open and closed 1/22-covers). The 13-row N=23 witness covers at 1/23 < 1/22, establishing b_22 = 13.",
+    "nonunit_cores_tested": 58948,
+    "nonunit_max_k": 7,
+    "all_unit_primitive_lists": 279678,
+    "all_unit_max_speed": 896,
+    "all_unit_max_lcm": 50280,
+    "weak_clearance_pair_exclusions": 265049,
+    "weak_clearance_partition_exclusions": 14629,
+    "weak_clearance_distinct_partitions": 5307,
+    "weak_clearance_partition_nodes": 13094362,
+    "strict_clearance_finite_tests": 115987,
+    "strict_clearance_total_visits": 236925340
+  },
+  "blanco_criado_santos_N6_comparison": {
+    "signed_closed_b_6": 3,
+    "signed_closed_witness": [
+      {
+        "v": 1,
+        "phase_signed": "0",
+        "c_abs": "0"
+      },
+      {
+        "v": -1,
+        "phase_signed": "1/2",
+        "c_abs": "1/2"
+      },
+      {
+        "v": 2,
+        "phase_signed": "1/2",
+        "c_abs": "1/2"
+      }
+    ],
+    "signed_open_b_6_circ": 4,
+    "signed_open_witness_radius_1_8": [
+      {
+        "v": 1,
+        "phase_signed": "0",
+        "c_abs": "0"
+      },
+      {
+        "v": -1,
+        "phase_signed": "1/2",
+        "c_abs": "1/2"
+      },
+      {
+        "v": 2,
+        "phase_signed": "3/8",
+        "c_abs": "3/8"
+      },
+      {
+        "v": -2,
+        "phase_signed": "3/8",
+        "c_abs": "5/8"
+      }
+    ],
+    "signed_open_cells_at_1_8": 7,
+    "unsigned_positive_b_6_plus": 5,
+    "unsigned_positive_bcs_loneliness": "15/94",
+    "unsigned_positive_bcs_attainment_t": "125/188",
+    "unsigned_positive_bcs_cells_at_15_94": 26,
+    "unsigned_positive_bcs_cells_at_1_6": 29,
+    "unsigned_positive_bcs_witness": [
+      {
+        "v": 1,
+        "phase_signed": "0",
+        "c_abs": "0"
+      },
+      {
+        "v": 2,
+        "phase_signed": "23/47",
+        "c_abs": "23/47"
+      },
+      {
+        "v": 3,
+        "phase_signed": "19/47",
+        "c_abs": "19/47"
+      },
+      {
+        "v": 4,
+        "phase_signed": "1/2",
+        "c_abs": "1/2"
+      },
+      {
+        "v": 5,
+        "phase_signed": "36/47",
+        "c_abs": "36/47"
+      }
+    ],
+    "explanation": "In the signed relative-velocity model (an interior observer u_0 with runners on both sides), -1 and +1 are distinct nonzero speeds, so {-1, +1, +2} tiles R/Z with closed 1/6-arcs (b_6 = 3), while 4 signed speeds {-2, -1, +1, +2} cover with radius 1/8 < 1/6 (open 1/6-cover, b_6^circ = 4). In the unsigned positive-speed model 0 < v_1 < ... < v_s of Blanco-Criado-Santos, E(4) = 0 (Alcantara-Criado-Santos, arXiv:2506.13379 Cor. 1.4) gives L^b >= 1/5 > 1/6 for every 4 positive speeds, while {1, 2, 3, 4, 5} attains L^b = 15/94 < 1/6, giving unsigned b_6^+ = 5."
+  },
+  "table": [
+    {
+      "N": 6,
+      "ceil_N_over_2": 3,
+      "b_N": 3,
+      "replacement_threshold": 1,
+      "target_radius": "1/6",
+      "elementary_cells": 5,
+      "witness_source": "dyadic_closed_form_N6",
+      "lower_bound_proof": "Lebesgue measure bound: 2 * (2/6) = 2/3 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        }
+      ]
+    },
+    {
+      "N": 7,
+      "ceil_N_over_2": 4,
+      "b_N": 4,
+      "replacement_threshold": 2,
+      "target_radius": "1/7",
+      "elementary_cells": 11,
+      "witness_source": "dyadic_closed_form_N7",
+      "lower_bound_proof": "Lebesgue measure bound: 3 * (2/7) = 6/7 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "5/14",
+          "c_abs": "5/14"
+        },
+        {
+          "v": -2,
+          "phase_signed": "5/14",
+          "c_abs": "9/14"
+        }
+      ]
+    },
+    {
+      "N": 8,
+      "ceil_N_over_2": 4,
+      "b_N": 4,
+      "replacement_threshold": 2,
+      "target_radius": "1/8",
+      "elementary_cells": 7,
+      "witness_source": "dyadic_closed_form_N8",
+      "lower_bound_proof": "Lebesgue measure bound: 3 * (2/8) = 3/4 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "3/8",
+          "c_abs": "3/8"
+        },
+        {
+          "v": -2,
+          "phase_signed": "3/8",
+          "c_abs": "5/8"
+        }
+      ]
+    },
+    {
+      "N": 9,
+      "ceil_N_over_2": 5,
+      "b_N": 5,
+      "replacement_threshold": 3,
+      "target_radius": "1/9",
+      "elementary_cells": 19,
+      "witness_source": "dyadic_closed_form_N9",
+      "lower_bound_proof": "Lebesgue measure bound: 4 * (2/9) = 8/9 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "7/18",
+          "c_abs": "7/18"
+        },
+        {
+          "v": -2,
+          "phase_signed": "7/18",
+          "c_abs": "11/18"
+        },
+        {
+          "v": 4,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        }
+      ]
+    },
+    {
+      "N": 10,
+      "ceil_N_over_2": 5,
+      "b_N": 5,
+      "replacement_threshold": 3,
+      "target_radius": "1/10",
+      "elementary_cells": 11,
+      "witness_source": "dyadic_closed_form_N10",
+      "lower_bound_proof": "Lebesgue measure bound: 4 * (2/10) = 4/5 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "2/5",
+          "c_abs": "2/5"
+        },
+        {
+          "v": -2,
+          "phase_signed": "2/5",
+          "c_abs": "3/5"
+        },
+        {
+          "v": 4,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        }
+      ]
+    },
+    {
+      "N": 11,
+      "ceil_N_over_2": 6,
+      "b_N": 6,
+      "replacement_threshold": 4,
+      "target_radius": "1/11",
+      "elementary_cells": 23,
+      "witness_source": "dyadic_closed_form_N11",
+      "lower_bound_proof": "Lebesgue measure bound: 5 * (2/11) = 10/11 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "9/22",
+          "c_abs": "9/22"
+        },
+        {
+          "v": -2,
+          "phase_signed": "9/22",
+          "c_abs": "13/22"
+        },
+        {
+          "v": 4,
+          "phase_signed": "9/22",
+          "c_abs": "9/22"
+        },
+        {
+          "v": -4,
+          "phase_signed": "9/22",
+          "c_abs": "13/22"
+        }
+      ]
+    },
+    {
+      "N": 12,
+      "ceil_N_over_2": 6,
+      "b_N": 6,
+      "replacement_threshold": 4,
+      "target_radius": "1/12",
+      "elementary_cells": 15,
+      "witness_source": "dyadic_closed_form_N12",
+      "lower_bound_proof": "Lebesgue measure bound: 5 * (2/12) = 5/6 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "5/12",
+          "c_abs": "5/12"
+        },
+        {
+          "v": -2,
+          "phase_signed": "5/12",
+          "c_abs": "7/12"
+        },
+        {
+          "v": 4,
+          "phase_signed": "5/12",
+          "c_abs": "5/12"
+        },
+        {
+          "v": -4,
+          "phase_signed": "5/12",
+          "c_abs": "7/12"
+        }
+      ]
+    },
+    {
+      "N": 13,
+      "ceil_N_over_2": 7,
+      "b_N": 7,
+      "replacement_threshold": 5,
+      "target_radius": "1/13",
+      "elementary_cells": 27,
+      "witness_source": "dyadic_closed_form_N13",
+      "lower_bound_proof": "Lebesgue measure bound: 6 * (2/13) = 12/13 < 1",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "11/26",
+          "c_abs": "11/26"
+        },
+        {
+          "v": -2,
+          "phase_signed": "11/26",
+          "c_abs": "15/26"
+        },
+        {
+          "v": 4,
+          "phase_signed": "5/13",
+          "c_abs": "5/13"
+        },
+        {
+          "v": -4,
+          "phase_signed": "5/13",
+          "c_abs": "8/13"
+        },
+        {
+          "v": 8,
+          "phase_signed": "0",
+          "c_abs": "0"
+        }
+      ]
+    },
+    {
+      "N": 14,
+      "ceil_N_over_2": 7,
+      "b_N": 8,
+      "replacement_threshold": 6,
+      "target_radius": "1/14",
+      "elementary_cells": 32,
+      "witness_source": "dyadic_closed_form_N14",
+      "lower_bound_proof": "Four-frequency signed shifted endpoint Fourier theorem at m=7 (b_14 >= 8)",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 2,
+          "phase_signed": "3/7",
+          "c_abs": "3/7"
+        },
+        {
+          "v": -2,
+          "phase_signed": "3/7",
+          "c_abs": "4/7"
+        },
+        {
+          "v": 4,
+          "phase_signed": "5/14",
+          "c_abs": "5/14"
+        },
+        {
+          "v": -4,
+          "phase_signed": "5/14",
+          "c_abs": "9/14"
+        },
+        {
+          "v": 8,
+          "phase_signed": "1/14",
+          "c_abs": "1/14"
+        },
+        {
+          "v": -8,
+          "phase_signed": "1/14",
+          "c_abs": "13/14"
+        }
+      ]
+    },
+    {
+      "N": 15,
+      "ceil_N_over_2": 8,
+      "b_N": 9,
+      "replacement_threshold": 7,
+      "target_radius": "1/15",
+      "elementary_cells": 48,
+      "witness_source": "N15_9_f8_D360.json",
+      "lower_bound_proof": "Odd-target ratio-graph reduction to 149 multisets + exhaustive bit-set phase proofs",
+      "witness": [
+        {
+          "v": 8,
+          "phase_signed": "1/15",
+          "c_abs": "1/15"
+        },
+        {
+          "v": -8,
+          "phase_signed": "4/5",
+          "c_abs": "1/5"
+        },
+        {
+          "v": 6,
+          "phase_signed": "7/30",
+          "c_abs": "7/30"
+        },
+        {
+          "v": 4,
+          "phase_signed": "8/45",
+          "c_abs": "8/45"
+        },
+        {
+          "v": -4,
+          "phase_signed": "1/15",
+          "c_abs": "14/15"
+        },
+        {
+          "v": 2,
+          "phase_signed": "59/90",
+          "c_abs": "59/90"
+        },
+        {
+          "v": -2,
+          "phase_signed": "2/15",
+          "c_abs": "13/15"
+        },
+        {
+          "v": 1,
+          "phase_signed": "23/180",
+          "c_abs": "23/180"
+        },
+        {
+          "v": -1,
+          "phase_signed": "67/180",
+          "c_abs": "113/180"
+        }
+      ]
+    },
+    {
+      "N": 16,
+      "ceil_N_over_2": 8,
+      "b_N": 9,
+      "replacement_threshold": 7,
+      "target_radius": "1/16",
+      "elementary_cells": 30,
+      "witness_source": "N16_9_f6_D192.json",
+      "lower_bound_proof": "Monotonicity b_16 >= b_15 = 9 (also four-frequency Fourier theorem at m=8)",
+      "witness": [
+        {
+          "v": 6,
+          "phase_signed": "1/16",
+          "c_abs": "1/16"
+        },
+        {
+          "v": 4,
+          "phase_signed": "7/48",
+          "c_abs": "7/48"
+        },
+        {
+          "v": -4,
+          "phase_signed": "35/48",
+          "c_abs": "13/48"
+        },
+        {
+          "v": 3,
+          "phase_signed": "1/4",
+          "c_abs": "1/4"
+        },
+        {
+          "v": -3,
+          "phase_signed": "1/4",
+          "c_abs": "3/4"
+        },
+        {
+          "v": 2,
+          "phase_signed": "35/48",
+          "c_abs": "35/48"
+        },
+        {
+          "v": -2,
+          "phase_signed": "1/16",
+          "c_abs": "15/16"
+        },
+        {
+          "v": 1,
+          "phase_signed": "1/6",
+          "c_abs": "1/6"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/3",
+          "c_abs": "2/3"
+        }
+      ]
+    },
+    {
+      "N": 17,
+      "ceil_N_over_2": 9,
+      "b_N": 10,
+      "replacement_threshold": 8,
+      "target_radius": "1/17",
+      "elementary_cells": 48,
+      "witness_source": "N17_10_f8_D408.json",
+      "lower_bound_proof": "Odd-target ratio-graph reduction to 573 multisets + exhaustive physical phase proofs",
+      "witness": [
+        {
+          "v": 8,
+          "phase_signed": "1/17",
+          "c_abs": "1/17"
+        },
+        {
+          "v": 6,
+          "phase_signed": "3/34",
+          "c_abs": "3/34"
+        },
+        {
+          "v": 4,
+          "phase_signed": "3/34",
+          "c_abs": "3/34"
+        },
+        {
+          "v": -4,
+          "phase_signed": "27/34",
+          "c_abs": "7/34"
+        },
+        {
+          "v": 3,
+          "phase_signed": "31/68",
+          "c_abs": "31/68"
+        },
+        {
+          "v": -3,
+          "phase_signed": "3/68",
+          "c_abs": "65/68"
+        },
+        {
+          "v": 2,
+          "phase_signed": "13/68",
+          "c_abs": "13/68"
+        },
+        {
+          "v": -2,
+          "phase_signed": "19/34",
+          "c_abs": "15/34"
+        },
+        {
+          "v": 1,
+          "phase_signed": "83/204",
+          "c_abs": "83/204"
+        },
+        {
+          "v": -1,
+          "phase_signed": "19/204",
+          "c_abs": "185/204"
+        }
+      ]
+    },
+    {
+      "N": 18,
+      "ceil_N_over_2": 9,
+      "b_N": 10,
+      "replacement_threshold": 8,
+      "target_radius": "1/18",
+      "elementary_cells": 40,
+      "witness_source": "N18_10_f8_D432.json",
+      "lower_bound_proof": "Monotonicity b_18 >= b_17 = 10 (also four-frequency Fourier theorem at m=9)",
+      "witness": [
+        {
+          "v": 8,
+          "phase_signed": "1/18",
+          "c_abs": "1/18"
+        },
+        {
+          "v": 6,
+          "phase_signed": "1/9",
+          "c_abs": "1/9"
+        },
+        {
+          "v": 4,
+          "phase_signed": "1/9",
+          "c_abs": "1/9"
+        },
+        {
+          "v": -4,
+          "phase_signed": "7/9",
+          "c_abs": "2/9"
+        },
+        {
+          "v": 3,
+          "phase_signed": "17/36",
+          "c_abs": "17/36"
+        },
+        {
+          "v": -3,
+          "phase_signed": "1/36",
+          "c_abs": "35/36"
+        },
+        {
+          "v": 2,
+          "phase_signed": "7/36",
+          "c_abs": "7/36"
+        },
+        {
+          "v": -2,
+          "phase_signed": "5/9",
+          "c_abs": "4/9"
+        },
+        {
+          "v": 1,
+          "phase_signed": "5/12",
+          "c_abs": "5/12"
+        },
+        {
+          "v": -1,
+          "phase_signed": "1/12",
+          "c_abs": "11/12"
+        }
+      ]
+    },
+    {
+      "N": 19,
+      "ceil_N_over_2": 10,
+      "b_N": 11,
+      "replacement_threshold": 9,
+      "target_radius": "1/19",
+      "elementary_cells": 127,
+      "witness_source": "N19_11_walk_B24.json",
+      "lower_bound_proof": "Odd-prime folded 19-clock reduction to 1,839 multisets + M=57,76 sample exclusions",
+      "witness": [
+        {
+          "v": 4,
+          "phase_signed": "41/114",
+          "c_abs": "41/114"
+        },
+        {
+          "v": 3,
+          "phase_signed": "135/152",
+          "c_abs": "135/152"
+        },
+        {
+          "v": -3,
+          "phase_signed": "93/152",
+          "c_abs": "59/152"
+        },
+        {
+          "v": 8,
+          "phase_signed": "2/19",
+          "c_abs": "2/19"
+        },
+        {
+          "v": 6,
+          "phase_signed": "17/76",
+          "c_abs": "17/76"
+        },
+        {
+          "v": 12,
+          "phase_signed": "33/38",
+          "c_abs": "33/38"
+        },
+        {
+          "v": 24,
+          "phase_signed": "12/19",
+          "c_abs": "12/19"
+        },
+        {
+          "v": -6,
+          "phase_signed": "13/19",
+          "c_abs": "6/19"
+        },
+        {
+          "v": -8,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -24,
+          "phase_signed": "9/19",
+          "c_abs": "10/19"
+        },
+        {
+          "v": -4,
+          "phase_signed": "35/114",
+          "c_abs": "79/114"
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "ceil_N_over_2": 10,
+      "b_N": 11,
+      "replacement_threshold": 9,
+      "target_radius": "1/20",
+      "elementary_cells": 99,
+      "witness_source": "N20_11_walk_B24.json",
+      "lower_bound_proof": "Monotonicity b_20 >= b_19 = 11 (also four-frequency Fourier theorem at m=10)",
+      "witness": [
+        {
+          "v": 4,
+          "phase_signed": "13/30",
+          "c_abs": "13/30"
+        },
+        {
+          "v": 3,
+          "phase_signed": "57/80",
+          "c_abs": "57/80"
+        },
+        {
+          "v": 12,
+          "phase_signed": "1/2",
+          "c_abs": "1/2"
+        },
+        {
+          "v": 24,
+          "phase_signed": "3/20",
+          "c_abs": "3/20"
+        },
+        {
+          "v": -3,
+          "phase_signed": "63/80",
+          "c_abs": "17/80"
+        },
+        {
+          "v": 6,
+          "phase_signed": "7/8",
+          "c_abs": "7/8"
+        },
+        {
+          "v": -24,
+          "phase_signed": "3/4",
+          "c_abs": "1/4"
+        },
+        {
+          "v": -6,
+          "phase_signed": "1/40",
+          "c_abs": "39/40"
+        },
+        {
+          "v": 2,
+          "phase_signed": "217/240",
+          "c_abs": "217/240"
+        },
+        {
+          "v": -4,
+          "phase_signed": "9/10",
+          "c_abs": "1/10"
+        },
+        {
+          "v": -2,
+          "phase_signed": "51/80",
+          "c_abs": "29/80"
+        }
+      ]
+    },
+    {
+      "N": 21,
+      "ceil_N_over_2": 11,
+      "b_N": 12,
+      "replacement_threshold": 10,
+      "target_radius": "1/21",
+      "elementary_cells": 83,
+      "witness_source": "N21_12_walk_B24.json",
+      "lower_bound_proof": "Odd-target reduction to 6,207 multisets + 21-clock weighted and interleaved-cycle exclusions",
+      "witness": [
+        {
+          "v": 8,
+          "phase_signed": "6/7",
+          "c_abs": "6/7"
+        },
+        {
+          "v": 3,
+          "phase_signed": "43/84",
+          "c_abs": "43/84"
+        },
+        {
+          "v": 4,
+          "phase_signed": "4/21",
+          "c_abs": "4/21"
+        },
+        {
+          "v": 12,
+          "phase_signed": "2/7",
+          "c_abs": "2/7"
+        },
+        {
+          "v": -8,
+          "phase_signed": "10/21",
+          "c_abs": "11/21"
+        },
+        {
+          "v": -12,
+          "phase_signed": "13/21",
+          "c_abs": "8/21"
+        },
+        {
+          "v": 2,
+          "phase_signed": "11/14",
+          "c_abs": "11/14"
+        },
+        {
+          "v": -2,
+          "phase_signed": "5/7",
+          "c_abs": "2/7"
+        },
+        {
+          "v": 6,
+          "phase_signed": "10/21",
+          "c_abs": "10/21"
+        },
+        {
+          "v": -3,
+          "phase_signed": "83/84",
+          "c_abs": "1/84"
+        },
+        {
+          "v": -4,
+          "phase_signed": "1/7",
+          "c_abs": "6/7"
+        },
+        {
+          "v": -6,
+          "phase_signed": "3/7",
+          "c_abs": "4/7"
+        }
+      ]
+    },
+    {
+      "N": 22,
+      "ceil_N_over_2": 11,
+      "b_N": 13,
+      "replacement_threshold": 11,
+      "target_radius": "1/22",
+      "elementary_cells": 169,
+      "witness_source": "N23_13_walk_B36.json",
+      "lower_bound_proof": "One-nonunit exclusion (58,948 unit cores, k<=7) + all-unit height-896 catalogue exclusion (279,678 lists)",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "97/138",
+          "c_abs": "97/138"
+        },
+        {
+          "v": -1,
+          "phase_signed": "329/414",
+          "c_abs": "85/414"
+        },
+        {
+          "v": 9,
+          "phase_signed": "7/46",
+          "c_abs": "7/46"
+        },
+        {
+          "v": 12,
+          "phase_signed": "4/69",
+          "c_abs": "4/69"
+        },
+        {
+          "v": 3,
+          "phase_signed": "61/138",
+          "c_abs": "61/138"
+        },
+        {
+          "v": -3,
+          "phase_signed": "4/69",
+          "c_abs": "65/69"
+        },
+        {
+          "v": 2,
+          "phase_signed": "17/207",
+          "c_abs": "17/207"
+        },
+        {
+          "v": 6,
+          "phase_signed": "27/46",
+          "c_abs": "27/46"
+        },
+        {
+          "v": -9,
+          "phase_signed": "8/23",
+          "c_abs": "15/23"
+        },
+        {
+          "v": 18,
+          "phase_signed": "4/23",
+          "c_abs": "4/23"
+        },
+        {
+          "v": -2,
+          "phase_signed": "103/414",
+          "c_abs": "311/414"
+        },
+        {
+          "v": -6,
+          "phase_signed": "15/46",
+          "c_abs": "31/46"
+        },
+        {
+          "v": -12,
+          "phase_signed": "2/69",
+          "c_abs": "67/69"
+        }
+      ]
+    },
+    {
+      "N": 23,
+      "ceil_N_over_2": 12,
+      "b_N": 13,
+      "replacement_threshold": 11,
+      "target_radius": "1/23",
+      "elementary_cells": 118,
+      "witness_source": "N23_13_walk_B36.json",
+      "lower_bound_proof": "Odd-prime 23-clock reduction to 21,974 multisets + harmonic and 23k sample exclusions (k<=8)",
+      "witness": [
+        {
+          "v": 1,
+          "phase_signed": "97/138",
+          "c_abs": "97/138"
+        },
+        {
+          "v": -1,
+          "phase_signed": "329/414",
+          "c_abs": "85/414"
+        },
+        {
+          "v": 9,
+          "phase_signed": "7/46",
+          "c_abs": "7/46"
+        },
+        {
+          "v": 12,
+          "phase_signed": "4/69",
+          "c_abs": "4/69"
+        },
+        {
+          "v": 3,
+          "phase_signed": "61/138",
+          "c_abs": "61/138"
+        },
+        {
+          "v": -3,
+          "phase_signed": "4/69",
+          "c_abs": "65/69"
+        },
+        {
+          "v": 2,
+          "phase_signed": "17/207",
+          "c_abs": "17/207"
+        },
+        {
+          "v": 6,
+          "phase_signed": "27/46",
+          "c_abs": "27/46"
+        },
+        {
+          "v": -9,
+          "phase_signed": "8/23",
+          "c_abs": "15/23"
+        },
+        {
+          "v": 18,
+          "phase_signed": "4/23",
+          "c_abs": "4/23"
+        },
+        {
+          "v": -2,
+          "phase_signed": "103/414",
+          "c_abs": "311/414"
+        },
+        {
+          "v": -6,
+          "phase_signed": "15/46",
+          "c_abs": "31/46"
+        },
+        {
+          "v": -12,
+          "phase_signed": "2/69",
+          "c_abs": "67/69"
+        }
+      ]
+    },
+    {
+      "N": 24,
+      "ceil_N_over_2": 12,
+      "b_N": 13,
+      "replacement_threshold": 11,
+      "target_radius": "1/24",
+      "elementary_cells": 88,
+      "witness_source": "N24_13_ext_B36_general.json",
+      "lower_bound_proof": "Monotonicity b_24 >= b_23 = 13",
+      "witness": [
+        {
+          "v": 2,
+          "phase_signed": "11/54",
+          "c_abs": "11/54"
+        },
+        {
+          "v": 12,
+          "phase_signed": "49/72",
+          "c_abs": "49/72"
+        },
+        {
+          "v": -12,
+          "phase_signed": "17/72",
+          "c_abs": "55/72"
+        },
+        {
+          "v": 6,
+          "phase_signed": "7/36",
+          "c_abs": "7/36"
+        },
+        {
+          "v": 3,
+          "phase_signed": "143/144",
+          "c_abs": "143/144"
+        },
+        {
+          "v": 1,
+          "phase_signed": "413/432",
+          "c_abs": "413/432"
+        },
+        {
+          "v": -3,
+          "phase_signed": "73/144",
+          "c_abs": "71/144"
+        },
+        {
+          "v": -6,
+          "phase_signed": "13/18",
+          "c_abs": "5/18"
+        },
+        {
+          "v": -1,
+          "phase_signed": "245/432",
+          "c_abs": "187/432"
+        },
+        {
+          "v": 9,
+          "phase_signed": "7/48",
+          "c_abs": "7/48"
+        },
+        {
+          "v": -2,
+          "phase_signed": "25/54",
+          "c_abs": "29/54"
+        },
+        {
+          "v": 18,
+          "phase_signed": "5/12",
+          "c_abs": "5/12"
+        },
+        {
+          "v": -9,
+          "phase_signed": "17/48",
+          "c_abs": "31/48"
+        }
+      ]
+    },
+    {
+      "N": 25,
+      "ceil_N_over_2": 13,
+      "b_N": 14,
+      "replacement_threshold": 12,
+      "target_radius": "1/25",
+      "elementary_cells": 139,
+      "witness_source": "N25_14_ext_B36_general.json",
+      "lower_bound_proof": "Odd-target reduction to 66,954 multisets + 25-clock weighted, continuous-pair, and dyadic exclusions",
+      "witness": [
+        {
+          "v": 18,
+          "phase_signed": "6/25",
+          "c_abs": "6/25"
+        },
+        {
+          "v": 2,
+          "phase_signed": "28/45",
+          "c_abs": "28/45"
+        },
+        {
+          "v": 3,
+          "phase_signed": "19/75",
+          "c_abs": "19/75"
+        },
+        {
+          "v": 4,
+          "phase_signed": "28/45",
+          "c_abs": "28/45"
+        },
+        {
+          "v": -3,
+          "phase_signed": "37/150",
+          "c_abs": "113/150"
+        },
+        {
+          "v": 6,
+          "phase_signed": "7/25",
+          "c_abs": "7/25"
+        },
+        {
+          "v": -18,
+          "phase_signed": "0",
+          "c_abs": "0"
+        },
+        {
+          "v": -4,
+          "phase_signed": "34/75",
+          "c_abs": "41/75"
+        },
+        {
+          "v": 12,
+          "phase_signed": "16/75",
+          "c_abs": "16/75"
+        },
+        {
+          "v": -2,
+          "phase_signed": "2/45",
+          "c_abs": "43/45"
+        },
+        {
+          "v": 9,
+          "phase_signed": "14/25",
+          "c_abs": "14/25"
+        },
+        {
+          "v": -9,
+          "phase_signed": "47/50",
+          "c_abs": "3/50"
+        },
+        {
+          "v": -6,
+          "phase_signed": "119/150",
+          "c_abs": "31/150"
+        },
+        {
+          "v": -12,
+          "phase_signed": "53/75",
+          "c_abs": "22/75"
+        }
+      ]
+    }
+  ],
+  "replay_commands": [
+    "OMP_NUM_THREADS=1 python3 -B campaigns/2026-12-16_shifted_push/s1_blocking_table/verify_s1.py"
+  ]
+}

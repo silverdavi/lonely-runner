@@ -1,0 +1,23 @@
+primitive exceptions outside the special ray 337
+nonempty real blocker sets for displayed lift 235
+overlap candidates for the positive constructions
+4 1 (8,15) | (78/5,120/7) (126/5,184/7)
+4 2 (24,25) | (66/5,104/7) (114/5,24)
+9 2 (8,35/3) | (46/3,328/15)
+9 3 (10,77/5) | (26,28)
+9 5 (62/3,343/15) | (8,136/15)
+9 6 (26,133/5) | (10,88/5)
+11 6 (8,86/7) | (40/3,28)
+survivors after successive divisor tests
+factor modulus AA AB AC AD BB BC BD CC CD DD
+78 78 0 6 0 0 0 0 0 0 10 0
+85 6630 0 48 0 0 0 0 0 0 60 0
+102 6630 0 1 0 0 0 0 0 0 11 0
+130 6630 0 0 0 0 0 0 0 0 7 0
+90 19890 0 0 0 0 0 0 0 0 1 0
+110 218790 0 0 0 0 0 0 0 0 0 0
+small blocking tables for the longest-gap obstruction
+78 AB diagonal 6 31 37 64 67 70
+85 AB diagonal 14 18 20 32 39 47 50 62
+102 AB diagonal 10 12 39 61 90
+130 AB diagonal 7 38 67 72 105

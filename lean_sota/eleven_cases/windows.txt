@@ -1,0 +1,7 @@
+test all primitive multiple primitive_multiple
+nearest 6597 6535 182 173
+common_point 698 694 3 3
+common_winding 10 10 0 0
+integer_range 95 92 4 4
+separate_windings 478 459 41 33
+unresolved 209 156 61 33

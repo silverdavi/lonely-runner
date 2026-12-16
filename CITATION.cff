@@ -1,21 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this software, Lean formalization, or certificate archive, please cite it using the metadata below."
-title: "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners"
+title: "The lonely runner conjecture: subproblems, machinery, barriers, and Lean 4 formalizations"
+message: "If you use this manuscript, data, figures, or Lean 4 libraries, please cite this archive."
 type: software
 authors:
-  - family-names: "Silver"
-    given-names: "David H."
+  - family-names: Silver
+    given-names: David H.
     orcid: "https://orcid.org/0000-0002-3071-304X"
-    affiliation: "Remiza"
+    affiliation: "Remiza, Poughkeepsie, NY, USA"
     email: "david@remiza.ai"
-doi: "10.5281/zenodo.24641893"
 repository-code: "https://github.com/silverdavi/lonely-runner"
 url: "https://github.com/silverdavi/lonely-runner"
 license: MIT
-date-released: "2026-11-29"
+version: "2.0.0"
+date-released: "2026-12-16"
 keywords:
   - lonely runner conjecture
+  - view obstruction
   - Diophantine approximation
-  - view-obstruction
   - Lean 4
-  - computer-assisted proof
+  - formal verification
+  - shifted lonely runner conjecture

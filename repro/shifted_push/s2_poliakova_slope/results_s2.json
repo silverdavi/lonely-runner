@@ -1,0 +1,527 @@
+{
+  "task": "S2_general_N_phased_window_asymptotic_slope",
+  "poliakova_baseline": {
+    "paper": "arXiv:2609.23952",
+    "bound": "floor(n / 287)",
+    "asymptotic_slope": "1/287",
+    "asymptotic_slope_decimal": 0.003484320557491289
+  },
+  "schemes": {
+    "PH_layered_243_25": {
+      "rules": [
+        "t2421",
+        "t1917",
+        "sec3"
+      ],
+      "scales": "243^i * 25^j * b, gcd(b, 30) = 1",
+      "kappa_G_over_N": "101/15488",
+      "asymptotic_slope_E_over_n": "101/15387",
+      "asymptotic_slope_decimal": 0.006563982582699681,
+      "reciprocal_period": 152.34653465346534,
+      "ratio_vs_poliakova_1_287": 1.8838630012348085
+    },
+    "refined_layered_81_25": {
+      "rules": [
+        "t2421",
+        "t1917",
+        "sec3"
+      ],
+      "scales": "81^i * 25^j * b, gcd(b, 30) = 1",
+      "optimality_note": "Exact maximum-weight conflict-free scale set in {3^u * 5^w} for U_33",
+      "kappa_G_over_N": "101/15360",
+      "asymptotic_slope_E_over_n": "101/15259",
+      "asymptotic_slope_decimal": 0.006619044498328855,
+      "reciprocal_period": 151.07920792079207,
+      "ratio_vs_poliakova_1_287": 1.8996657710203815
+    },
+    "periodic_4rule_12step": {
+      "rules": [
+        "t2421",
+        "t1917",
+        "t1614",
+        "sec3"
+      ],
+      "scales": "19683^k * 625^l * b * m, gcd(b, 30) = 1, m in {3^u * 5^w : 0<=u<=4, 0<=w<=2}",
+      "kappa_G_over_N": "229971/32750848",
+      "asymptotic_slope_E_over_n": "229971/32520877",
+      "asymptotic_slope_decimal": 0.0070714882627550294,
+      "reciprocal_period": 141.41294771949507,
+      "ratio_vs_poliakova_1_287": 2.0295171314106937,
+      "fiber_steps": [
+        {
+          "T_threshold": 96,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 1,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "sec3",
+              "gain": 1
+            }
+          ]
+        },
+        {
+          "T_threshold": 120,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 2,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t1917",
+              "gain": 2
+            }
+          ]
+        },
+        {
+          "T_threshold": 216,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 3,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t2421",
+              "gain": 3
+            }
+          ]
+        },
+        {
+          "T_threshold": 864,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 4,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "sec3",
+              "gain": 1
+            },
+            {
+              "m": 5,
+              "rule": "t1917",
+              "gain": 2
+            },
+            {
+              "m": 9,
+              "rule": "sec3",
+              "gain": 1
+            }
+          ]
+        },
+        {
+          "T_threshold": 1080,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 5,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "sec3",
+              "gain": 1
+            },
+            {
+              "m": 5,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 9,
+              "rule": "sec3",
+              "gain": 1
+            }
+          ]
+        },
+        {
+          "T_threshold": 3000,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 6,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 9,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 25,
+              "rule": "t1917",
+              "gain": 2
+            }
+          ]
+        },
+        {
+          "T_threshold": 5400,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 7,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 25,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 45,
+              "rule": "sec3",
+              "gain": 1
+            }
+          ]
+        },
+        {
+          "T_threshold": 5832,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 8,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 25,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 27,
+              "rule": "t2421",
+              "gain": 3
+            }
+          ]
+        },
+        {
+          "T_threshold": 9720,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 9,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 25,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 45,
+              "rule": "sec3",
+              "gain": 1
+            },
+            {
+              "m": 81,
+              "rule": "t1917",
+              "gain": 2
+            }
+          ]
+        },
+        {
+          "T_threshold": 43200,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 10,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 25,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 45,
+              "rule": "sec3",
+              "gain": 1
+            },
+            {
+              "m": 81,
+              "rule": "t1917",
+              "gain": 2
+            },
+            {
+              "m": 225,
+              "rule": "t1614",
+              "gain": 2
+            }
+          ]
+        },
+        {
+          "T_threshold": 145800,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 11,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 25,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 45,
+              "rule": "sec3",
+              "gain": 1
+            },
+            {
+              "m": 81,
+              "rule": "t1917",
+              "gain": 2
+            },
+            {
+              "m": 675,
+              "rule": "t2421",
+              "gain": 3
+            }
+          ]
+        },
+        {
+          "T_threshold": 388800,
+          "delta_gain": 1,
+          "cumulative_fiber_gain": 12,
+          "applications": [
+            {
+              "m": 1,
+              "rule": "t2421",
+              "gain": 3
+            },
+            {
+              "m": 25,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 45,
+              "rule": "sec3",
+              "gain": 1
+            },
+            {
+              "m": 81,
+              "rule": "t1917",
+              "gain": 2
+            },
+            {
+              "m": 225,
+              "rule": "t1614",
+              "gain": 2
+            },
+            {
+              "m": 2025,
+              "rule": "t1614",
+              "gain": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "effective_all_n_bound": {
+    "valid_from_n": 95,
+    "formula": "e_eff(n) = max(1, floor((101/15387)*n - (15488/15387)*(R_Q(floor(15488*n/15387)) - 1))), where R_Q(N) = (14/5)*(I(N)+1)*(J(N)+1) + (101/162)*(I(N)+1) + 303/484, I(N) = floor(log_243(N/96)), J(N) = floor(log_25(N/96))",
+    "dominance_all_n_ge_1": "E(n) >= e_PH(n) >= max(floor(n/287), 2*floor(n/448), 3*floor(n/807)) for all n >= 1"
+  },
+  "thresholds_all_larger_n": {
+    "1": {
+      "poliakova_floor_n_287": 287,
+      "ph_243_25": 95,
+      "refined_81_25": 95,
+      "periodic_4rule_12step": 95
+    },
+    "2": {
+      "poliakova_floor_n_287": 574,
+      "ph_243_25": 118,
+      "refined_81_25": 118,
+      "periodic_4rule_12step": 118
+    },
+    "3": {
+      "poliakova_floor_n_287": 861,
+      "ph_243_25": 213,
+      "refined_81_25": 213,
+      "periodic_4rule_12step": 213
+    },
+    "4": {
+      "poliakova_floor_n_287": 1148,
+      "ph_243_25": 668,
+      "refined_81_25": 668,
+      "periodic_4rule_12step": 668
+    },
+    "5": {
+      "poliakova_floor_n_287": 1435,
+      "ph_243_25": 835,
+      "refined_81_25": 835,
+      "periodic_4rule_12step": 835
+    },
+    "6": {
+      "poliakova_floor_n_287": 1722,
+      "ph_243_25": 1050,
+      "refined_81_25": 1050,
+      "periodic_4rule_12step": 858
+    },
+    "7": {
+      "poliakova_floor_n_287": 2009,
+      "ph_243_25": 1241,
+      "refined_81_25": 1241,
+      "periodic_4rule_12step": 1049
+    },
+    "8": {
+      "poliakova_floor_n_287": 2296,
+      "ph_243_25": 1312,
+      "refined_81_25": 1312,
+      "periodic_4rule_12step": 1072
+    },
+    "9": {
+      "poliakova_floor_n_287": 2583,
+      "ph_243_25": 1503,
+      "refined_81_25": 1503,
+      "periodic_4rule_12step": 1239
+    },
+    "10": {
+      "poliakova_floor_n_287": 2870,
+      "ph_243_25": 1550,
+      "refined_81_25": 1550,
+      "periodic_4rule_12step": 1310
+    },
+    "15": {
+      "poliakova_floor_n_287": 4305,
+      "ph_243_25": 2265,
+      "refined_81_25": 2265,
+      "periodic_4rule_12step": 2025
+    },
+    "20": {
+      "poliakova_floor_n_287": 5740,
+      "ph_243_25": 2788,
+      "refined_81_25": 2788,
+      "periodic_4rule_12step": 2764
+    }
+  },
+  "sample_values_n": {
+    "95": {
+      "poliakova_floor_n_287": 0,
+      "e_eff_analytic": 1,
+      "e_PH_243_25": 1,
+      "e_refined_81_25": 1,
+      "e_periodic_4rule_12step": 1
+    },
+    "118": {
+      "poliakova_floor_n_287": 0,
+      "e_eff_analytic": 1,
+      "e_PH_243_25": 2,
+      "e_refined_81_25": 2,
+      "e_periodic_4rule_12step": 2
+    },
+    "213": {
+      "poliakova_floor_n_287": 0,
+      "e_eff_analytic": 1,
+      "e_PH_243_25": 3,
+      "e_refined_81_25": 3,
+      "e_periodic_4rule_12step": 3
+    },
+    "287": {
+      "poliakova_floor_n_287": 1,
+      "e_eff_analytic": 1,
+      "e_PH_243_25": 3,
+      "e_refined_81_25": 3,
+      "e_periodic_4rule_12step": 3
+    },
+    "500": {
+      "poliakova_floor_n_287": 1,
+      "e_eff_analytic": 1,
+      "e_PH_243_25": 3,
+      "e_refined_81_25": 3,
+      "e_periodic_4rule_12step": 3
+    },
+    "668": {
+      "poliakova_floor_n_287": 2,
+      "e_eff_analytic": 1,
+      "e_PH_243_25": 4,
+      "e_refined_81_25": 4,
+      "e_periodic_4rule_12step": 4
+    },
+    "835": {
+      "poliakova_floor_n_287": 2,
+      "e_eff_analytic": 2,
+      "e_PH_243_25": 5,
+      "e_refined_81_25": 5,
+      "e_periodic_4rule_12step": 5
+    },
+    "858": {
+      "poliakova_floor_n_287": 2,
+      "e_eff_analytic": 2,
+      "e_PH_243_25": 5,
+      "e_refined_81_25": 5,
+      "e_periodic_4rule_12step": 6
+    },
+    "1000": {
+      "poliakova_floor_n_287": 3,
+      "e_eff_analytic": 3,
+      "e_PH_243_25": 5,
+      "e_refined_81_25": 5,
+      "e_periodic_4rule_12step": 6
+    },
+    "1072": {
+      "poliakova_floor_n_287": 3,
+      "e_eff_analytic": 3,
+      "e_PH_243_25": 6,
+      "e_refined_81_25": 6,
+      "e_periodic_4rule_12step": 8
+    },
+    "2000": {
+      "poliakova_floor_n_287": 6,
+      "e_eff_analytic": 10,
+      "e_PH_243_25": 12,
+      "e_refined_81_25": 12,
+      "e_periodic_4rule_12step": 14
+    },
+    "5000": {
+      "poliakova_floor_n_287": 17,
+      "e_eff_analytic": 26,
+      "e_PH_243_25": 34,
+      "e_refined_81_25": 34,
+      "e_periodic_4rule_12step": 35
+    },
+    "10000": {
+      "poliakova_floor_n_287": 34,
+      "e_eff_analytic": 59,
+      "e_PH_243_25": 66,
+      "e_refined_81_25": 68,
+      "e_periodic_4rule_12step": 72
+    },
+    "50000": {
+      "poliakova_floor_n_287": 174,
+      "e_eff_analytic": 316,
+      "e_PH_243_25": 329,
+      "e_refined_81_25": 330,
+      "e_periodic_4rule_12step": 352
+    }
+  },
+  "lean_verification": {
+    "file": "CombinationTheorem.lean",
+    "theorems": [
+      "PHCombo.combination_theorem",
+      "PHCombo.combination_pad_gain",
+      "PHCombo.scheme_combHyp",
+      "PHCombo.scheme_all_n_gain",
+      "PHCombo.scheme81_combHyp",
+      "PHCombo.scheme81_all_n_gain"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile_seconds_1thread": 8.356
+  },
+  "replay_commands": [
+    "OMP_NUM_THREADS=1 python3 -B campaigns/2026-12-16_shifted_push/s2_poliakova_slope/verify_s2.py"
+  ]
+}

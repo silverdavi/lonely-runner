@@ -1,0 +1,261 @@
+==== check.sh run 2026-12-08 15:50:03 UTC on vm, 4 CPUs, load: 3.76 3.84 3.79
+$ lean --version
+  Lean (version 4.33.0, commit 5da8a13c67369827303c441170d2f4051339df4c, Release)
+$ sha256sum ../LN_lean/LNCover.lean *.lean *.py check.sh
+  4a99f1d09dd26c24b0fae79fdccdaded3ea50ed10c4bcba9706e73a9a870b9de  ../LN_lean/LNCover.lean
+  b3fe4ba2d3c6f223bfb46831746ecd0d428712242704f7d010a0bdb14f96782f  Consequences.lean
+  b7e0ccc26ae8256b28a1a20e945787650b983825e84612b6e41dfa24b57730d0  FCRules.lean
+  2f6f9b46fb68f2a22af0ab4800fbefad92e30b86d4a8ca4991fa3f0f54736c9a  PHLib.lean
+  8a876ba17151b8f9eeaeebd87819378e2c8c2d55683a04f3cfa6ace6b6b53fae  PHRules.lean
+  9841382e759ecad1f20851d81d03eec74a79f332d25ce9f4db1d36261282e0f7  PHSeg.lean
+  c7eaa4d338cda03ebaf7f11772c8a5c2f9204e9299e47b7f7fee25c9e50e6a53  Roster120.lean
+  9eebbfdfa6af8f3874261d3f6bc147380f7ea4d1e2bd4516cb6e34faa0f3bf93  Roster216.lean
+  6f82909033daec7f67a93254a81e3cff15b8ecf0cdb70f488e2531bcdaa541f9  Roster672.lean
+  c0523b4e1376fc9f6baddbcc4ca21d2eb79c9c325c57b9be7639e7953d53512c  Roster840.lean
+  72aab9447fdecdaecf36b35356bb0f9db62836da57e01b862404f5c90561fad5  Roster96.lean
+  050b95616aa6e48bb3db319827dce703898c81f349854f32f5d2bf365a63abd3  SchemeGain.lean
+  ad10bd62288777e738bb7fac4d26745dd39f0306235b9a6c528854dadd2de102  SmallN.lean
+  dea7e93e29519914c0beba2739510e52e9798221da8b365135be9cebd86f8e92  gen_ph.py
+  6cb18f632ba2990ce758bebcdc5eabbfaabaffb10457c3c43f0d22c76c7bdf7c  hand_proofs.py
+  367ca06fe9c4cc37447b3493313ba81ccda77a887c3794212bdc7a04125e40f9  check.sh
+$ grep -nE 'sorry|admit|native_decide|^ *axiom|unsafe|implemented_by|extern' *.lean ../LN_lean/LNCover.lean
+  (no matches)
+
+$ (cd ../LN_lean && nice -n 19 lean -j 1 -o $BUILD/LNCover.olean LNCover.lean)
+  (started 2026-12-08 15:50:03 UTC; wall 4.020 s, user 2.913 s, sys 0.235 s; peak RSS 545 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/PHLib.olean PHLib.lean
+  (started 2026-12-08 15:50:07 UTC; wall 1.005 s, user 0.836 s, sys 0.095 s; peak RSS 0 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/PHRules.olean PHRules.lean
+  (started 2026-12-08 15:50:08 UTC; wall 1.004 s, user 0.397 s, sys 0.089 s; peak RSS 1 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/PHSeg.olean PHSeg.lean
+  (started 2026-12-08 15:50:09 UTC; wall 1.005 s, user 0.719 s, sys 0.139 s; peak RSS 0 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/FCRules.olean FCRules.lean
+  (started 2026-12-08 15:50:10 UTC; wall 59.655 s, user 58.140 s, sys 0.434 s; peak RSS 900 MB)
+  'PHL.fc_t1917' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHL.fc_t2421' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHL.fc_sec3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHL.fc_t98' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHL.fc_t1614' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHL.fc_t1514' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHL.fc_ilp192' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/SchemeGain.olean SchemeGain.lean
+  (started 2026-12-08 15:51:10 UTC; wall 36.422 s, user 33.857 s, sys 1.763 s; peak RSS 2260 MB)
+  'PHSchemeGain.G_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSchemeGain.thresholds_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/SmallN.olean SmallN.lean
+  (started 2026-12-08 15:51:46 UTC; wall 2.019 s, user 1.410 s, sys 0.123 s; peak RSS 496 MB)
+  'PHSmallN.s5_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s5_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s5_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s5m_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s5m_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s5m_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s6_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s6_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s6_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s6b_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s6b_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s6b_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s7_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s7_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s7_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s8_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s8_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s8_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s9_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s9_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s9_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s10_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s10_attain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHSmallN.s10_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/Roster96.olean Roster96.lean
+  (started 2026-12-08 15:51:48 UTC; wall 16.239 s, user 14.116 s, sys 0.522 s; peak RSS 1032 MB)
+  'PHRoster96.ph96_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.ph96_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.ph96_combHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.ph96_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.E95_ge_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.ph96_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.ph96_maxspeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster96.ph96_pad_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/Roster120.olean Roster120.lean
+  (started 2026-12-08 15:52:04 UTC; wall 25.351 s, user 23.788 s, sys 0.547 s; peak RSS 1048 MB)
+  'PHRoster120.ph120_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.ph120_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.ph120_combHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.ph120_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.E118_ge_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.ph120_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.ph120_maxspeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster120.ph120_pad_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/Roster216.olean Roster216.lean
+  (started 2026-12-08 15:52:30 UTC; wall 76.077 s, user 74.788 s, sys 0.504 s; peak RSS 1138 MB)
+  'PHRoster216.ph216_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.ph216_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.ph216_combHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.ph216_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.E213_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.ph216_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.ph216_maxspeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster216.ph216_pad_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/Consequences.olean Consequences.lean
+  (started 2026-12-08 15:53:46 UTC; wall 1.017 s, user 0.232 s, sys 0.106 s; peak RSS 1 MB)
+  'PHConsequences.fail_k119' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHConsequences.fail_k215' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHConsequences.strict_k120' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/Roster672.olean Roster672.lean
+  (started 2026-12-08 15:53:47 UTC; wall 175.614 s, user 166.008 s, sys 0.866 s; peak RSS 1751 MB)
+  'PHRoster672.ph672_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.ph672_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.ph672_combHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.ph672_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.E668_ge_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.ph672_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.ph672_maxspeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster672.ph672_pad_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+$ LEAN_PATH=$BUILD nice -n 19 lean -j 1 -o $BUILD/Roster840.olean Roster840.lean
+  (started 2026-12-08 15:56:43 UTC; wall 291.295 s, user 283.871 s, sys 1.685 s; peak RSS 2487 MB)
+  'PHRoster840.ph840_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.ph840_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.ph840_combHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.ph840_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.E835_ge_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.ph840_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.ph840_maxspeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'PHRoster840.ph840_pad_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+  exit status 0
+
+check.sh exit status 0
+==== post-run receipts 2026-12-08 16:01:46 UTC, load: 3.98 4.07 3.96
+$ python3 --version
+  Python 3.13.18
+  (leanchecker below: <lean bin>/leanchecker of the same Lean 4.33.0 toolchain as lean above)
+
+$ nice -n 19 python3 -B gen_ph.py --out <fresh dir> all
+  (started 2026-12-08 16:01:46 UTC; wall 47.693 s, user 46.270 s, sys 0.340 s; peak RSS 414 MB)
+  rules: R, S, A identical to rule_verify.poliakova_rules() (alpha mod 1) for 6 rules and to rule_proof.py's ilp192 literal; sizes, gains, L match PH REPORT §2.2 for all 7
+  FC(t1917): Python mirror of fcB passes, 536 classes
+  FC(t2421): Python mirror of fcB passes, 882 classes
+  FC(sec3): Python mirror of fcB passes, 184 classes
+  FC(t98): Python mirror of fcB passes, 184 classes
+  FC(t1614): Python mirror of fcB passes, 564 classes
+  FC(t1514): Python mirror of fcB passes, 392 classes
+  FC(ilp192): Python mirror of fcB passes, 184 classes
+  Roster96: scheme [('sec3', 1)] (PH: [('sec3', 1)]), n=95, E=1, max v=190, D=388, R=4, arcs=9181, chain=5225 in 3 segments, M=131072
+  Roster120: scheme [('t1917', 1)] (PH: [('t1917', 1)]), n=118, E=2, max v=238, D=242, R=2, arcs=14058, chain=7917 in 4 segments, M=131072
+  Roster216: scheme [('t2421', 1)] (PH: [('t2421', 1)]), n=213, E=3, max v=430, D=868, R=4, arcs=45945, chain=26054 in 11 segments, M=262144
+  Roster672 (Nat checker): scheme [('t2421', 1), ('sec3', 7)] (PH: [('t2421', 1), ('sec3', 7)]), n=668, E=4, max v=1342, D=2692, R=4, arcs=450238, chain=263736 in 106 segments, K=4096, M=4194304, blocks 26x26
+  Roster840 (Nat checker): scheme [('t2421', 1), ('t1917', 7)] (PH: [('t2421', 1), ('t1917', 7)]), n=835, E=5, max v=1678, D=3364, R=4, arcs=702159, chain=413170 in 166 segments, K=4096, M=4194304, blocks 33x26
+  SmallN s5 (1..5), D 2.3(a): n=5 L=15/94 E=4/15 t*=125/188 D=94 R=15 arcs=16 cert=11
+  SmallN s5m (1..5), our MILP: n=5 L=15/94 E=4/15 t*=173/470 D=470 R=75 arcs=17 cert=10
+  SmallN s6 (1..6), D 2.3(a): n=6 L=9/67 E=4/9 t*=97/134 D=67 R=9 arcs=23 cert=13
+  SmallN s6b (2,3,4,5,6,8), D 2.3(a): n=6 L=2/15 E=1/2 t*=1/15 D=30 R=4 arcs=31 cert=19
+  SmallN s7 (1..7), our MILP (optimal per MILP): n=7 L=25/214 E=14/25 t*=189/214 D=1498 R=175 arcs=30 cert=17
+  SmallN s8 (1..8), our MILP incumbent: n=8 L=1/10 E=1 t*=1/2 D=840 R=84 arcs=38 cert=22
+  SmallN s9 (1..9), our MILP incumbent: n=9 L=58/625 E=45/58 t*=58/625 D=157500 R=14616 arcs=48 cert=27
+  SmallN s10 (1..10), our MILP incumbent: n=10 L=7/79 E=2/7 t*=72/79 D=83424 R=7392 arcs=60 cert=32
+  exit status 0
+
+$ cmp <fresh dir>/F F   for every generated file F
+  FCRules.lean: identical
+  PHRules.lean: identical
+  Roster120.lean: identical
+  Roster216.lean: identical
+  Roster672.lean: identical
+  Roster840.lean: identical
+  Roster96.lean: identical
+  SmallN.lean: identical
+
+$ nice -n 19 python3 -B hand_proofs.py
+  (started 2026-12-08 16:02:33 UTC; wall 1.007 s, user 0.043 s, sys 0.004 s; peak RSS 0 MB)
+  t1917: the text treats 19 of the 19 coefficients q
+  t2421: the text treats 24 of the 24 coefficients q
+  claims checked: 44 | problems: none
+  exit status 0
+
+$ python3 -I <inline script> Roster96.lean ../LN_lean/Poliakova95.lean   (ph96 vs LN pol95, phases mod 1)
+  (started 2026-12-08 16:02:34 UTC; wall 1.009 s, user 0.020 s, sys 0.004 s; peak RSS 7 MB)
+  ph96: 95 runners; LN pol95: 95 runners; same speeds: True; same phases mod 1: True
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker LNCover
+  (started 2026-12-08 16:02:35 UTC; wall 1.005 s, user 0.556 s, sys 0.136 s; peak RSS 0 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker PHLib
+  (started 2026-12-08 16:02:36 UTC; wall 1.006 s, user 0.242 s, sys 0.125 s; peak RSS 1 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker PHRules
+  (started 2026-12-08 16:02:37 UTC; wall 1.006 s, user 0.167 s, sys 0.140 s; peak RSS 1 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker PHSeg
+  (started 2026-12-08 16:02:38 UTC; wall 1.006 s, user 0.213 s, sys 0.152 s; peak RSS 1 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker FCRules
+  (started 2026-12-08 16:02:39 UTC; wall 59.459 s, user 58.187 s, sys 0.418 s; peak RSS 870 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker SchemeGain
+  (started 2026-12-08 16:03:39 UTC; wall 31.409 s, user 29.140 s, sys 0.987 s; peak RSS 2229 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker SmallN
+  (started 2026-12-08 16:04:10 UTC; wall 1.006 s, user 0.802 s, sys 0.136 s; peak RSS 1 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker Roster96
+  (started 2026-12-08 16:04:11 UTC; wall 15.213 s, user 13.867 s, sys 0.519 s; peak RSS 994 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker Roster120
+  (started 2026-12-08 16:04:27 UTC; wall 21.287 s, user 19.981 s, sys 0.684 s; peak RSS 1007 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker Roster216
+  (started 2026-12-08 16:04:48 UTC; wall 72.736 s, user 71.700 s, sys 0.532 s; peak RSS 1087 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker Consequences
+  (started 2026-12-08 16:06:01 UTC; wall 1.005 s, user 0.210 s, sys 0.152 s; peak RSS 0 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker Roster672
+  (started 2026-12-08 16:06:02 UTC; wall 149.641 s, user 147.862 s, sys 0.941 s; peak RSS 1698 MB)
+  exit status 0
+
+$ LEAN_PATH=$BUILD PATH=<lean bin>:$PATH nice -n 19 leanchecker Roster840
+  (started 2026-12-08 16:08:31 UTC; wall 258.213 s, user 254.924 s, sys 1.420 s; peak RSS 2413 MB)
+  exit status 0
+
+$ sha256sum ../LN_lean/LNCover.lean; find ../LN_lean ../PH_phased_window \( -name __pycache__ -o -name '*.olean' -o -name '*.ilean' \) | wc -l
+  4a99f1d09dd26c24b0fae79fdccdaded3ea50ed10c4bcba9706e73a9a870b9de  ../LN_lean/LNCover.lean
+  __pycache__/.olean/.ilean entries under LN_lean and PH_phased_window: 0
+
+post-run receipts done

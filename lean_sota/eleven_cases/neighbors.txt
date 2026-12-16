@@ -1,0 +1,17 @@
+pairs 58185
+components 220321776
+longest 116370
+with_blockers 33554
+blocker_incidences 318986
+max_blockers 32
+minimum_scaled 2677/986 at 1 3941
+nearest_scaled 4462/1621 at 3 4048
+common_scaled 23/7 or better
+chosen_scaled_excluding_1_2 188950814/57479639
+exception 1 2 9 13
+exception 4 7 31
+exception 6 31 90
+exception 7 10 49
+exception 7 25 81
+exception 9 34 110
+exception 47 106 405

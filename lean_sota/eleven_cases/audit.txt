@@ -1,0 +1,12 @@
+height_at_most 12000
+ordered_coprime_pairs 5471581
+components 39786329862
+other_than_two_longest 0
+pairs_with_blockers 2056722
+blocked_longest_gaps 4113444
+max_blockers 81 at 198 5561
+analytic_pairs 5413396
+formula_checks 4079890
+near_scaled 6574/2389 at 3 5968
+far_scaled 809/298 at 1 5957
+chosen_scaled 60411269/18383338 at 734 4163
