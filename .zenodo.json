@@ -37,6 +37,21 @@
       "identifier": "10.5281/zenodo.24822931",
       "relation": "continues",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23435305",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24088074",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24359604",
+      "relation": "cites",
+      "scheme": "doi"
     }
   ]
 }

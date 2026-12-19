@@ -1,0 +1,20 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c713628f59e697a8bc0c232e9beaeb360ad90add8f2406b176a60f256ef10444  Uniform.lean
+bash check_lean.sh (prebuilt imports, 31.772 s wall, exit 0)
+'UniformLRC.leverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.avoid_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.reverse_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.pooled_norm_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.enlarged_height' depends on axioms: [propext, Quot.sound]
+'UniformLRC.window_cap' depends on axioms: [propext]
+'UniformLRC.reuse_from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.comparison' depends on axioms: [propext]
+'UniformLRC.reuse_through_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.reuse_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.receipt_of_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.receipt_of_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.certified_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniformLRC.arithmetic' depends on axioms: [propext]
+'UniformLRC.induction_with_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]

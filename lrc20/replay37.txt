@@ -1,0 +1,10 @@
+level 0: 1 orbits of minimal covers on <= 18 classes (search nodes 18, emitted 1)
+rep K=18 q=37 J=6 qt=343 roots=1 ker=0 dp=0 mincut=0 piall=1 nopi=0
+L0 N=37 nodes=1 tight=0 | expansion: search=32068 minimalWF_emitted=16156 robustly_dead=1 other_parent=0 kept_with_repeats=16155 | by size: 18:1
+L1 N=74 nodes=905 tight=0 | expansion: search=3490459 minimalWF_emitted=1760386 robustly_dead=0 other_parent=0 kept_with_repeats=1760386 | by size: 18:905
+L2 N=148 nodes=871850 tight=0 | expansion: search=7155751 minimalWF_emitted=1927504 robustly_dead=0 other_parent=0 kept_with_repeats=1927504 | by size: 18:871850
+L3 N=296 nodes=963406 tight=0 | expansion: search=997414 minimalWF_emitted=150 robustly_dead=0 other_parent=0 kept_with_repeats=150 | by size: 18:963406
+L4 N=592 nodes=75 tight=1 | expansion: search=80 minimalWF_emitted=0 robustly_dead=0 other_parent=0 kept_with_repeats=0 | by size: 18:75
+L5 N=1184 nodes=0 tight=0 | expansion: search=0 minimalWF_emitted=0 robustly_dead=0 other_parent=0 kept_with_repeats=0 | by size:
+L6 N=2368 nodes=0 tight=0 | expansion: search=0 minimalWF_emitted=0 robustly_dead=0 other_parent=0 kept_with_repeats=0 | by size:
+open=0 max_children=2822 RESULT CLOSED

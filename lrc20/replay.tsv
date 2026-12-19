@@ -1,0 +1,681 @@
+k	q	tier	mode	route	reason	stat_found	stat_expected	lean_segments	source_digest	segment_elapsed_sum_s	fresh_tree_wall_s	historical_replay_cpu_s	historical_plain_cpu_s
+10	127	A-warm	embedded	sbdd4	Lean reassembly passed	1	1	92	b985fb8dde551c93f579b4b62db6ddb1b7831cf283cd397412187ac185e77286	5940			
+10	131	A-warm	embedded	sbdd4	Lean reassembly passed	1	1	38	e8d0060901466d7a4a1c04d36d92e182b86e641feb68fa1328e60c138cd32f2e	2344			
+10	137	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+10	139	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	277	83bb1b3feed801874539f60d4ab1f3c9530852d98d429ae96f26d4109758a034				
+10	149	A-warm	embedded	sbdd4	Lean reassembly passed	1	1	96	043e467190071a2dc73ec248312beb3fcd563f138481cc3d2734458600e25b87	12872			
+10	151	A-warm	embedded	sbdd4	Lean reassembly passed	1	1	63	fe6cf6791755952aeddd06f315780cc15a0ba4828fee6212f7f2de77c72305fa	6612			
+10	157	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	179	f1961daf944af782233255ee22ca75dd65f9ca6f0fae62099b3ff63d5ed52a65				
+10	163	A-warm	embedded	sbdd4	Lean reassembly passed	1	1	41	30ee72d68dd393db24202e12db89bf693f9a3dcf304a0d901e5ce331871b7522	17848			
+10	167	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	232	ed80a0131037bb68727f247f5850c5f736125580317b34a8de54839321c9f4e3				
+10	173	A-warm	embedded	sbdd4	Lean reassembly passed	1	1	53	60f64e25ef6204ce96a07860e0906aeec7f42368ba0c1e00b6b08f5c50b699a8	6673			
+10	179	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	115	62a5d0ede3b89c86425dcead06704c36b4e79b7abdfd0ed3a0fce00692a8eb00				
+10	181	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	96	add68100799698488e99d54125abe28eb1c2d76d40105642f8d1bdaf8bbd5ef8				
+10	191	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	95	7b35fa412c3ef0481c4a0aba58706645ceb21826ed076dd36abfe8433f84497f				
+10	193	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	79	7cd7154b55b145d93c025a7a442c55b901d982d1bac4b5b7a9a33a54185d9536				
+10	197	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	65	bbce3cf50f23cc78f0fde73072f1390915c4fc2c2d9c5d8982f4b8a70d1d060f				
+10	199	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	148	dee280134179ddbe94bcbface4b651ea79900875cbb79b6b306ffac4d40d738d				
+10	211	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	87	4687e9f0442a1807e546035bc6f6354143c384b86a2269b6154f24c2599ea99d				
+10	223	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	104	4f4fd416111722dab0f2a506e3c1b4f5e4fb47496e19fca5d8d653d6afcaafb0				
+10	227	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	82	5f8f717a286a6c461acf0979545be437ee682a8a15f9ecb99a97e14d5e825c8d				
+10	229	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	73	4638ef0be06eaffc7ea441117f7bd4d113b272a5f44f7b9ff921bb7077addc9f				
+10	233	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	130	edff659e61967a2f95a3f35c090a2f139d431dca066d5b211c8bde114045d574				
+10	239	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	98	6e77f3ba0117d68c94aa52f7b38bee9ff8db066b73549eb183f9f5bff344d337				
+10	241	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	86	0618dec70e15930602b501b1807b7601ea2cb4dc0ffc203f6ff0e075074a3c73				
+10	251	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	114	c8ea727ca7294ccb04852fdbd8d3bbdbdcd46f25e097a95e562bdc93f742a9be				
+10	257	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	165	b5f9bb5a934ed5341f4cd31946bda69b7a127edf3cd5bb71e4ebc0ba15703cb6				
+10	263	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	131	eb228018554d84ad9962f9ea8cf3b308fcba66c6d1346f3d5ec7affb4920abb9				
+10	269	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	192	c0d0107ccc7fe1bf30379c61946cd3ca79f7e473a63d1be033daade001b7f971				
+10	271	A-src	embedded	sbdd4	all sources present, compilation unconfirmed	1	1	188	33a37c3dd4f0e624dc5b3218f7d85268e9b456b66287f103a08bc1f812eda2ae				
+10	277	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+10	281	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	191	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	193	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	197	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	199	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	211	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	223	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	227	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	229	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	233	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	239	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	241	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	251	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	257	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	263	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	269	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	271	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	277	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	281	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	283	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	293	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	307	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	311	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	313	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	317	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	331	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	337	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	347	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	349	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	353	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	359	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	367	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	373	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	379	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	383	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	389	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	397	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+11	401	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	157	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	163	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	167	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	173	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	179	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	181	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	191	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	193	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	197	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	199	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	211	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	223	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	227	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	229	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	233	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	239	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	241	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	251	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	257	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	263	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	269	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	271	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	277	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	281	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	283	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	293	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	307	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	311	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	313	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	317	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	331	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	337	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	347	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	349	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	353	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	359	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	367	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	373	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	379	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	383	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	389	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	397	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	401	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	409	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	419	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	421	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	431	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	433	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	439	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+12	443	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	149	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	151	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	157	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	163	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	167	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	173	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	179	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	181	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	191	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	193	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	197	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	199	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	211	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	223	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	227	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	229	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	233	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	239	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	241	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	251	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	257	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	263	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	269	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	271	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	277	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	281	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	283	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	293	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	307	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	311	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	313	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	317	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	331	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	337	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	347	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	349	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	353	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	359	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	367	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	373	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	379	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	383	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	389	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	397	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	401	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	409	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	419	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	421	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	431	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	433	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	439	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	443	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	449	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+13	457	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	139	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	149	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	157	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	163	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	167	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	173	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	179	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	181	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	191	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	193	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	197	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	199	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	211	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	223	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	227	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	229	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	233	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	239	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	241	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	251	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	257	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	263	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	269	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	271	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	277	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	281	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	283	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	293	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	307	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	311	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	313	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	317	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	331	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	337	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	347	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	349	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	353	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	359	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	367	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	373	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	379	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	383	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	389	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	397	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	401	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	409	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	419	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	421	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	431	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	433	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	439	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	443	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	449	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	457	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	461	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	463	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	467	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	479	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	487	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	491	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	499	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	503	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	509	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	521	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	523	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	541	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	547	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	557	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	563	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	569	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	571	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	577	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+14	587	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	181	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	191	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	211	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	223	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	233	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	239	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	241	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	251	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	257	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	263	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	269	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	271	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	277	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	281	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	283	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	293	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	307	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	311	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	313	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	317	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	331	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	337	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	347	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	349	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	353	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	359	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	367	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	373	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	379	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	383	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	389	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	397	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	401	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	409	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	419	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	421	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	431	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	433	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	439	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	443	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	449	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	1	1						
+15	457	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	461	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	463	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	467	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	479	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	487	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	491	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	499	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	503	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	509	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	2	2						
+15	521	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	3	3						
+15	523	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	3	3						
+15	541	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	3	3						
+15	547	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	3	3						
+15	557	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	4	4						
+15	563	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	4	4						
+15	569	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	4	4						
+15	571	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	4	4						
+15	577	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	4	4						
+15	587	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	5	5						
+15	593	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	5	5						
+15	599	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	5	5						
+15	601	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	5	5						
+15	607	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	6	6						
+15	613	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	6	6						
+15	617	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	6	6						
+15	619	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	6	6						
+15	631	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	7	7						
+15	641	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	8	8						
+15	643	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	8	8						
+15	647	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	8	8						
+15	653	S	cover-shards	sbdd4	compressed covers hashed, C1V4 sampled, historical terminal verdict	9	9						
+16	257	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	263	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	269	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	271	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	277	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	281	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	283	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	293	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	307	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	311	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	313	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	317	U	external-generator	small	hash-pinned 14-cover generator, no independent full enumeration shown	2	2						
+16	331	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	337	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	347	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	349	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	353	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	359	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	367	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	373	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	379	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	383	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	389	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	397	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	401	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	409	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	419	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	421	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	431	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	433	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	439	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	443	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	449	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	457	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	461	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	463	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	467	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	479	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	487	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	491	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	499	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	503	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	509	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	521	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	523	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	541	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	547	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	557	U	single-engine	sbdd	cover list and lift replay, no second full enumeration shown	2	2						
+16	563	S	sampled	sbdd4	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	569	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	571	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	577	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	587	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	593	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	599	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	601	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	607	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	613	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	617	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	619	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	631	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	641	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	643	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	647	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	653	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	659	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	661	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	673	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	677	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	683	S	sampled	sbdd4	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	691	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	701	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	709	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	719	B	two-runs	sbdd2,sbdd4	two full engines, cover list, archived lift replay	6	6						
+16	727	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+16	733	S	sampled	sbdd2	C1/C1V4 sampled, cover list and lift replay	3	3						
+17	31	A-log	tree-replay	small-prime-tree	second implementation, archived replay and plain logs agree at all levels	3	3					128	210
+17	53	A-log	tree-replay	small-prime-tree	second implementation, archived replay and plain logs agree at all levels	3	3					360	630
+17	71	A-log	tree-replay	small-prime-tree	second implementation, archived replay and plain logs agree at all levels	3	3					456	635
+17	173	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	179	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	191	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	193	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	197	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	199	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	211	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	223	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	227	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	229	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	233	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	239	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	241	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	251	S	sampled	census-a	C1/C1V4 sampled, terminal checks per route	1	1						
+17	257	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	263	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	269	S	sampled	census-a	C1/C1V4 sampled, terminal checks per route	1	1						
+17	271	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	277	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	281	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	283	S	census	census-a	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	293	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	307	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	311	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	313	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	317	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	331	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	337	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	347	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	349	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	353	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	359	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	367	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	373	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	379	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	383	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	389	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	397	S	census	census-b	C1 sampled per certificate, two row testers, enumeration unconfirmed	1	1						
+17	401	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	409	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	419	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	421	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	431	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	433	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	439	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	443	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	449	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	457	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	461	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	463	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	467	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	479	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	487	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	491	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	499	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	503	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	509	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	521	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	523	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	541	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	547	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	557	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	563	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	569	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	571	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	577	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	587	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	593	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	599	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	601	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	607	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	613	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	617	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	619	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	631	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	641	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	643	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	647	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	653	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	659	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	661	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	673	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	677	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	683	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	691	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	701	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	709	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+17	719	S	sampled	clean	C1/C1V4 sampled, terminal checks per route	2	2						
+18	31	C	tree-tally	tree-pure	recovered units, roots matched, internal branches supported by tallies	1	1						
+18	37	A	independent-tree	tree-pure	fresh independent replay, all node and tight counts agree, open=0	1	1				13.904		
+18	53	C	tree-tally	tree-pure	recovered units, roots matched, internal branches supported by tallies	1	1						
+18	71	C	tree-tally	tree-pure	recovered units, roots matched, internal branches supported by tallies	1	1						
+18	73	C	tree-tally	tree-pure	recovered units, roots matched, internal branches supported by tallies	1	1						
+18	127	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	131	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	137	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	149	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	151	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	157	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	163	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	167	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	173	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	179	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	181	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	191	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	193	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	197	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	199	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	211	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	223	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	227	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	239	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	241	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	251	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	257	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	263	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	269	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	271	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	277	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	281	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	283	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	293	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	307	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	311	U	hybrid	hybrid	stage log and hybrid verdict, full tree and census replay unconfirmed	1	1						
+18	313	S	sampled	gate-block-accel	C1V4 sampled, release ledger and stage records	1	1						
+18	317	S	sampled	gate-block-accel	C1V4 sampled, release ledger and stage records	1	1						
+18	331	S	sampled	gate-block-accel	C1V4 sampled, release ledger and stage records	1	1						
+18	337	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	347	S	sampled	gate-block-accel	C1V4 sampled, release ledger and stage records	1	1						
+18	349	S	sampled	gate-block-accel	C1V4 sampled, release ledger and stage records	1	1						
+18	353	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	359	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	367	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	373	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	379	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	383	S	sampled	gate-block-accel	C1V4 sampled, release ledger and stage records	1	1						
+18	389	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	397	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	401	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	409	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	419	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	421	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	431	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	433	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	439	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	443	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	449	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	457	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	461	S	sampled	gate-block	C1V4 sampled, release ledger and stage records	1	1						
+18	463	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	467	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	479	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	487	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	491	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	499	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	503	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	509	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	521	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	523	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	541	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	547	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	557	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	563	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	569	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	571	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	577	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	587	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	593	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	599	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	601	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	607	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	613	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	617	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	619	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	631	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	641	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	643	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	647	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	653	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	659	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	661	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	673	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	677	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	683	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	691	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	701	S	sampled	gate-c1v4	C1V4 sampled, release ledger and stage records	1	1						
+18	709	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	719	S	sampled	gate-c1v4	C1V4 sampled, release ledger and stage records	1	1						
+18	727	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+18	733	S	sampled	gate-clean	C1V4 sampled, release ledger and stage records	1	1						
+19	29	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	31	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	37	C	tree-tally	special	tree inputs, level counts and open=0 checked, internal nodes unconfirmed								
+19	59	C	tree-tally	special	tree inputs, level counts and open=0 checked, internal nodes unconfirmed								
+19	67	open	no-index	special	frozen index incomplete								
+19	71	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	73	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	79	C	tree-tally	special	tree inputs, level counts and open=0 checked, internal nodes unconfirmed								
+19	89	open	no-index	special	frozen index incomplete								
+19	97	open	no-index	special	frozen index incomplete								
+19	109	open	no-index	special	frozen index incomplete								
+19	113	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	127	open	no-index	regular	frozen index incomplete								
+19	131	open	no-index	regular	frozen index incomplete								
+19	137	open	no-index	regular	frozen index incomplete								
+19	139	open	no-index	regular	frozen index incomplete								
+19	149	open	no-index	regular	frozen index incomplete								
+19	151	open	no-index	regular	frozen index incomplete								
+19	157	open	no-index	regular	frozen index incomplete								
+19	163	open	no-index	regular	frozen index incomplete								
+19	167	open	no-index	regular	frozen index incomplete								
+19	173	open	no-index	regular	frozen index incomplete								
+19	179	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	191	open	no-index	regular	frozen index incomplete								
+19	193	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	197	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	199	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	211	open	no-index	regular	frozen index incomplete								
+19	223	open	no-index	regular	frozen index incomplete								
+19	227	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	229	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	233	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	239	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	251	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	257	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	263	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	269	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	271	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	277	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	281	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	283	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	293	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	307	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	311	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	313	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	317	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	331	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	337	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	347	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	349	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	353	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	359	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	367	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	373	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	379	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	383	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	389	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	397	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	401	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	409	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	419	U	special-index	special	special record, full independent enumeration unconfirmed								
+19	421	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	431	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	433	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	439	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	443	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	449	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	457	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	461	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	463	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	467	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	479	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	487	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	491	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	499	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	503	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	509	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	521	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	523	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	541	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	547	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	557	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	563	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	569	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	571	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	577	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	587	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	593	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	599	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	601	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	607	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	613	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	617	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
+19	619	U	offset-index	regular	offset and lift references, no per-node enumeration proof shown								
