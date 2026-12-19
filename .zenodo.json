@@ -1,10 +1,10 @@
 {
-  "title": "Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture (manuscript, figures, and 15 Lean 4 libraries)",
+  "title": "The lonely runner conjecture holds for up to twenty runners: manuscript, Lean 4 verification, and unified archive (v3.0.0)",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "MIT",
-  "description": "Panoramic 34-page manuscript (103 references), architectural map and expository diagrams, reproducible shifted-LRC verification scripts, and 15 zero-sorry, zero-native_decide Lean 4 formalizations (Lean v4.36.0) covering ten subproblem vectors of the lonely runner conjecture: pure-kernel Lean 4 proofs for LRC(0..9) (LaneFarkasVM) and KZ covolumes for 4 <= k <= 16, four-rung universal lower-bound ladder above 0.500/k (0.505/k Lean core, 0.514/k all-k rational audit, 0.53605/k effective, 0.561/k asymptotic) and Hu-Jing Conjecture Y refutation, bounded-height [1,2N] and Lean 9k/5 bounds, Lean resolution of Zhang Open Question 8.4, 36-theorem Lean PhysicalLifts, 45-module Lean eleven_cases, Lean general-N phased-window shifted combination theorem and 2.03x Poliakova capacity-loss packing, exact signed blocking numbers b_6..b_25 (b_22 = 13), and proved method barriers for each specialized paradigm. Unconditional finite-count frontier remains k <= 18 (19 runners; companion Zenodo archives 10.5281/zenodo.24641893 and 10.5281/zenodo.24822931).",
+  "description": "Verification archive accompanying 'The lonely runner conjecture holds for up to twenty runners' (1 <= k <= 19) and the companion subproblems survey. Includes the 12-page manuscript, the 2-page C++20 enumerator correctness note, pure-kernel Lean 4 proofs for 1 <= k <= 9 (LRC89, zero external certificates, standard axioms only), Uniform.lean (common LCM induction and exact integer comparisons across 10 <= k <= 19), Retained.lean (strict integer verification across all 925 k=19 leaf pairs on the certified 92-prime route), the standalone exact-rational verifier verify.py, three-cell witness tables (cells.json), and 15 Lean 4 libraries.",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -24,7 +24,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v2.0.0",
+      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v3.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

@@ -1,0 +1,11 @@
+k  gates    ln_limit   ln_supply   ln_margin  method
+10    30   151.137983  168.859498   17.721515  three intervals
+11    37   187.808382  219.485010   31.676628  three intervals
+12    50   233.322065  295.266258   61.944193  three intervals
+13    54   283.995656  317.519190   33.523534  three intervals
+14    73   334.750000  436.269073  101.519073  three intervals
+15    73   394.110868  451.906584   57.795716  three intervals
+16    76   459.919641  483.551071   23.631430  three intervals
+17    91   533.242398  557.019561   23.777163  three intervals
+18   102   613.466132  615.293767    1.827636  three intervals
+19    94   548.748258  548.750685    0.002428  Window 45, pending
