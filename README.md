@@ -3,7 +3,7 @@
 <h1>The lonely runner conjecture: subproblems, machinery, barriers, and Lean 4 formalizations</h1>
 
 [![DOI v2.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
-[![Manuscript PDF](https://img.shields.io/badge/manuscript-PDF%20(34%20pp%20%C2%B7%20103%20refs)-0F766E)](./paper/lonely-runner-subproblems-barriers-sota.pdf)
+[![Manuscript PDF](https://img.shields.io/badge/manuscript-PDF%20(36%20pp%20%C2%B7%20109%20refs)-0F766E)](./paper/lonely-runner-subproblems-barriers-sota.pdf)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-15%20packages%20%C2%B7%200%20sorry-1D4ED8)](./lean_sota/)
 [![Finite Frontier](https://img.shields.io/badge/unconditional-k%20%E2%89%A4%2018%20(19%20runners)-6D28D9)](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0)
 [![DOI k<=18](https://zenodo.org/badge/DOI/10.5281/zenodo.24822931.svg)](https://doi.org/10.5281/zenodo.24822931)
@@ -107,6 +107,12 @@ python3 repro/shifted_push/s2_poliakova_slope/verify_s2.py
 python3 repro/shifted_push/s3_universal_lower/verify_s3.py
 python3 repro/shifted_push/s4_shared_clearance/verify_s4.py
 ```
+
+## Related prior Lean 4 formalizations
+
+In addition to the literature cited in the manuscript, two earlier public Lean 4 releases by Vico Bonfioli directly overlap with bounded-speed and fixed-count results in this archive:
+- **[`ElVec1o/lonely-runner-covering`](https://github.com/ElVec1o/lonely-runner-covering):** v1.0.0 (17 Oct 2026, [doi:10.5281/zenodo.23435305](https://doi.org/10.5281/zenodo.23435305)) formalized Theorem D (`dense_floor_of_prime`, `Delta2DenseWindow.lean`), proving $\mathrm{ML}(V) \ge 1/(m+1)$ for any $m$-subset of $[1, 2m]$ whenever $2m + 1$ is prime—predating `hasLR_of_two_mul_add_one_prime` in `BoundedLRC.lean` (29 Nov 2026). Version v1.1.0 (9 Nov 2026, [doi:10.5281/zenodo.24088074](https://doi.org/10.5281/zenodo.24088074)) also provides a Lean-verified table proving the $[1, 2m]$ bound for every $2 \le m \le 126$ (composite $2m + 1$ included), predating our `[1, 2N]` verification for $m \le 126$.
+- **[`ElVec1o/lonely-runner-eight-and-nine-runners`](https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners)** ([doi:10.5281/zenodo.24359604](https://doi.org/10.5281/zenodo.24359604)): independent Lean 4 kernel proofs for $8$ and $9$ runners ($k = 7, 8$).
 
 ## Citation
 

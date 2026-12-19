@@ -28,6 +28,10 @@ Formalizes the elementary all-`n` bounded-speed theorems (packing criterion and 
 6. **Corollaries**:
    * `hasLR_of_two_mul_add_one_prime`: whenever `(2n + 1).Prime`, every `n`-subset of `{1, …, 2n}`
      has the Lonely Runner property (valid for all `n`, including `n = 1` via `lrc_one`).
+     Note: this `2n + 1` prime statement was previously formalized and released in Lean 4 by
+     Vico Bonfioli as `dense_floor_of_prime` (Theorem D in `ElVec1o/lonely-runner-covering` v1.0.0,
+     17 Oct 2026, `doi:10.5281/zenodo.23435305`), together with a Lean-verified table on `[1, 2m]`
+     for all `2 ≤ m ≤ 126` (v1.1.0, 9 Nov 2026, `doi:10.5281/zenodo.24088074`).
    * `hasLR_four_of_le_eight`: settles the `n = 4` prime-gap exception (`[8, 9]` has no prime) on
      the full `[1, 2n] = [1, 8]` box via the 5-set partition `{1}, {5}, {2, 7}, {3, 6}, {4, 8}`.
    * Vector (`HasLR`) forms for injective `v : Fin n → ℕ`.
@@ -477,7 +481,13 @@ theorem hasLR_of_prime_reflection {n q : ℕ} (hq : q.Prime)
 /-- **Corollary 2.1 (`hasLR_of_two_mul_add_one_prime`).**  Whenever `(2 * n + 1).Prime`, every
 set `s` of `n` distinct speeds in `{1, …, 2n}` has the Lonely Runner property.
 (Valid for all `n`: `n = 0` is vacuous as `1` is not prime, `n = 1` follows from `lrc_one`, and
-`n ≥ 2` follows from `hasLR_of_prime_reflection` at `q = 2n + 1`.) -/
+`n ≥ 2` follows from `hasLR_of_prime_reflection` at `q = 2n + 1`.)
+
+*Prior Lean formalization:* This statement was earlier formalized and released in Lean 4 by
+Vico Bonfioli as `dense_floor_of_prime` (`Delta2DenseWindow.lean`, Theorem D in
+`ElVec1o/lonely-runner-covering` v1.0.0, 17 Oct 2026, `doi:10.5281/zenodo.23435305`); the same
+archive (v1.1.0, 9 Nov 2026, `doi:10.5281/zenodo.24088074`) also proves the `[1, 2m]` statement
+in Lean for every `2 ≤ m ≤ 126`. -/
 theorem hasLR_of_two_mul_add_one_prime {n : ℕ} (hp : (2 * n + 1).Prime)
     {s : Finset ℕ} (hcard : s.card = n) (hs : ∀ v ∈ s, 1 ≤ v ∧ v ≤ 2 * n) :
     ∃ t : ℝ, ∀ v ∈ s, 1 / ((n : ℝ) + 1) ≤ dist1 (t * (v : ℝ)) := by

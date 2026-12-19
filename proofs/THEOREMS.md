@@ -35,6 +35,8 @@ Suppose $v = (v_1, \dots, v_K)$ is a primitive counterexample ($\gcd(v_1, \dots,
 ### Theorem A (prime-reflection bounded-speed theorem; Lean 4 core in `BoundedLRC.lean`)
 For every $n \ge 1$ and every prime $q$ with $(3n + 4)/2 \le q \le 2n + 1$, every $n$-subset $V \subseteq \{1, \dots, q - 1\}$ satisfies $\mathrm{ML}(V) \ge 1/(n+1)$. Consequently, $\mathrm{LRC}(n)$ holds whenever $\max V \le 1.9n$ for all $n \ge 1$, and no non-trivial subset of $\{1, \dots, q-1\}$ is tight for primes $q \in [(3n+2)/2, 2n+1]$.
 
+*Prior Lean 4 credit:* The special case $q = 2n + 1$ prime (`hasLR_of_two_mul_add_one_prime`) matches Theorem D (`dense_floor_of_prime`) previously formalized and released in Lean 4 by Vico Bonfioli in [`ElVec1o/lonely-runner-covering`](https://github.com/ElVec1o/lonely-runner-covering) v1.0.0 (17 Oct 2026, [doi:10.5281/zenodo.23435305](https://doi.org/10.5281/zenodo.23435305)); v1.1.0 of the same archive (9 Nov 2026, [doi:10.5281/zenodo.24088074](https://doi.org/10.5281/zenodo.24088074)) also includes a Lean-verified table proving the $[1, 2m]$ bound for all $2 \le m \le 126$.
+
 ### Theorem B (exact deletion loneliness and Zhang's Question 8.4; Lean 4 in `DeletionLRC.lean`)
 1. For every $n \ge 2$ and $n/2 < r \le n$, $\mathrm{ML}([n] \setminus \{r\}) = 1/r$.
 2. For every $n \ge 3$ and $1 \le r \le n - 1$, $\mathrm{ML}([n] \setminus \{r\}) > 1/n$, resolving Zhang's Question 8.4 unconditionally.
