@@ -2,18 +2,18 @@
 
 <h1>The lonely runner conjecture: subproblems, machinery, barriers, and Lean 4 formalizations</h1>
 
-[![DOI v2.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
-[![Manuscript PDF](https://img.shields.io/badge/manuscript-PDF%20(36%20pp%20%C2%B7%20109%20refs)-0F766E)](./paper/lonely-runner-subproblems-barriers-sota.pdf)
+[![DOI v3.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
+[![20-Runner Paper](https://img.shields.io/badge/20--runner%20paper-PDF%20(12%20pp)-0F766E)](./lrc20/lonely_runner_up_to_twenty_runners.pdf)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-15%20packages%20%C2%B7%200%20sorry-1D4ED8)](./lean_sota/)
-[![Finite Frontier](https://img.shields.io/badge/unconditional-k%20%E2%89%A4%2018%20(19%20runners)-6D28D9)](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0)
+[![Finite Frontier](https://img.shields.io/badge/verified-k%20%E2%89%A4%2019%20(20%20runners)-6D28D9)](./lrc20/)
 [![DOI k<=18](https://zenodo.org/badge/DOI/10.5281/zenodo.24822931.svg)](https://doi.org/10.5281/zenodo.24822931)
 [![License: MIT](https://img.shields.io/badge/license-MIT-334155)](./LICENSE)
 
-[**Panoramic Paper (PDF)**](./paper/lonely-runner-subproblems-barriers-sota.pdf) · [**Claims Summary**](./paper/SOTA_CLAIMS.md) · [**Lean 4 Suite (`lean_sota/`)**](./lean_sota/) · [**Shifted Repro (`repro/`)**](./repro/shifted_push/) · [**`K = 18` Release (`k18-v1.0.0`)**](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0) · [**Zenodo (`K <= 17`)**](https://doi.org/10.5281/zenodo.24641893)
+[**20-Runner Paper (PDF)**](./lrc20/lonely_runner_up_to_twenty_runners.pdf) · [**`lrc20/` Archive**](./lrc20/) · [**Panoramic Survey (PDF)**](./paper/lonely-runner-subproblems-barriers-sota.pdf) · [**Lean 4 Suite (`lean_sota/`)**](./lean_sota/) · [**`K = 18` Release (`k18-v1.0.0`)**](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0) · [**Zenodo (`K <= 17`)**](https://doi.org/10.5281/zenodo.24641893)
 
 </div>
 
-Public companion repository for [*Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture*](./paper/lonely-runner-subproblems-barriers-sota.pdf) (David H. Silver, 2026), together with the verified unconditional finite-count archives for $1 \le k \le 18$ (up to **19 runners**), **15** zero-`sorry`, zero-`native_decide` Lean 4 formalizations, reproducible verification scripts, and expository diagrams.
+Public verification repository for [*The lonely runner conjecture holds for up to twenty runners*](./lrc20/lonely_runner_up_to_twenty_runners.pdf) ($1 \le k \le 19$, **20 runners**, in [`lrc20/`](./lrc20/): unified $\mathrm{lcm}$ reduction, pure-kernel Lean 4 proofs for $1 \le k \le 9$, `Uniform.lean` and `Retained.lean` exact integer checks across all 678 certified prime gates, standalone exact-rational verifier `verify.py`, and the 2-page C++20 correctness note `enumerators.pdf`) together with [*Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture*](./paper/lonely-runner-subproblems-barriers-sota.pdf) (David H. Silver, 2026), **15** zero-`sorry`, zero-`native_decide` Lean 4 formalizations, reproducible verification scripts, and expository diagrams.
 
 **Convention.** $\mathrm{LRC}(k)$ denotes $k$ moving runners with distinct positive integer speeds $V = \{v_1, \dots, v_k\}$ starting at $0$ alongside one stationary observer ($N = k + 1$ total runners on $\mathbb{T} = \mathbb{R}/\mathbb{Z}$). The maximum loneliness is $\mathrm{ML}(V) = \max_{t \in \mathbb{T}} \min_{v \in V} \lVert t v \rVert$, and $\mathrm{LRC}(k)$ asserts $\mathrm{ML}(V) \ge 1/(k+1)$ for every $k$-element set $V \subset \mathbb{Z}_{>0}$.
 
@@ -34,7 +34,7 @@ Public companion repository for [*Subproblems, machinery, barriers, and new boun
 | Vector | Pre-paper baseline | New positive theorems | Proved barrier or refutation |
 |---|---|---|---|
 | **I. Relaxations & exact regions** | LP bounds; first-lap $k=5$ | Lean LP optimum $\Lambda(1/(k+1))=(k+1)/2$; exact non-convex $F(1,2,3)$ & local $F(1..k)$; 45-file Lean 6-speed blocker ($>7/24$) | All order-$J \le 22$ hierarchies refuted; Conjecture W refuted on $(1,2,3)$; 1-speed extension $A(V)=2/17 > 1/9$ |
-| **II. Fixed runner counts & grids** | $k \le 7$ (published), $k \le 15$ (preprints) | Unconditional $k \le 18$ (19 runners); **pure-kernel Lean $k \le 9$** (10 runners) & KZ $4 \le k \le 16$; all-prime $\mathrm{GOOD}(4..7,p)$; RSD $k^*=45$ | Reservoir $\le k^2 + o(k^2)$ nats + $q^{8.33}$ LP floor $\implies 0.70$--$0.77$ OOM/$k$ scaling; composite-$q$ $C_1$ ($q=280$) refuted |
+| **II. Fixed runner counts & grids** | $k \le 7$ (published), $k \le 15$ (preprints) | **$k \le 19$ (20 runners; unified $\mathrm{lcm}$ + 92-prime closure)**; **pure-kernel Lean $k \le 9$** (10 runners) & KZ $4 \le k \le 16$; all-prime $\mathrm{GOOD}(4..7,p)$; RSD $k^*=45$ | Reservoir $\le k^2 + o(k^2)$ nats + $q^{8.33}$ LP floor $\implies 0.70$--$0.77$ OOM/$k$ scaling; composite-$q$ $C_1$ ($q=280$) refuted |
 | **III. Universal lower gaps & coprime** | $(1+c)/(2k)$ ($c \ll 10^{-4}$); coprime $2/(3k)$; Lean $2^{-117}$ | Four-rung ladder: **$0.505/k$** (Lean), **$0.514/k$** (all $k \ge 2$), **$0.53605/k$** (eff.), **$0.561/k$** (asymp.); $\exp(-10^{66})$; coprime $g_{1/2} > 1/127$ | Hu--Jing Conjecture Y refuted ($<1/905$ at $n=864$); $n=459$ peeling ceiling $<0.556/k$ |
 | **IV. Bounded height $\le 2N$** | $1.2k$; $2k-o(k)$; ineff. $(2+\varepsilon)N$ | Exact $[1,2N]$ for $N \le 12{,}735$ & prime $2N+c$; all-$k$ $2k - 20 - \frac{2k+1}{25\ln^2 k}$; Lean $9k/5$ to $1.1\times 10^6$; $\le 4$ hole runs | Universal $(k+1)$-atom window measures vanish identically for $C > 2$; $O(k^2)$ gate onset refuted |
 | **V. Outliers, deletions & spectra** | Goddyn--Wong tight sets; $29r \le N$ | **Lean proof of Zhang Open Question 8.4**; $A_7$ ($\forall k$) & $A_8$ ($k \ge 153$); $35{,}960$ 4-hole sets; Conj. O.3 for $29r \le N$; $\omega^3+1$ core | Sharp $r \le \log^* N + O(1)$ tight-deletion spacing (Lean); branch blowup in $r$ gives 0 nats on generic $r=k$ |
