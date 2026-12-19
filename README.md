@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>The lonely runner conjecture: subproblems, machinery, barriers, and Lean 4 formalizations</h1>
+<h1>The lonely runner conjecture holds for up to twenty runners: proofs, subproblems, barriers, and Lean 4 formalizations</h1>
 
 [![DOI v3.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
 [![20-Runner Paper](https://img.shields.io/badge/20--runner%20paper-PDF%20(12%20pp)-0F766E)](./lrc20/lonely_runner_up_to_twenty_runners.pdf)
