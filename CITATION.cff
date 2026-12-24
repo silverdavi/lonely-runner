@@ -12,8 +12,8 @@ repository-code: "https://github.com/silverdavi/lonely-runner"
 url: "https://github.com/silverdavi/lonely-runner"
 doi: "10.5281/zenodo.25305946"
 license: MIT
-version: "3.0.0"
-date-released: "2026-12-19"
+version: "4.0.0"
+date-released: "2026-12-24"
 keywords:
   - lonely runner conjecture
   - view obstruction

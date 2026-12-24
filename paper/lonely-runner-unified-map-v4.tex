@@ -1,0 +1,771 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+
+% Color palette (clean academic slate/teal/indigo/amber)
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{indigo}{HTML}{3730A3}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slatebg}{HTML}{F8FAFC}
+\definecolor{tealbg}{HTML}{F0FDFA}
+\definecolor{amberbg}{HTML}{FFFBEB}
+\definecolor{indigobg}{HTML}{EEF2FF}
+\definecolor{grayline}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=indigo,
+  citecolor=accent,
+  urlcolor=indigo,
+  pdftitle={A Unified Map of the Lonely Runner Conjecture: Verified Bounds, Formalizations, Spectra, Random Phase Transitions, and Open Frontiers},
+  pdfauthor={David H. Silver}
+}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation shortcuts
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\LRC}{\mathrm{LRC}}
+\newcommand{\sLRC}{\mathrm{sLRC}}
+\newcommand{\GOOD}{\mathrm{GOOD}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\taglean}{\textcolor{indigo}{\textbf{Lean-FULL}}}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.2em}\textbf{A Unified Map of the Lonely Runner Conjecture:\\
+Verified Bounds, Formalizations, Spectra, Random Phase Transitions, and Open Frontiers}\\[0.35em]
+\large Release \texttt{v4.0.0} Unified Monograph}
+\author{David H.\ Silver}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present the unified \texttt{v4.0.0} reference map of the Lonely Runner Conjecture ($\LRC(k)$: $k$ moving runners with distinct positive integer speeds $V=\{v_1,\dots,v_k\}$ and one stationary observer, $N=k+1$ total runners). Building on our \texttt{v3.0.0} verification archive ($1 \le k \le 19$, pure-kernel Lean~4 for $k \le 9$, bounded speeds, shifted phases, diffuse sieves, and proved method barriers), this release integrates five major verified additions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \textbf{Unconditional Lean-FULL Universal Vacancy and Sparse Clearance:} full zero-\texttt{sorry}, standard-axiom Lean~4 formalizations proving $\delta+\frac{12}{5}y > \frac{1}{100}$ ($\ML(V) > 0.505/k$, half-radius vacancy $y = G_{1/(2k)}(V) > 1/240$) for \emph{all} $k \ge 2$ and unbounded speeds (\texttt{Universal.lean}), per-runner signed-velocity guarantees (\texttt{EachRunner.lean}), and sparse clearance $\ML(V) > 0.60035/k$ ($+20.07\%$, \texttt{SparseClearance.lean}).
+  \item \textbf{Fixed-Core Loneliness Spectra (100\% Lean-FULL):} complete 14-module Lean~4 formalization (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only) proving $D^{r-1}(S_r(C))=S_1(C)$, $D^r(S_r(C))=\{L(C)\}$, and $D^{r+1}(S_r(C))=\emptyset$ for \emph{every} finite nonempty core $C\subset\Z_{>0}$ and \emph{all} $r\ge 1$, together with the all-depth exclusion $\frac{31}{102} \in D^{r-2}(S_r(\{2,7,8,12\}))\setminus S_2(\{2,7,8,12\})$ for every $r\ge 3$ verified directly inside the Lean kernel.
+  \item \textbf{Sharp Laws and Phase Transitions for Random Lonely Runners:} five independently audited regimes spanning nonmonotone logarithmic weights, position-dependent dense profiles, the rare-deletion integer staircase $\lfloor(2\lfloor 2/\alpha\rfloor+4)/3\rfloor$, critical Poisson--area transitions at every staircase jump, and exact Exponential/Rayleigh plateau fluctuations.
+  \item \textbf{Exact Multiple Deletions from $[M]$:} an elementary exact formula and all-count $\LRC$ proof for the complement of every sum-free omission set $D \subset [1,M]$, together with the complete two-deletion answer through $M=70$ including doubling pairs $D=\{d,2d\}$ ($\max(B_M(d),B_M(2d),3/C_3)$).
+  \item \textbf{Exact-Threshold Complexity \& Rigid 12D Cosimple Zonotope:} independently audited $\mathrm{NP}$-completeness (prescribed phases, many-one) and $\Pi_2^P$-completeness (universal phases / covering radius, polynomial truth-table; partial-prescribed, many-one) at the \emph{exact} threshold $1/(k+1)$, alongside a Lean-FULL 12-dimensional rigid cosimple lattice zonotope ($14$ generators, $3\times$ dimension reduction from dim~36) refuting Blanco--Criado--Santos Question~1.17.
+\end{enumerate}
+To place these results in context alongside the rapidly moving December~2026 literature, Table~\ref{tab:sota} opens the manuscript with a unified summary of known bounds and formalizations through December~24, 2026.
+\end{abstract}
+
+\section{Unified SOTA Ledger and Architectural Map}
+\label{sec:sota}
+
+\paragraph{Conventions.}
+For a $k$-element set $V=\{v_1,\dots,v_k\}\subset\Z_{>0}$ ($N=k+1$ total runners on $\T=\R/\Z$ starting at $0$), the \emph{maximum loneliness} is
+\[
+  \ML(V) \;=\; L(V) \;=\; \max_{t\in\T}\,\min_{v\in V}\norm{vt},
+  \qquad \norm{x}=\mathrm{dist}(x,\Z),
+\]
+and the \emph{vacancy} (uncovered measure) at radius $r$ is $G_r(V)=|\{t\in\T : \min_{v\in V}\norm{vt}>r\}|$. The conjecture $\LRC(k)$ asserts $\ML(V)\ge 1/(k+1)$ for all $V\subset\Z_{>0}$ of size $k$. Table~\ref{tab:sota} summarizes the current landscape across subproblems through December~24, 2026.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{3.15cm} >{\raggedright\arraybackslash}p{3.35cm} >{\raggedright\arraybackslash}p{2.35cm}}
+\caption{Summary of known bounds and formalizations across $\LRC(k)$ subproblems ($k$ moving speeds, $N=k+1$ total runners; through 24~Dec~2026). Boldface marks the sharpest currently known bound or formalization in each row (whether external or in the present work); where two entries lead on distinct criteria (e.g., constant vs.\ explicit vacancy or Lean verification), each leading metric is bolded.}
+\label{tab:sota}\\
+\toprule
+\textbf{Subproblem} & \textbf{Description ($k$ speeds, $N=k+1$)} & \textbf{Trivial / Conjectured} & \textbf{Prior / External SOTA} & \textbf{This Work (\texttt{v3.0}--\texttt{v4.0})} & \textbf{Verification} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Subproblem} & \textbf{Description ($k$ speeds, $N=k+1$)} & \textbf{Trivial / Conjectured} & \textbf{Prior / External SOTA} & \textbf{This Work (\texttt{v3.0}--\texttt{v4.0})} & \textbf{Verification} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{General $\LRC(k)$} &
+Unrestricted $V\subset\Z_{>0}$, $|V|=k$ ($N=k+1$), all $k\ge 1$ &
+Triv.\ $\frac{1}{2k}$; \newline Conj.\ $\frac{1}{k+1}$ &
+Open for $k\ge 20$ ($N\ge 21$); no competing $k\ge 17$ proof &
+Open for $k\ge 20$ ($N\ge 21$); barriers catalogued (\S\ref{sec:v3core}) &
+Open problem \\
+\addlinespace[3pt]
+
+\textbf{Fixed-$k$ $\LRC(k)$} &
+Exact verification for $k$ moving speeds ($N=k+1$ runners) &
+Conj.\ all $k\ge 1$ &
+$k\le 7$ pub.; $k\le 9$ Lean (Bonfioli~\cite{bonfioli89}); $k=1,2$ Lean~\cite{zenodo25568945}; $k\le 15$ preprints &
+\textbf{$1\le k\le 19$ ($N\le 20$)} via unified $\mathrm{lcm}$ + 92 primes; \textbf{$k\le 9$ ($N\le 10$) pure-kernel Lean} &
+\taglean\ ($k\le 9$, spine $10..19$); C++20 + \texttt{verify.py} \\
+\addlinespace[3pt]
+
+\textbf{Prime Grids $\GOOD(k,p)$} &
+All-prime grid clearance for fixed $k$ ($N=k+1$) &
+Fails at small $p$ (e.g.\ $k=4,p\in\{7,11\}$) &
+Bettner~v3~\cite{bettner2026v3} records $k=4$ ($N=5$) failures at $p=7,11$ &
+\textbf{Complete all-prime classifications $\GOOD(4,p)$--$\GOOD(7,p)$} ($N=5..8$) &
+Exact rational + finite replays \\
+\addlinespace[3pt]
+
+\textbf{Universal Clearance (All-$k$ Constant)} &
+Lean-verified universal $\ML(V)$ for all $k\ge 2$ ($N\ge 3$) &
+Triv.\ $\frac{1}{2k}$; \newline Conj.\ $\frac{1}{k+1}$ &
+\textbf{Dubats~\cite{dubats2026}} (Lean~4 \texttt{gain55}): \textbf{$\frac{211}{400k}=\frac{0.5275}{k}$} ($+5.5\%$, $y>10^{-14}$); Uyar~\cite{uyar2026} $2^{-117}$ &
+$\frac{0.505}{k}$ Lean-FULL (\S\ref{sec:clearance}); explicit vacancy tradeoff below &
+\taglean\ (\texttt{Universal}); external Lean~4 (\texttt{gain55}) \\
+\addlinespace[3pt]
+
+\textbf{Universal Half-Radius Vacancy} &
+Explicit measure $y=G_{1/(2k)}(V)$ tradeoff for all $k\ge 2$ ($N\ge 3$) &
+Triv.\ $y\ge 0$; \newline Conj.\ $G_{1/(k+1)}\ge 0$ &
+Dubats~\cite{dubats2026} $y>10^{-14}$ at $0.5275/k$ &
+\textbf{$\delta+\frac{12}{5}y>\frac{1}{100}$}, \textbf{$y>\frac{1}{240}$} ($\forall k\ge 2$) + \textbf{\texttt{EachRunner}} &
+\taglean\ (\texttt{Universal}, \texttt{EachRunner}) \\
+\addlinespace[3pt]
+
+\textbf{Sparse Universal Clearance} &
+$k\ge 2$ ($N\ge 3$) with $\le k^2/64$ pairs of reduced height $\le 64k$ &
+Conj.\ $\frac{1}{k+1}$ &
+Uyar~\cite{uyar2026} ($+19.018\%$ under sparse-pair cond.) &
+\textbf{$\ML(V)>\frac{0.60035}{k}$} ($+20.07\%$); \textbf{$\frac{0.6017}{k}$} under \texttt{Half} &
+\taglean\ (\texttt{Sparse\-Clearance}, \texttt{Prime\-Profile}) \\
+\addlinespace[3pt]
+
+\textbf{Bounded Height (Finite $[1,2N]$)} &
+$V\subset [1,2N]$ ($|V|=k, N=k+1$) exact range \& Lean height &
+Conj.\ all $N$; Tao $O(N)$ &
+Bonfioli~\cite{bonfioli110} $[1,2k]$ Lean for $2\le k\le 126$ &
+\textbf{$[1,2N]$ for $N\le 12{,}735$}; all-$k$ $2k-20-\frac{2k+1}{25\ln^2 k}$; \textbf{Lean $9k/5$} ($k\le 1.1\times 10^6$) &
+\taglean\ ($9k/5$); exact C++/Python ($N\le 12{,}735$) \\
+\addlinespace[3pt]
+
+\textbf{Bounded Height (Asymptotic $(2+\varepsilon)k$)} &
+Large-$k$ ($N=k+1$) clearance and stability above $2k$ &
+Conj.\ all $B$ &
+\textbf{Dumitru--Nacu~\cite{dumitrunacu2026}} (Lean~4 + Mathlib); \textbf{Peng~v2~\cite{peng2026v2}} Thm~1.2 stability &
+Finite $[1,2N]$ \& $2N+c$ prime theorems (\S\ref{sec:v3core}) &
+External Lean~4 / arXiv \\
+\addlinespace[3pt]
+
+\textbf{Prime-Neighbor Height $q=2k+1$} &
+$V\subset[1,3k+2]$, $q=2k+1$ prime ($k$ speeds, $N=k+1$) &
+Conj.\ all $V$ &
+\textbf{Bettner--Rizzo~\cite{bettnerrizzo1,bettnerrizzo2}}: \textbf{$2/q$ gap in $[1,2k]$; $q\notin V$ up to $3k+2$} &
+Companion $2k+3$ prime theorem \& $2N+c$ ($c\le 35$) &
+External preprints (Zenodo 25549255) \\
+\addlinespace[3pt]
+
+\textbf{Subset-GCD Sum (First Failure)} &
+Fourier upper bound on $\sum \gcd(S)$ ($k$ speeds, $N=k+1$) &
+Conj.\ no failure &
+\textbf{Pezzullo~\cite{pezzullo2026gcd}}: \textbf{$10^{10}$--$10^{13}\times$ tighter} at $k=17..20$ &
+\textbf{Lean \texttt{KZBasis} $4..16$ \& unified $\mathrm{lcm}$} (\S\ref{sec:fixed}); complementary &
+External preprint; \taglean\ (\texttt{KZBasis}) \\
+\addlinespace[3pt]
+
+\textbf{Short Integer Relations} &
+Low-$\ell^1$ integer relation for tight/failing $k$-sets ($N=k+1$) &
+Conj.\ $\ell^1=O(k)$ &
+\textbf{Beck--Everett~v3~\cite{beckeverett2026}}: \textbf{$\ell^1\le 2k+3$} (see MathAudit notes) &
+Internal sparse relations for diffuse weak covers (\S\ref{sec:v3core}) &
+External arXiv + MathAudit \\
+\addlinespace[3pt]
+
+\textbf{Shifted Phases (Capacity Loss)} &
+Excess $E(k)$ for shifted $\sLRC(k)$ ($N=k+1$ runners) &
+Poliakova~\cite{poliakova2025} $\ge\lfloor k/287\rfloor$ &
+Poliakova $1/287$; Fang~\cite{fang2026a} \& S.U.~\cite{su2026} ($k=474$ at $1/481$) upper ex. &
+\textbf{$E(k)/k \ge \frac{229971}{32520877}\approx\frac{1}{141.41}$} ($2.03\times$); \texttt{WS\_allN}; \textbf{exact $b_6..b_{25}$} ($b_{22}=13$) &
+\taglean\ (\texttt{ShiftedPhased\-Windows}); exact scripts \\
+\addlinespace[3pt]
+
+\textbf{Decision Complexity (Exact $1/N$)} &
+Shifted $\LRC$ \& covering radius at exact $\frac{1}{k+1}$ ($N=k+1$) &
+Fixed/var.\ $r$; exact $\frac{1}{k+1}$ &
+Bonfioli~\cite{bonfioliNP,bonfioliZon} (fixed $r$ NP-complete; variable $r$ $\Pi_2^P$-hard) &
+\textbf{Exact $\frac{1}{k+1}$:} prescribed \textbf{NP-c} (many-one); universal \textbf{$\Pi_2^P$-c} (poly-tt); poly speeds $\in\mathbf{coNP}$ (\S\ref{sec:complexity}) &
+Audited \texttt{NO GAP} + exact replay \\
+\addlinespace[3pt]
+
+\textbf{Shifted 4-Speed Lean Exhaustion} &
+Shifted $k=4$ ($N=5$) Lean coverage on bounded sum &
+All real phases &
+\textbf{Bonfioli~v1.6.0~\cite{bonfioli160}}: \textbf{$2{,}133{,}561$ primitive 4-speed vectors} (sum $\le 195$) &
+Not targeted; complementary to high-$k$ shifted slopes &
+External Lean~4 (GitHub v1.6.0) \\
+\addlinespace[3pt]
+
+\textbf{Cosimple Zonotope Containment} &
+BCS Q1.17: strong LR zonotope inside cosimple zonotope ($d$ dim) &
+Asked for all $d$~\cite{bcs2026q117} &
+Davis~\cite{davisZon} (dim~$36$, $38$ generators, Lean~4) &
+\textbf{Dim~$12$, $14$ generators} ($3\times$ smaller) + \textbf{rigidity} (\S\ref{sec:zonotope}) &
+\taglean\ (\texttt{Punctured.lean}) + census \\
+\addlinespace[3pt]
+
+\textbf{Fixed-Core Spectra $S_r(C)$} &
+Derived sets $D^j(S_r(C))$ for $|C|+r$ speeds ($N=|C|+r+1$) &
+Natural guess $D(S_r)=S_{r-1}$ &
+Jain--Kravitz~\cite{jainkravitz2024}; Trakulthongchai~\cite{trak2026spec}; Bonfioli~\cite{zenodo25553521} (2 Lean values) &
+\textbf{$D^{r-1}(S_r)=S_1$ ($\forall r\ge 1$)}; \textbf{$\frac{31}{102}\in D^{r-2}(S_r)\setminus S_2$ ($\forall r\ge 3$)} (\S\ref{sec:spectra}) &
+\taglean\ (14 modules, \texttt{decide +kernel}) \\
+\addlinespace[3pt]
+
+\textbf{Random Lonely Runners} &
+Limit laws \& phase transitions for random $V\subset[M]$ ($|V|=k$) &
+First-order $\frac{\log M}{M}$ or plateaus &
+Prior homogeneous sparse/dense order bounds &
+\textbf{5 audited regimes}: log-weighted, dense profile, integer staircase, critical jumps, Exp/Rayleigh (\S\ref{sec:random}) &
+5 independent audits + exact replays \\
+\addlinespace[3pt]
+
+\textbf{Multiple Deletions from $[M]$} &
+Exact $\ML([1,M]\setminus D)$ ($k=M-|D|, N=k+1$) &
+Liu/Davis 1-del.\ $B_M(d)$; Conj.\ $\ge\frac{1}{k+1}$ &
+Liu~\cite{zhang2026} \& Davis~\cite{davis2026} 1-deletion; Zhang OQ~8.4; 1-added-speed~\cite{zenodo25553521} &
+\textbf{Exact formula \& all-$k$ $\LRC$ for all sum-free $D$}; \textbf{full 2-del.\ ($M\le 70$, incl.\ $\{d,2d\}$)}; Lean OQ~8.4 &
+Audited proof + 57,154 / 24,565 exact checks; \taglean\ (OQ~8.4) \\
+\addlinespace[3pt]
+
+\textbf{Diffuse Sieves \& Method Barriers} &
+Diffuse $T_k(S)=o(k^2)$, LP \& $\log^* N$ ($N=k+1$) barriers &
+LP triv.\ $\frac{k+1}{2}$; $r\le\log^* N$ &
+Hu--Jing extraction; Alvarez near-consecutive &
+\textbf{Diffuse $\frac{31}{40k}$}; \textbf{Lean LP $\Lambda=\frac{k+1}{2}$}; \textbf{$\log^* N+O(1)$} tight spacing &
+\taglean\ (LP); Lean-Core (\texttt{GraphicRank}, \texttt{LogStar}) \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize,
+  node distance=0.85cm and 1.0cm,
+  box/.style={draw=ink, rounded corners=3pt, align=center, minimum width=2.45cm, minimum height=0.95cm, inner sep=4pt, line width=0.7pt},
+  v3/.style={box, fill=indigobg, draw=indigo},
+  v4/.style={box, fill=tealbg, draw=accent, line width=1.0pt},
+  bar/.style={box, fill=amberbg, draw=amber},
+  center/.style={box, fill=slatebg, draw=ink, line width=1.1pt, minimum width=3.1cm, minimum height=1.05cm, dashed},
+  lean/.style={box, fill=indigo!8, draw=indigo, text width=14.4cm, minimum height=0.85cm, line width=0.9pt},
+  arr/.style={-{Stealth[length=5pt]}, line width=0.7pt, draw=ink!75},
+  darr/.style={-{Stealth[length=5pt]}, line width=0.7pt, dashed, draw=muted}
+]
+  % Top row: structural / finite / grid
+  \node[v3] (fixed) {\textbf{Fixed-$k$ $\LRC$}\\ $1\le k\le 19$ ($N\le 20$)\\ \scriptsize Lean $k\le 9$, KZ $4..16$};
+  \node[v3, right=0.8cm of fixed] (grids) {\textbf{Prime Grids}\\ $\GOOD(4..7,p)$\\ \scriptsize all-prime tables};
+  \node[v3, right=0.8cm of grids] (bounded) {\textbf{Bounded Speeds}\\ $[1,2N]$ ($N\le 12{,}735$)\\ \scriptsize Lean $9k/5$, $7(k+1)/5$};
+  \node[v3, right=0.8cm of bounded] (shifted) {\textbf{Shifted Phases}\\ $E(k)/k \ge 1/141.41$\\ \scriptsize \texttt{WS\_allN}, $b_6..b_{25}$};
+
+  % Middle row: new v4 left/right, General LRC center
+  \node[v4, below=1.05cm of fixed] (clearance) {\textbf{Clearance (New)}\\ Lean-FULL $0.505/k$\\ \scriptsize $y>1/240$, sparse $0.60035/k$};
+  \node[center, below=1.05cm of $(grids.south)!0.5!(bounded.south)$] (general) {\textbf{General $\LRC(k)$ ($k\ge 20$)}\\ $\ML(V)\ge 1/(k+1)$\\ \scriptsize \emph{Open Horizon}};
+  \node[v4, below=1.05cm of shifted] (spectra) {\textbf{Spectra (Lean-FULL)}\\ $D^{r-1}(S_r)=S_1$ ($\forall r\ge 1$)\\ \scriptsize $\frac{31}{102}\in D^{r-2}(S_r)\setminus S_2$};
+
+  % Lower row: Random, Deletions, Complexity, Barriers/Zonotope
+  \node[v4, below=1.05cm of clearance] (random) {\textbf{Random (New)}\\ 5 Audited Regimes\\ \scriptsize Staircase, Jumps, Exp/Rayleigh};
+  \node[v4, right=0.55cm of random] (deletions) {\textbf{Deletions (New)}\\ All Sum-Free $D\subset[M]$\\ \scriptsize Exact formula + 2-del.};
+  \node[v4, right=0.55cm of deletions] (complex) {\textbf{Complexity (New)}\\ Exact $\frac{1}{k+1}$: NP-c / $\Pi_2^P$-c\\ \scriptsize Poly speeds $\in\mathrm{coNP}$};
+  \node[bar, right=0.55cm of complex] (barriers) {\textbf{Barriers \& Zonotopes}\\ LP $\frac{k+1}{2}$, $\log^* N$, Diffuse $\frac{31}{40}$\\ \scriptsize 12D Rigid Zonotope (Lean)};
+
+  % Bottom bedrock
+  \node[lean, below=0.9cm of $(deletions.south)!0.5!(complex.south)$] (bedrock) {\textbf{Lean 4.36.0 Verification Bedrock} \ (Zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only):\\ \scriptsize \texttt{Universal}, \texttt{EachRunner}, \texttt{SparseClearance}, \texttt{PrimeProfile}, \texttt{FixedCore} (14 mods), \texttt{Punctured} (12D), \texttt{LRC89}, \texttt{Uniform}, \texttt{DisjointClocks}, \texttt{ShiftedPhasedWindows}, \texttt{FractionalBarrier}, \texttt{DeletionLRC}, \texttt{PhysicalLifts}};
+
+  % Connections
+  \draw[arr] (grids) -- (fixed);
+  \draw[arr] (bounded) -- (deletions);
+  \draw[darr] (fixed) -- (general);
+  \draw[darr] (bounded) -- (general);
+  \draw[darr] (clearance) -- (general);
+  \draw[darr] (spectra) -- (general);
+  \draw[arr] (deletions) -- (random);
+  \draw[arr] (barriers) -- (general);
+  \draw[arr] (shifted) -- (spectra);
+  \draw[arr] (shifted) -- (complex);
+  \draw[arr] (complex) -- (barriers);
+
+  % Bedrock feeds
+  \draw[arr, draw=indigo!60] (bedrock.north -| random.south) -- (random.south);
+  \draw[arr, draw=indigo!60] (bedrock.north -| deletions.south) -- (deletions.south);
+  \draw[arr, draw=indigo!60] (bedrock.north -| complex.south) -- (complex.south);
+  \draw[arr, draw=indigo!60] (bedrock.north -| barriers.south) -- (barriers.south);
+\end{tikzpicture}
+\caption{Architectural map of the \texttt{v4.0.0} Lonely Runner framework. Indigo boxes denote the \texttt{v3.0.0} baseline, teal boxes highlight the four \texttt{v4.0.0} upgrades, amber marks proved method barriers, and dashed arrows indicate open horizons toward general $\LRC(k)$.}
+\label{fig:map}
+\end{figure}
+
+\section{Fixed Runner Counts (\texorpdfstring{$1 \le k \le 19$}{1 <= k <= 19}), Pure-Kernel Lean, and Prime Grids}
+\label{sec:fixed}
+
+\begin{theorem}[Unified $\mathrm{lcm}$ Verification up to 20 Runners, \texttt{v3.0.0}]
+\label{thm:lrc19}
+$\LRC(k)$ holds for every $1 \le k \le 19$ (up to $N = 20$ total runners): for every $k$-element set $V\subset\Z_{>0}$ with $1\le k\le 19$, $\ML(V) \ge 1/(k+1)$.
+\end{theorem}
+
+\paragraph{Proof architecture and verification.}
+Bounding $A = \mathrm{lcm}(e, v_1, \dots, v_k)$ (with $e=1$ for $k\le 18$ and $e=128$ at $k=19$) strips common divisors on proportional speed subsets while preserving every prime gate. At $k=19$, this lowers the log-supply threshold from $613.5$ (for $N=19$) to $539.03$ (for $N=20$) and reduces the maximum prime gate from $701$ to $619$ ($92$ certified primes, $0$ pending):
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em,topsep=0.2em]
+  \item \textbf{$1\le k\le 9$ (pure-kernel Lean~4):} proved unconditionally inside the Lean~4.36.0 kernel (standard axioms only, zero external certificates) via \texttt{LaneFarkasVM} (\texttt{LRC89\_core/} and 1,124 segment modules), alongside rational Korkine--Zolotarev covolumes \texttt{KZBasis} for $4\le k\le 16$.
+  \item \textbf{$10\le k\le 18$ (586 prime gates):} closed uniformly by $27$ rational flag-rounding cells ($3$ fixed scalar intervals per count, $351$ prefix inequalities).
+  \item \textbf{$k=19$ ($N=20$ runners, 92 primes):} closed by $128 \mid P$, $2{,}560$ scalar/mass slots refined to $2{,}852$ rational intervals ($16{,}609{,}867$ independently verified spacing inequalities), $925$ strict integer floor-pair contradictions (\texttt{Priced.lean} and pure-kernel worker-target verification $X<C$ in \texttt{Retained.lean}), $89$ direct prime gates ($9{,}741/9{,}741$ matched archive digests), and $3$ ordered divisibility implications ($97, 109, 67$).
+  \item \textbf{Induction spine and standalone check:} \texttt{lrc20/Uniform.lean} verifies the base import $1\le k\le 9$, the common $\mathrm{lcm}$ induction across $10\le k\le 19$, quadratic rounding, and all ten exact integer comparisons $C_k \le L_k$; \texttt{lrc20/verify.py} replays the entire exact-rational check in $<1$\,s.
+\end{itemize}
+
+\paragraph{Prime grids $\GOOD(k,p)$ and prior Lean~4 attribution.}
+We completely classify all-prime grid clearance $\GOOD(k,p)$ for $4\le k\le 7$. In particular, for $k=4$, Weston Bettner~v3~\cite{bettner2026v3} records grid failures at $p=7,11$ (realized by $(1,3,4,5)$, whose grid maxima are $6/35$ and $2/11$ against real maximum $2/9$ at $4/9$), consistent with our all-prime classification.
+We also explicitly credit Vico Bonfioli's prior public Lean~4 formalizations: \texttt{ElVec1o/lonely-runner-covering} v1.0.0~\cite{bonfioli100} (Theorem~D, $2m+1$ prime dense floor) and v1.1.0~\cite{bonfioli110} (Lean-verified $[1,2m]$ table for $2\le m\le 126$), as well as his independent Lean~4 kernel proofs for $8$ and $9$ runners ($k=7,8$)~\cite{bonfioli89}.
+
+\section{Lean-FULL Universal and Sparse Clearance (Dec~21 Upgrade)}
+\label{sec:clearance}
+
+In \texttt{v3.0.0}, the universal $0.505/k$ lower bound was formalized only as a deductive core. On December~21, 2026, the entire proof was upgraded to a complete, unconditional, zero-\texttt{sorry} Lean~4 formalization (\texttt{Atlas/UniformClearance/}) using only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{theorem}[Unconditional Lean-FULL Universal Clearance, \texttt{Universal.lean}]
+\label{thm:universal}
+Let $V\subset\Z_{>0}$ be any finite set of $k\ge 2$ distinct positive integer speeds (with no upper bound on $k$ or $\max V$). For every $0 \le \delta \le 1/100$, writing $y = G_{(1+\delta)/(2k)}(V)$,
+\[
+  \delta + \frac{12}{5}\,y \;>\; \frac{1}{100}.
+\]
+Consequently, for every $k\ge 2$ (\texttt{universal\_clearance}, \texttt{universal\_runner\_scale}, \texttt{near\_cover}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item $\ML(V) > \dfrac{101}{200k} = \dfrac{0.505}{k}$ and $G_{1/(2k)}(V) > \dfrac{1}{240}$;
+  \item $(k+1)\,\ML(V) > \max\!\left\{\frac{1}{2}+\frac{3}{4k},\ \frac{101}{200}\bigl(1+\frac{1}{k}\bigr)\right\}$, and $G_{0.505/(k+1)}(V) > \min\!\left\{\frac{1}{240},\ \frac{101}{240(k+1)}\right\}$;
+  \item if $U\subset\Z_{>0}$ ($|U|=s\ge 2$) leaves uncovered measure $y\le 1/240$ at radius $1/(k+1)$, then $s > (k+1)(0.505 - 6y/5)$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Lean proof architecture.}
+For $2\le k\le 49$, \texttt{PairLower.lean} proves that every pair of hit sets intersects in measure $\ge 2r^2$, yielding $\delta+y \ge \frac{k-1}{2k^2}(1+\delta)^2 \ge \frac{24}{2401}$. For general counts, \texttt{Overlap.lean}, \texttt{PairClock.lean}, \texttt{Separation.lean}, and \texttt{SignedTent.lean} establish the exact signed-separation overlap identity; \texttt{DenseNecessary.lean} closes every list with fewer than $31k^2/50$ ordered median-dyadic pairs of reduced height $\le 12k$; \texttt{SmallGraph.lean}, \texttt{FivePrimes.lean}, \texttt{ParityComplete.lean}, and \texttt{OddMedian.lean} close $k < 10^{11}$; and \texttt{CutMass}, \texttt{Totals}, \texttt{RoughKept}, \texttt{IntervalShort}, \texttt{IntervalWide}, and \texttt{Schur} complete the large-count operator bound for $k\ge 10^{11}$.
+
+\begin{theorem}[Per-Runner Signed-Velocity Clearance, \texttt{EachRunner.lean}]
+\label{thm:eachrunner}
+For every $k\ge 2$, every $(k+1)$-element set of distinct signed integer velocities $A\subset\Z$, and every runner $v\in A$, letting $R(A,v,r) = \{t\in[0,1) : \forall w\in A\setminus\{v\},\ \norm{t(w-v)}>r\}$, we have
+\[
+  |R(A,v,\tfrac{101}{200k})| > 0,\qquad
+  |R(A,v,\tfrac{1}{2k})| > \tfrac{1}{240},\qquad
+  |R(A,v,\tfrac{101}{200(k+1)})| > \min\!\left\{\tfrac{1}{240},\,\tfrac{101}{240(k+1)}\right\}.
+\]
+\end{theorem}
+
+\begin{theorem}[Lean-FULL Sparse and Prime-Profile Clearance]
+\label{thm:sparse}
+Let $V\subset\Z_{>0}$ have $|V|=k\ge 2$ (\texttt{SparseClearance.lean}, \texttt{PrimeProfile.lean}).
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \emph{(Sparse pairs, \texttt{sparse\_clearance})} If at most $k^2/64$ unordered pairs $\{v,w\}\subset V$ ($v<w$) satisfy $w/\gcd(v,w) \le 64k$, then
+  \[
+    \ML(V) \;>\; \frac{12007}{20000k} \;=\; \frac{0.60035}{k}.
+  \]
+  \item \emph{(Prime-power profile, \texttt{half\_6017})} If for every $v\in V$ there exist a prime $p\ge 11$ and exponent $j>\nu_p(v)$ moving at most $k/2$ speeds of $V$ (i.e.\ $|\{u\in V : \nu_p(u)<j\}|\le k/2$), then $G_{0.60/k}(V) \ge \frac{1}{125(k+2)}$ and $\ML(V) > \frac{0.6017}{k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to concurrent work]
+Daniel Dubats~\cite{dubats2026} (Lean~4 \texttt{LonelyRunner.gain55}) establishes the sharpest currently known Lean-verified all-count universal clearance constant, $\ML(V) \ge \frac{211}{400k} = \frac{0.5275}{k}$ ($k\ge 2$, measure $>10^{-14}$), improving on Uyar's $2^{-117}$ relative increment~\cite{uyar2026}. Our Lean-FULL \texttt{Universal.lean} ($0.505/k$) complements this with an explicit half-radius vacancy tradeoff ($y = G_{1/(2k)}(V) > 1/240$ versus $10^{-14}$) and per-runner signed-velocity bounds (\texttt{EachRunner.lean}), while \texttt{SparseClearance.lean} ($0.60035/k$, $+20.07\%$) and \texttt{PrimeProfile.lean} ($0.6017/k$) sharpen Lean-FULL sparse clearance relative to Uyar's $+19.018\%$~\cite{uyar2026}.
+\end{remark}
+
+\section{Bounded Speeds, Shifted Phases, Diffuse Sieves, and Method Barriers}
+\label{sec:v3core}
+
+We briefly record the retained \texttt{v3.0.0} core results that connect to the new modules in \S\ref{sec:spectra}--\S\ref{sec:deletions}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em,topsep=0.2em]
+  \item \textbf{Bounded heights.} Every $k$-subset of $[1,2N]$ ($N=k+1$) clears $1/N$ for all $2\le N\le 12{,}735$ (extending Bonfioli's Lean table $m\le 126$~\cite{bonfioli110}), and whenever $2N+c$ is prime ($c\le 35$). For all $k$, clearance holds in $[1,\,2k-20-\frac{2k+1}{25\ln^2 k}]$, and \texttt{DisjointClocks.lean} provides a Lean-FULL proof of $\max V \le 9k/5$ ($74\le k\le 1.1\times 10^6$) and a formal core for $7(k+1)/5$. Beyond $2k$ asymptotically, Dumitru--Nacu~\cite{dumitrunacu2026} (Lean~4 + Mathlib) and Peng~v2~\cite{peng2026v2} establish clearance and stability above $2k$, while Bettner--Rizzo~\cite{bettnerrizzo1,bettnerrizzo2} obtain sharp results for $q=2k+1$ prime up to $3k+2$ ($q\notin V$).
+  \item \textbf{Shifted phases ($\sLRC$).} Common-start $\LRC$ and shifted $\sLRC$ diverge at $k=5$ ($N=6$), where Blanco--Criado--Santos~\cite{bcs2023} cap shifted clearance at $15/94<1/6$ and the signed blocking number is $b_6=3$. Our Lean-FULL package \texttt{ShiftedPhasedWindows/} formalizes the general-$N$ combination theorem (\texttt{WS\_allN} / \texttt{CombinationTheorem.lean}), $E(5)\dots E(10)$, and $E(95)\ge 1 \dots E(835)\ge 5$; our four-rule periodic packing achieves capacity-loss slope $\liminf E(k)/k \ge \frac{229971}{32520877} \approx \frac{1}{141.41}$ ($2.03\times$ Poliakova's $1/287$~\cite{poliakova2025}), accompanied by exact blocking numbers $b_6\dots b_{25}$ (settling $b_{22}=13$). External upper constructions include Fang~\cite{fang2026a,fang2026b} and S.U.~\cite{su2026} (474 speeds at $1/481$), while Bonfioli~\cite{bonfioliNP,bonfioli160} establishes NP-completeness for fixed rational thresholds and Lean verification of $2{,}133{,}561$ primitive 4-speed vectors.
+  \item \textbf{Diffuse graphic-rank sieve ($31/40$).} For diffuse sequences ($T_n(S)=o(n^2)$), multi-dilation graphic-rank forests modulo $1{,}021{,}020$ (\texttt{GraphicRank31\_40.lean} Core) yield $\liminf_{n\to\infty} n\,\ML(V) \ge 31/40 = 0.775$. Using only the published Regev--Stephens-Davidowitz covering theorem~\cite{rsd2017}, any minimal first failure satisfies $\log H(V) \le (\frac12+o(1))\,n\log\log n$.
+  \item \textbf{Proved method barriers.} \texttt{FractionalBarrier/} proves in Lean-FULL that the hitting-set LP optimum is identically $\Lambda(1/(k+1))=(k+1)/2$ for all $k\ge 1$. \texttt{LogStar.lean} (Core) pairs with Alvarez's near-consecutive classification to show that tight sets ($256r\le N$, $L(V)\le 1/N$) admit at most $r \le \log^* N + O(1)$ deletions (sharp via Goddyn--Wong~\cite{gw2006}). Additional Lean-FULL packages cover \texttt{DeletionLRC} (Zhang's Open Question~8.4~\cite{zhang2026}), \texttt{eleven\_cases} (45-module 6-speed blocker $>7/24$), \texttt{PhysicalLifts} (36 theorems), \texttt{WeightedLRC}, and \texttt{LRCFamily} (\texttt{own(k)}, OEIS \texttt{A137702}).
+\end{itemize}
+
+\section{Fixed-Core Loneliness Spectra (100\% Lean-FULL)}
+\label{sec:spectra}
+
+Fix a finite nonempty \emph{core} $C\subset\Z_{>0}$ and call a positive integer \emph{fresh} for $C$ if it does not lie in $C$. For $r\ge 1$, define the \emph{fixed-core $r$-extension spectrum}
+\[
+  S_r(C) \;=\; \bigl\{L(C\cup R) : R\subset\Z_{>0}\setminus C,\ |R|=r\bigr\},
+\]
+and let $D(X)$ denote the derived set (set of accumulation points) of $X\subset\R$. Write $f_C(t)=\min_{c\in C}\norm{ct}$, and for $\kappa\in\Z$ and integer $A\ge 2$, define the rank-one fibre function
+\[
+  \psi_{\kappa,A}(t) \;=\; \frac{1}{2} - \frac{\norm{\kappa t - A/2}}{A},
+  \qquad
+  \Lambda(C;\kappa,A) \;=\; \max_{t\in\T}\,\min\bigl(f_C(t),\,\psi_{\kappa,A}(t)\bigr).
+\]
+Every theorem in this section is \textbf{100\% Lean-FULL} across 14 modules (\texttt{FixedCore}, Lean~4.36.0 + Mathlib~4.36.0, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only; \texttt{FixedCore.Example.checked} uses no axioms at all) and assumes no case of $\LRC$.
+
+\begin{theorem}[Explicit Single-Speed Realization, \texttt{FixedCore.G1}]
+\label{thm:G1}
+For every finite nonempty core $C\subset\Z_{>0}$, every $\kappa\in\Z$, and every integer $A\ge 2$, the value $y=\Lambda(C;\kappa,A)$ lies in $S_1(C)$. Specifically, if $y<L(C)$, then $L(C\cup\{w\})=y$ for an explicit fresh speed
+\[
+  w \;=\; |nc + m\kappa|
+  \qquad\text{with } c\in C,\ m\in\{\pm 1\},\ |n|\le A-1,\ n\equiv A-1\pmod 2.
+\]
+\end{theorem}
+
+\begin{theorem}[All-Depth Cantor--Bendixson Collapse and Sharp Exclusion]
+\label{thm:Dr}
+For every finite nonempty core $C\subset\Z_{>0}$ and every integer $r\ge 1$ (\texttt{FixedCore.penultimate}, \texttt{last\_level}, \texttt{exhausted}):
+\[
+  D^{r-1}\bigl(S_r(C)\bigr) \;=\; S_1(C),
+  \qquad
+  D^{r}\bigl(S_r(C)\bigr) \;=\; \{L(C)\},
+  \qquad
+  D^{r+1}\bigl(S_r(C)\bigr) \;=\; \emptyset.
+\]
+One level earlier, equality with the two-speed spectrum fails at \emph{every} depth (\texttt{Example.counterexample}, \texttt{Example.sharp}): for $C_*=\{2,7,8,12\}$ ($L(C_*)=2/5$) and every $r\ge 3$,
+\[
+  \frac{31}{102} \;\in\; D^{r-2}\bigl(S_r(C_*)\bigr) \setminus S_2(C_*).
+\]
+\end{theorem}
+
+\paragraph{Lean-FULL proof architecture (no external search).}
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em,topsep=0.2em]
+  \item \emph{Lower inclusion (\texttt{Peak.lean}, \texttt{Main.lean}):} adjoining large factorial multiples of the denominator bound forces $S_r(C)\subseteq D(S_{r+1}(C))$, which iterates to $S_1(C)\subseteq D^{r-1}(S_r(C))$ and propagates the $r=3$ counterexample to all $r\ge 3$.
+  \item \emph{Upper inclusion by finite separation (\texttt{Wave.lean}, \texttt{Derived.lean}, \texttt{Fibre.lean}, \texttt{Upper.lean}):} recording $(1,v_1,\dots,v_r)$ inside a real linear subspace $V$, trigonometric polynomial averaging puts every low-scoring line into finitely many proper integer hyperplanes of $V$. Thus a value in $D^j$ forces $\dim V\ge j+1$ with saturation at equality; at $j=r-1$ a value below $L(C)$ cuts out a codimension-one slice $\sum a_i x_i = Kt$, whose fibre is $\psi_{K,|a|_1}(t)$ and collapses into $S_1(C)$ via \texttt{FixedCore.G1} (and fresh single-speed realization when $|a|_1=1$).
+  \item \emph{Kernel-verified $31/102$ counterexample (\texttt{Point}, \texttt{Limit}, \texttt{Finite}, \texttt{Bands}, \texttt{Counterexample}):} along $v=51n$ the triple $(v,v+2,5v+55)$ approaches $31/102$ from below (parity blocks exact attainment). For any two fresh speeds $v<w$, subdividing into admissible bands in $24vx$ reduces $v<250$ to a compact kernel certificate (\texttt{decide +kernel} over 249 values of $v$ and 54 potential bands per choice, zero axioms) and closes all $v\ge 250$ analytically via consecutive band-index increments. (This supersedes the earlier $2.75\times 10^9$-pair C++ search with a 100\% kernel-checked proof.)
+\end{itemize}
+
+\begin{remark}[External comparison]
+Bonfioli~\cite{zenodo25553521} reports two individual Lean-certified one-speed spectrum values and a large-speed formula; Theorem~\ref{thm:Dr} formalizes arbitrary fixed cores and all iterated derivatives $D^{r-1}S_r(C)$ and $D^{r-2}S_r(C_*)$. For unrestricted and relative spectra (different quantifiers), see Giri--Kravitz, Jain--Kravitz~\cite{jainkravitz2024}, Yi--Gill--Bu~\cite{yigillbu2026}, and Trakulthongchai~\cite{trak2026spec}. Note that $31/102 \notin S_2(C_*)$ does not refute Giri--Kravitz Conjecture~1.5, as it requires retaining the fixed core $C_*$.
+\end{remark}
+
+\section{Sharp Laws and Phase Transitions for Random Lonely Runners}
+\label{sec:random}
+
+We unify five independently audited probabilistic regimes for random speed sets $V\subset [1,M]$, tracing the physical maximum $L(V)=\max_{t\in\T}\min_{n\in V}\norm{nt}$ from sparse polynomial ranges down to rare and finite deletions.
+
+\begin{theorem}[Regime 1: Nonmonotone Logarithmic Sampling Profiles]
+\label{thm:rand1}
+Fix $b>0$ and a positive Lipschitz profile $f:[-1,b]\to(0,\infty)$. Draw $k$ distinct speeds successively from $[1,\lfloor k^{1+b}\rfloor]$ with weights $w(v)=f(\log_k(v/k))/v$. Put $F=\int_0^b f(y)\,dy$ and $B(z)=\int_{b-z}^b f(y)\,dy$. If $\tau\in(0,\min(1,b))$ satisfies
+\[
+  \frac{B(\tau)}{F} = \frac{1+\tau}{3+\tau},
+  \qquad C = \frac{3+\tau}{2},
+  \qquad s = \frac{C}{F},
+\]
+with strict margins $s\min_{[0,b]} f > 1$ and $\min_{0\le z\le b}\{s(\frac32 F + \frac12 B(z))-2-z\}>0$ (which hold on an open neighborhood of the constant profile for every $0<b<2$), then there exists $H=H(b,f)$ such that
+\[
+  \Pr\bigl\{\,|k\,L(V) - C\log k| \le H\log\log k\,\bigr\} \;\longrightarrow\; 1.
+\]
+\end{theorem}
+For example, at $b=1$ ($N=k^2$), the nonmonotone quadratic profile $f(y)=\frac{9}{10}+\frac{3}{5}y(1-y)$ shifts $C$ from the uniform value $1+1/\sqrt{2}\approx 1.70711$ to $C\approx 1.70949$.
+
+\begin{theorem}[Regime 2: Dense Position-Dependent Sampling]
+\label{thm:rand2}
+Include each $n\in[1,M]$ independently with probability $1-\exp[-g(n/M)]$, where $g:[0,1]\to(0,\infty)$ is Lipschitz and bounded away from zero. Then in probability,
+\[
+  \frac{M\,L(V)}{\log M} \;\longrightarrow\; C(g) \;=\; \sup_{x>0,\,c\ge 0}\,\min\!\left(\frac{1}{H_0(x,c)},\,\frac{2}{H(x,c)}\right),
+\]
+where $H_0=\frac1x\int_0^1 g(s)\mathbf{1}_{cs<x}\,ds$ and $H=\frac1x\int_0^1 g(s)\#\{j\in\Z : |cs-j|<x\}\,ds$.
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em,topsep=0.2em]
+  \item For constant retention $\rho\in(0,1)$ (or a uniform $k$-subset with $k/M\to\rho$), $C = \frac{4}{3\log(1/(1-\rho))}$.
+  \item For every Lipschitz $g\ge g_*>0$ with $g(0)=g(1/2)=g_*$, $C(g)=4/(3g_*)$ regardless of $g$ elsewhere.
+  \item For an increasing affine hazard $g(s)=a+bs$ ($a>0,b\ge 0$), $C(g)=\max\!\bigl(\frac{1}{a},\,\frac{4}{3a+b}\bigr)$, with an explicit witness-mechanism switch at $b=a$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[Regime 3: Rare-Deletion Integer Staircase]
+\label{thm:rand3}
+Delete each speed from $[1,M]$ independently with probability $p_M = M^{-\alpha+o(1)}$, $0<\alpha<1$ (or uniformly delete $M^{1-\alpha+o(1)}$ speeds). Set $h=\lfloor 2/\alpha\rfloor$. At every noncritical exponent $2/\alpha\notin\Z$ (and at integers $2/\alpha\equiv 2\pmod 3$),
+\[
+  M\,L(V) \;\xrightarrow{\;p\;}\; \left\lfloor\frac{2h+4}{3}\right\rfloor.
+\]
+In particular, the first plateaus are $2$ for $\alpha\in(2/3,1)$, $3$ for $\alpha\in(1/2,2/3)$, and $4$ for $\alpha\in(1/3,1/2)$ (including $\alpha=2/5$).
+\end{theorem}
+
+\begin{theorem}[Regime 4: Critical Transition Laws at Every Staircase Jump]
+\label{thm:rand4}
+Let $H\ge 3$ satisfy $H\equiv 0$ or $1\pmod 3$, and set $J=\lfloor(2H+4)/3\rfloor$. Delete each speed from $[1,M]$ independently with probability $p_M\sim c\,M^{-2/H}$ ($c>0$, or uniformly delete $s\sim c\,M^{1-2/H}$ speeds). Then $M\,L(V)$ converges weakly to a distribution supported on $[J-1,J]$ given for $J-1<\lambda<J$ by
+\[
+  \lim_{M\to\infty}\Pr\bigl(M\,L(V)\le\lambda\bigr) \;=\; \exp\!\bigl[-c^H A_H(\lambda)\bigr],
+\]
+where $\zeta(2)A_H(\lambda)$ is a positive continuous piecewise-quadratic function of $1/\lambda$ with rational coefficients and breakpoints (sum of bounded semialgebraic planar areas over distinct column spaces). The limit has a strictly positive atom at $J-1$ and no atom at $J$:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em,topsep=0.2em]
+  \item At the first jump ($H=3, J=3$, primitive Schur triples): lower atom $\exp\!\bigl(-\frac{7c^3}{48\zeta(2)}\bigr)$.
+  \item At the second jump ($H=4, J=4$, unimodular parallelograms): lower atom $\exp\!\bigl(-\frac{71c^4}{2160\zeta(2)}\bigr)$.
+\end{itemize}
+Under spatially weighted deletions $p_i\sim c\,M^{-2/H}f(i/M)$ (or fixed-size weighted draws), $A_H(\lambda)$ generalizes to $A_{H,f}(\lambda) = \frac{1}{\zeta(2)}\sum_R \int_R \prod_{j=1}^H f((D_0 z)_j)\,dz$.
+\end{theorem}
+
+\begin{theorem}[Regime 5: Plateau Fluctuations and Finite-Vacancy Limit]
+\label{thm:rand5}
+Under independent deletions of probability $p=p_M$ (or uniform deletion of $m=Mp$ speeds):
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \emph{(First plateau — Exponential)} If $Mp\to\infty$ and $M^2p^3\to 0$, then for every $s\ge 0$,
+  \[
+    \Pr\bigl\{(Mp)^2(2 - M\,L(V)) > s\bigr\} \;\longrightarrow\; \exp\!\left(-\frac{s}{4\zeta(2)}\right).
+  \]
+  \item \emph{(Higher plateaus $J\ge 3$ — Rayleigh)} Put $H=\lceil(3J-4)/2\rceil$, $H'=\lceil(3J-1)/2\rceil$, and $D=Mp^{H/2}$. If $D\to\infty$ and $Mp^{H'/2}\to 0$, there is an effectively computable positive rational $K_J$ (with $K_3=7/108$ and $K_4=1/64$) such that for every $s\ge 0$,
+  \[
+    \Pr\bigl\{D\,(J - M\,L(V)) > s\bigr\} \;\longrightarrow\; \exp\!\left(-\frac{K_J s^2}{\zeta(2)}\right).
+  \]
+  \item \emph{(Finite vacancies)} For a fixed number $m$ of uniform deletions (or independent $Mp\to c$, with $K\sim\mathrm{Poisson}(c)$), $M\,L(V)$ converges in distribution to $\max\!\bigl(1,\,\max_i B(U_i),\,\max_{i<j\text{ compat.},\,U_i+U_j>1}\frac{2}{U_i+U_j}\bigr)$, where $U_i\stackrel{\text{i.i.d.}}{\sim}\mathrm{Unif}(0,1)$, $B(u)=2/(1+u)$ on $(0,\frac12]$ and $1/u$ on $(\frac12,1)$, and compatibility is independent prime-by-prime avoidance at rate $1/\ell$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of audited random laws]
+All five regimes above passed independent audit with zero gaps. Fluctuations at positive density (Regime~2) remain open, and closed-form evaluations of the critical area functions $A_H(\lambda)$ and Rayleigh constants $K_J$ are explicit for $H\in\{3,4\}$ and $J\in\{2,3,4\}$.
+\end{remark}
+
+\section{Exact Multiple Deletions from \texorpdfstring{$[M]$}{[M]}}
+\label{sec:deletions}
+
+For $M\ge 2$ and $d\in[1,M]$, write $B_M(d) = L([1,M]\setminus\{d\})$. By Liu's single-deletion theorem~\cite{zhang2026} (with Cinna Davis's independent proof and priority record~\cite{davis2026}), $B_M(d)=1/d$ for $2d>M$ and $B_M(d)=2/C$ for $2d\le M$, where $C$ is the least integer $\ge M+d+1$ coprime to $d$. A set $D\subset[1,M]$ is \emph{sum-free} if $a+b\neq c$ for all $a,b,c\in D$, \emph{explicitly including equal summands $a=b$} (so no doubling pair $\{d,2d\}\subset D$ is permitted).
+
+\begin{theorem}[Exact Deterministic Identity and All-Count $\LRC$ for Sum-Free Omissions]
+\label{thm:sumfree}
+Let $M\ge 2$ and let $D\subset[1,M]$ be any sum-free subset with nonempty complement $V=[1,M]\setminus D$ ($k=M-|D|$ speeds).
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em,topsep=0.2em]
+  \item \emph{(Exact formula)} Regardless of $|D|$ (even at positive omission density up to $\lceil M/2\rceil$),
+  \[
+    L\bigl([1,M]\setminus D\bigr) \;=\;
+    \max\!\left(\frac{1}{M+1},\ \max_{d\in D} B_M(d),\ \max_{\substack{d<e\in D,\ d+e>M\\ \gcd(d,e)=1}}\frac{2}{d+e}\right).
+  \]
+  \item \emph{(Ordinary $\LRC$ and small denominator)} Every such $V$ satisfies $L(V)\ge \frac{1}{k+1}$, attained at a rational time of denominator at most $2k+2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For~(1), if a strict clearing time $t$ at radius $r>1/(M+1)$ has $\ge 3$ bad rows in $[1,M]$, two share a nearest-integer error sign, so their positive difference is also bad, giving an additive triple in $D$. Two bad rows $d<e$ must have opposite error signs, $d+e>M$, and form a unimodular basis of the physical lattice (else a centered fundamental-parallelogram point supplies a third bad row), forcing $\gcd(d,e)=1$; since $e-d\notin D$ and (if $2d\le M$) $2d\notin D$, the determinant relation yields $r < 2/(d+e)$ (or $r < 1/d$ if $2d>M$).
+For~(2), when $|D| > 2M/5+1$, the Deshouillers--Freiman--S\'os sum-free dichotomy~\cite{dfs1999} forces either all omissions odd or $\min D\ge |D|$; both branches yield explicit witnesses $\ge 1/(k+1)$. When $|D|\le 2M/5+1$ and $k\ge 14$, Nagura's prime interval~\cite{nagura1952} supplies a prime $q\in(M,2k+1]$ with $q\ge (3k+4)/2$, closing $[1,q-1]$ by elementary prime reflection. Small counts $k\le 13$ ($M\le 27$) are closed both by an exhaustive check of all $14{,}604$ sum-free sets (extended to $24{,}565$ through $k\le 14$) and by a hand-checkable disjoint-obstruction cover.
+\end{proof}
+
+\paragraph{Complete two-deletion landscape ($|D|=2$, through $M=70$ and beyond).}
+Every two-element omission $D=\{d,e\}\subset[1,M]$ ($d<e$) is either:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.15em,topsep=0.2em]
+  \item \emph{Non-doubling ($e\ne 2d$):} $D$ is sum-free, so Theorem~\ref{thm:sumfree}(1) gives the exact closed-form value $L([1,M]\setminus\{d,e\})$ for \emph{every} $M\ge 3$. The pair term $2/(d+e)$ is genuinely needed even at $|D|=2$: e.g., for $M=10$ and $D=\{4,7\}$, $B_{10}(4)=2/15$ and $B_{10}(7)=1/7$, whereas $L([1,10]\setminus\{4,7\})=2/11$ at $t=3/11$.
+  \item \emph{Doubling ($e=2d$, $3d\le M$):} ordinary $\LRC$ ($L([1,M]\setminus\{d,2d\})\ge 1/(M-1)$) holds for every $M\ge 3$ (covered unconditionally by our audited two-deletion theorem on two progressions and by $[1,2N]$ through $M\le 12{,}735$). For the exact value, letting $C_3$ be the least integer $\ge M+d+1$ coprime to $d$ (or more precisely the minimal 3-multiple-avoiding denominator), one must retain the single-deletion terms:
+  \[
+    L\bigl([1,M]\setminus\{d,2d\}\bigr) \;=\; \max\!\bigl(B_M(d),\, B_M(2d),\, 3/C_3\bigr).
+  \]
+  In particular, $3/C_3$ alone does \emph{not} suffice: across all $57{,}154$ two-deletion pairs through $M=70$, $16$ doubling pairs satisfy $B_M(2d) > 3/C_3$ (beginning at $M=7, d=2$), and the full maximum formula matches all $57{,}154$ pairs identically.
+\end{itemize}
+
+\section{Complexity at the Exact Shifted Lonely Runner Threshold}
+\label{sec:complexity}
+
+For $k$ distinct positive binary integer speeds $V=\{v_1,\dots,v_k\}$ ($N=k+1$) and starting phases $s=(s_1,\dots,s_k)\in\T^k$, write $F(V,s) = \max_{t\in\T}\min_{1\le i\le k}\norm{v_i t + s_i}$. Previous complexity work by Bonfioli~\cite{bonfioliNP,bonfioliZon} established $\mathrm{NP}$-completeness for fixed rational thresholds in $(0,1/2)$ and weak $\Pi_2^P$-hardness for variable thresholds. The following independently audited (\texttt{PROVED NO GAP}) theorem resolves complexity directly at the \emph{exact} count-dependent lonely runner threshold $\delta = 1/N = 1/(k+1)$.
+
+\begin{theorem}[Exact-Threshold Shifted Lonely Runner Complexity]
+\label{thm:complexity}
+Let $N = k+1$ for $k$ distinct positive binary integer speeds $V$ and let $\triangleright \in \{\ge, >\}$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em,topsep=0.2em]
+  \item \emph{(Prescribed rational phases)} Deciding $F(V,s) \triangleright 1/N$ is \textbf{$\mathrm{NP}$-complete} under deterministic many-one reductions, even with at most $k^\varepsilon$ nonzero phases (for any fixed $\varepsilon>0$) on the common phase grid of denominator $64N^2$ and gap $1/(32N^2)$ on each side.
+  \item \emph{(Universal phases / zonotope covering radius)} Deciding $\forall s\in\T^k,\ F(V,s) \triangleright 1/N$---equivalently, testing the normalized zonotope covering radius $\mu(Z_V) \le (k-1)/(k+1)$ for $\ge$ by Malikiosis--Santos--Schymura~\cite{mss2024}---is \textbf{$\Pi_2^P$-complete} under polynomial truth-table reductions (nonadaptive polynomially many queries, or $O(\log N)$ bounded-speed queries plus one main query).
+  \item \emph{(Partial prescribed phases)} When a prescribed subset of phases is fixed and the remaining phases are universally quantified (even with $\le k^\varepsilon$ non-zero/free phases), deciding $\triangleright 1/N$ is \textbf{$\Pi_2^P$-complete} under deterministic many-one reductions.
+  \item \emph{(Polynomially bounded speeds)} For polynomially bounded speeds (arbitrary rational threshold, including $1/N$), the universal-phase decision problem lies in \textbf{$\mathrm{coNP}$}.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Proof ingredients and honest scope.}
+Membership in $\Pi_2^P$ (and $\mathrm{coNP}$ for polynomial speeds) follows by partitioning the phase cube $\T^k$ by pairwise differences of cut forms $(j\pm\delta-s_i)/v_i$: maximizing an interior slack variable $u$ on any nonempty cell produces a vertex determined by $k+1$ constraints, giving a polynomial-bit rational phase witness by Cramer's rule. Hardness starts from a Poliakova-type~\cite{poliakova2025} shifted cover of height $\le 2N$ with $m=N-r$ rows ($N\ge 576r$), extracts a critical prefix $P$ and pivot speed $b$, dilates $P$ by a product $L$ of odd primes, and replaces $b$ by congruence exclusions $w=bLh/Q$ (padded to $N-1$ rows by $q^5$-dilation). For universal phases, a new finite 4-copy adversary game reduces $\forall U\exists X$ 3-CNF to support-only forbidden-tuple avoidance.
+
+\emph{Open questions.} Strengthening the universal-phase exact-threshold result from polynomial truth-table to uniform many-one $\Pi_2^P$-completeness remains open, as does $\mathrm{coNP}$-hardness for polynomially bounded speeds. Ordinary zero-phase hardness at $1/N$ also remains open (indeed, any valid many-one reduction from SAT at $\ge 1/N$ would produce a no-instance refuting ordinary $\LRC$).
+
+\section{Rigid 12-Dimensional Cosimple Lattice Zonotope (Lean-FULL)}
+\label{sec:zonotope}
+
+Blanco, Criado, and Santos (Question~1.17~\cite{bcs2026q117}) asked whether every cosimple lattice zonotope contains a translate of a strong lonely runner zonotope of the same dimension. Cinna Davis~\cite{davisZon} refuted this in dimension~$36$ ($38$ generators). We cut the explicit dimension by a factor of three and establish full containment rigidity inside Lean~4 (\texttt{Punctured.lean}, Lean~4.36.0 + Mathlib~4.36.0, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only, MIT-adapted from Davis and Codex).
+
+\begin{theorem}[Rigid 12D Cosimple Lattice Zonotope, \texttt{Punctured.lean}]
+\label{thm:zonotope}
+Let $B = \{(x,y)\in\Z^2 : x^2+xy+y^2 < 9\}\setminus\{(1,-1),(-1,1)\}$ ($29$ points, $14$ nonzero antipodal pairs), let $A\in\Z^{14\times 2}$ list one representative per pair, and let $U=(u_x)$ be the $14$ coordinate images in $\Z^{14}/A\Z^2 \cong \Z^{12}$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em,topsep=0.2em]
+  \item \emph{(Rigidity, \texttt{contained\_cosimple\_eq\_up\_to\_signs})} $U$ is reduced, spanning, and cosimple. For every spanning cosimple list $W$ of nonzero lattice vectors in $\Z^{12}$ with $t + Z[W] \subseteq Z[U]$ for some $t\in\R^{12}$, $W$ equals $U$ up to permutation and signs.
+  \item \emph{(Negative answer to BCS Q1.17, \texttt{question\_1\_17\_negative})} No translate of any strong lonely runner lattice zonotope ($13$ generators) is contained in $Z[U]$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\emph{Key ingredients and search scope.} The dimension drop from $36$ to $12$ combines a sharp weighted intersection lemma (five zero-sum triples with distinct real weights meeting pairwise in one element force a common symbol; four do not suffice), a second label-separation test across the puncture $(1,-1)$, and finite difference-slope elimination ruling out $m=13$ generators. An independent C++ census tested all $12{,}236{,}829$ nonempty antipodal selections in $[-3,3]^2$ with $\le 13$ representatives ($24$ passed the 5-triple test, $0$ passed both tests; $6$ passed at $14$ representatives). Global minimality over arbitrary diagrams or arguments remains open.
+
+\section{Lean 4 Verification Ledger}
+\label{sec:lean}
+
+Every Lean~4 module in our public suite compiles under \texttt{leanprover/lean4:v4.36.0} with zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only. Table~\ref{tab:lean} separates unconditional end-to-end kernel proofs (\taglean) from formal deductive cores (\textbf{Lean-Core}) that assume explicitly documented analytic inputs.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Public Lean~4.36.0 verification ledger in \texttt{v4.0.0}.}
+\label{tab:lean}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Package / Module} & \textbf{Scope} & \textbf{Status} & \textbf{Headline Formalized Statement} \\
+\midrule
+\texttt{UniformClearance/Universal.lean} & \S\ref{sec:clearance} & \taglean & $\ML(V)>0.505/k$ and $G_{1/(2k)}>1/240$ for all $k\ge 2$, unbounded speeds \\
+\texttt{UniformClearance/EachRunner.lean} & \S\ref{sec:clearance} & \taglean & Per-runner signed-velocity clearance for all $k+1$ runners ($k\ge 2$) \\
+\texttt{UniformClearance/SparseClearance.lean} & \S\ref{sec:clearance} & \taglean & $\ML(V)>0.60035/k$ when $\le k^2/64$ pairs have reduced height $\le 64k$ \\
+\texttt{UniformClearance/PrimeProfile.lean} & \S\ref{sec:clearance} & \taglean & $\ML(V)>0.6017/k$ under per-row prime-power \texttt{Half} condition \\
+\texttt{FixedCore/} (14 modules) & \S\ref{sec:spectra} & \taglean & $D^{r-1}S_r(C)=S_1(C)$ ($\forall r\ge 1$) and $\frac{31}{102}\in D^{r-2}S_r(C_*)\setminus S_2(C_*)$ ($\forall r\ge 3$) \\
+\texttt{CosimplePunctured/Punctured.lean} & \S\ref{sec:zonotope} & \taglean & Rigid 12D cosimple lattice zonotope ($14$ generators) refuting BCS Q1.17 \\
+\texttt{LRC89\_core/} + \texttt{Uniform.lean} & \S\ref{sec:fixed} & \taglean & Pure-kernel $\LRC(0..9)$ (\texttt{LaneFarkasVM}); \texttt{KZBasis} $4..16$; $10..19$ spine \\
+\texttt{LinearHeight/DisjointClocks.lean} & \S\ref{sec:v3core} & \taglean & $\max V \le 9k/5$ ($74\le k\le 1.1\times 10^6$); $7(k+1)/5$ deductive core \\
+\texttt{ShiftedPhasedWindows/} & \S\ref{sec:v3core} & \taglean & \texttt{WS\_allN} (\texttt{CombinationTheorem.lean}), $E(5)..E(835)$, 7 rules \\
+\texttt{FractionalBarrier/} & \S\ref{sec:v3core} & \taglean & Exact hitting-set LP optimum $\Lambda(1/(k+1))=(k+1)/2$ ($\forall k\ge 1$) \\
+\texttt{DeletionLRC/} & \S\ref{sec:v3core} & \taglean & Complete resolution of Zhang's Open Question~8.4 \\
+\texttt{PhysicalLifts/} \& \texttt{LRCFamily/} & \S\ref{sec:v3core} & \taglean & 36-theorem prime-count lift library; \texttt{own(k)} (OEIS \texttt{A137702}) \\
+\texttt{eleven\_cases/} \& \texttt{WeightedLRC/} & \S\ref{sec:v3core} & \taglean & 45-module 6-speed blocker ($>7/24$); refutation of weighted Conj.~W \\
+\texttt{Diffuse/GraphicRank31\_40.lean} & \S\ref{sec:v3core} & \textbf{Lean-Core} & Residue certificate ($33\times 1{,}021{,}020$ cells) and positive margin for $31/40$ \\
+\texttt{DeletionSpacing/LogStar.lean} & \S\ref{sec:v3core} & \textbf{Lean-Core} & Counting step $r\le \log^* N + O(1)$ assuming exponential separation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{0.2em}
+
+\bibitem{wills1967}
+J.~M.\ Wills, \emph{Zwei S\"atze \"uber inhomogene diophantische Approximation von Irrationalzahlen}, Monatsh.\ Math.\ \textbf{71} (1967), 263--269.
+
+\bibitem{cusick1973}
+T.~W.\ Cusick, \emph{View-obstruction problems}, Aequationes Math.\ \textbf{9} (1973), 165--170.
+
+\bibitem{bienia1998}
+W.\ Bienia, L.\ Goddyn, P.\ Gvozdjak, A.\ Seb\H{o}, and M.\ Tarsi, \emph{Flows, view obstructions, and the lonely runner}, J.\ Combin.\ Theory Ser.\ B \textbf{72} (1998), 1--9.
+
+\bibitem{bhk2001}
+T.\ Bohman, R.\ Holzman, and D.\ Kleitman, \emph{Six lonely runners}, Electron.\ J.\ Combin.\ \textbf{8}(2) (2001), \#R3.
+
+\bibitem{gw2006}
+L.\ Goddyn and E.~B.\ Wong, \emph{Tight instances of the lonely runner}, Integers \textbf{6} (2006), \#A38.
+
+\bibitem{bs2008}
+J.\ Barajas and O.\ Serra, \emph{The lonely runner with seven runners}, Electron.\ J.\ Combin.\ \textbf{15} (2008), \#R48.
+
+\bibitem{tao2018}
+T.\ Tao, \emph{Some remarks on the lonely runner conjecture}, Contrib.\ Discrete Math.\ \textbf{13}(2) (2018), 1--31.
+
+\bibitem{rsd2017}
+O.\ Regev and N.\ Stephens-Davidowitz, \emph{A reverse Minkowski theorem}, STOC 2017, arXiv:1611.05979.
+
+\bibitem{dfs1999}
+J.-M.\ Deshouillers, G.\ Freiman, and V.\ S\'os, \emph{On the structure of sum-free sets}, Ast\'erisque \textbf{258} (1999), 149--161.
+
+\bibitem{nagura1952}
+J.\ Nagura, \emph{On the interval containing at least one prime number}, Proc.\ Japan Acad.\ \textbf{28} (1952), 177--181.
+
+\bibitem{bcs2023}
+M.\ Blanco, F.\ Criado, and F.\ Santos, \emph{The shifted lonely runner conjecture}, 2023.
+
+\bibitem{jainkravitz2024}
+V.\ Jain and N.\ Kravitz, \emph{Relative lonely runner spectra}, arXiv:2411.12684 (Combinatorial Theory 6(1), 2026).
+
+\bibitem{poliakova2025}
+D.\ Poliakova, \emph{Shifted lonely runner conjecture and phased windows}, 2025.
+
+\bibitem{trak2025}
+M.\ Trakulthongchai, \emph{The lonely runner conjecture for nine and ten runners}, Electron.\ J.\ Combin.\ \textbf{33}(2) (2026), \#P46.
+
+\bibitem{silver2026v3}
+D.~H.\ Silver, \emph{The lonely runner conjecture up to twenty runners \& Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture}, Zenodo \texttt{v3.0.0}, \url{https://doi.org/10.5281/zenodo.25305946}, 2026.
+
+\bibitem{bonfioli100}
+V.\ Bonfioli, \emph{lonely-runner-covering v1.0.0} (Lean~4 formalization of Theorem~D / $2m+1$ prime dense floor), Zenodo, \url{https://doi.org/10.5281/zenodo.23435305}, Oct.\ 2026.
+
+\bibitem{bonfioli110}
+V.\ Bonfioli, \emph{lonely-runner-covering v1.1.0} (Lean~4 $[1,2m]$ table for $2\le m\le 126$), Zenodo, \url{https://doi.org/10.5281/zenodo.24088074}, Nov.\ 2026.
+
+\bibitem{bonfioli89}
+V.\ Bonfioli, \emph{lonely-runner-eight-and-nine-runners} (Lean~4 kernel proofs for 8 and 9 runners), Zenodo, \url{https://doi.org/10.5281/zenodo.24359604}, 2026.
+
+\bibitem{bonfioli160}
+V.\ Bonfioli, \emph{lonely-runner-covering v1.6.0} (Lean~4 shifted 4-speed coverage on $2{,}133{,}561$ primitive vectors of sum $\le 195$), GitHub release, Dec.\ 2026.
+
+\bibitem{bonfioliNP}
+V.\ Bonfioli, \emph{Decision complexity of the lonely runner problem} (NP-completeness for fixed rational thresholds in $(0,1/2)$), Zenodo, \url{https://zenodo.org/records/25549988}, Dec.\ 2026.
+
+\bibitem{dubats2026}
+D.\ Dubats, \emph{Universal lower bound $211/(400k)=0.5275/k$ for the lonely runner conjecture}, Zenodo, \url{https://doi.org/10.5281/zenodo.25406094}, Dec.\ 2026.
+
+\bibitem{dumitrunacu2026}
+B.\ Dumitru and M.\ Nacu, \emph{Large-count clearance beyond $2k$ with stability (Lean~4 + Mathlib)}, arXiv:2612.35780, Dec.\ 2026.
+
+\bibitem{peng2026v2}
+F.\ Peng, \emph{Bounded-speed lonely runner stability up to $(2+\varepsilon)k$}, arXiv:2612.20846v2, Dec.\ 2026.
+
+\bibitem{pezzullo2026gcd}
+L.\ Pezzullo, \emph{Fourier bounds on subset-gcd sums for primitive first failures}, Hexagon \texttt{2612.04255v1}, Dec.\ 2026.
+
+\bibitem{beckeverett2026}
+M.\ Beck and J.\ Everett, \emph{Short integer relations for tight and failing lonely runner sets}, arXiv:2609.06259v3 (with MathAudit companion notes), 2026.
+
+\bibitem{bettnerrizzo1}
+W.\ Bettner and Rizzo, \emph{Bounded-speed gap $2/q$ for $q=2k+1$ prime}, Zenodo, \url{https://doi.org/10.5281/zenodo.25545875}, Dec.\ 2026.
+
+\bibitem{bettnerrizzo2}
+W.\ Bettner and Rizzo, \emph{Lonely runners with speeds up to $3k+2$ when $2k+1$ is prime}, Zenodo, \url{https://doi.org/10.5281/zenodo.25549256} (Concept DOI \url{https://doi.org/10.5281/zenodo.25549255}), Dec.\ 2026.
+
+\bibitem{bettner2026v3}
+W.\ Bettner, \emph{Ordinary prime-grid obstructions $\GOOD(4,p)$ at $p=7,11$}, v3, Zenodo, \url{https://doi.org/10.5281/zenodo.25546390}, Dec.\ 2026.
+
+\bibitem{fang2026a}
+C.\ Fang, \emph{Compatible phase replacements for shifted lonely runners}, Hexagon \texttt{2611.01188v1}, Nov.\ 2026.
+
+\bibitem{fang2026b}
+C.\ Fang, \emph{Local phase stability for $\{1,\dots,p-1\}$}, Hexagon \texttt{2611.01186v1}, Nov.\ 2026.
+
+\bibitem{su2026}
+S.U., \emph{Shifted cover for 474 moving speeds at $1/481$ (\texttt{inazuma-474-en})}, GitHub, 2026.
+
+\bibitem{uyar2026}
+A.\ Uyar, \emph{Lonely runner universal gap ($2^{-117}$ Lean bound and sparse-pair improvement)}, 2026.
+
+\bibitem{zhang2026}
+Zhang, \emph{Single deletions and lonely runner gaps (citing Liu's Theorem~18)}, arXiv:2608.13599v3, 2026.
+
+\bibitem{davis2026}
+C.\ Davis, \emph{Single-deletion values and priority record for Zhang's deletion problem}, \url{https://itsdavis.com/solved-conjectures/results/zhang-deletion-values/proof/}, 2026.
+
+\bibitem{yigillbu2026}
+Yi, Gill, and Bu, \emph{Lonely runner spectra and accumulation}, arXiv:2610.40694, 2026.
+
+\bibitem{trak2026spec}
+M.\ Trakulthongchai, \emph{Codimension-one translated relative lonely runner spectra}, arXiv:2611.38398, Nov.\ 2026.
+
+\bibitem{bcs2026q117}
+M.\ Blanco, F.\ Criado, and F.\ Santos, \emph{Lonely runner zonotopes and cosimple containment (Question~1.17)}, arXiv:2603.24784v4, 2026.
+
+\bibitem{mss2024}
+R.-D.\ Malikiosis, F.\ Santos, and M.\ Schymura, \emph{Linearly exponential checking is enough for the lonely runner conjecture and some of its variants}, Forum of Mathematics, Sigma, 2024.
+
+\bibitem{davisZon}
+C.\ Davis, \emph{Cosimple zonotope containment counterexample (dimension 36, 38 generators, Lean~4)}, \url{https://itsdavis.com/solved-conjectures/results/cosimple-zonotope-containment/proof/}, 2026.
+
+\bibitem{bonfioliZon}
+V.\ Bonfioli, \emph{Approximating the covering radius of lonely-runner zonotopes is $\Pi_2$-hard in the weak sense}, Zenodo, \url{https://doi.org/10.5281/zenodo.25553523} / \url{https://doi.org/10.5281/zenodo.25553524}, Dec.\ 2026.
+
+\bibitem{zenodo25553521}
+V.\ Bonfioli, \emph{Tight sets and one added speed in the lonely runner problem, with Lean-certified spectrum values}, Zenodo, \url{https://doi.org/10.5281/zenodo.25553521}, Dec.\ 2026.
+
+\bibitem{zenodo25568945}
+\emph{Formal Verification of the Lonely Runner Conjecture for Two and Three Runners via Circle Phase-Aperture Synchronization (Lean~4)}, Zenodo, \url{https://doi.org/10.5281/zenodo.25568945}, Dec.\ 2026.
+
+\end{thebibliography}
+
+\end{document}

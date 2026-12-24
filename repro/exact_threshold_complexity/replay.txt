@@ -1,0 +1,7 @@
+weighted sign solutions 99 values of d
+one-test guard checks 704 free-sign assignments 32
+cover 96 95 intervals 9181 critical 94 pivot 2
+exact residue tests 1918 tuple subsets 16 final count 95
+cover 480 478 intervals 230026 critical 477 pivot 2
+exact residue tests 1918 tuple subsets 16 final count 479
+3-CNF instances 9 moving speeds 4703 common grid 1416167424

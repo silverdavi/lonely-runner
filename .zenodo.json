@@ -1,10 +1,10 @@
 {
-  "title": "The lonely runner conjecture holds for up to twenty runners: manuscript, Lean 4 verification, and unified archive (v3.0.0)",
+  "title": "A Map of the Lonely Runner Conjecture: Verified Bounds, Spectra, Random Laws, Complexity, and Barriers (v4.0.0)",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "MIT",
-  "description": "Verification archive accompanying 'The lonely runner conjecture holds for up to twenty runners' (1 <= k <= 19) and the companion subproblems survey. Includes the 12-page manuscript, the 2-page C++20 enumerator correctness note, pure-kernel Lean 4 proofs for 1 <= k <= 9 (LRC89, zero external certificates, standard axioms only), Uniform.lean (common LCM induction and exact integer comparisons across 10 <= k <= 19), Retained.lean (strict integer verification across all 925 k=19 leaf pairs on the certified 92-prime route), the standalone exact-rational verifier verify.py, three-cell witness tables (cells.json), and 15 Lean 4 libraries.",
+  "description": "Unified verification archive (v4.0.0) building on v3.0.0 (1 <= k <= 19, 20 runners). Adds the 14-page unified panoramic map paper (lonely-runner-unified-map-v4.pdf) with front-page SOTA table across the field through 24 Dec 2026, 14-module pure-kernel Lean 4 formalization of Fixed-Core Loneliness Spectra (D^{r-1}(S_r(C)) = S_1(C) for all r >= 1 and 31/102 counterexample at every depth r >= 3, lean_sota/FixedCore/), Lean 4 formalization of a rigid 12-dimensional cosimple lattice zonotope counterexample with 14 generators (lean_sota/CosimpleZonotope12D/, MIT-adapted from Cinna Davis & Codex), all 5 audited regimes of random lonely runners and rare deletions, exact sum-free multiple deletions, and audited NP-/Pi_2^P-/coNP-completeness at the exact shifted threshold 1/(k+1) (repro/exact_threshold_complexity/), alongside the complete v3.0.0 lrc20/ archive and 17 Lean 4 libraries.",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -24,7 +24,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v3.0.0",
+      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v4.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

@@ -1,0 +1,7 @@
+dimension 12, 14 representatives [(1, 0), (0, 1), (1, 1), (1, -2), (0, 2), (1, -3), (1, 2), (2, -3), (2, -2), (2, -1), (2, 0), (2, 1), (3, -2), (3, -1)]
+unordered signed zero-sum triples 60
+triple incidence -> number of representatives [(5, 6), (6, 2), (7, 4), (9, 2)]
+label comparisons [('anchor', 43), ('direct', 29)]
+nonzero differences 108
+rare differences up to sign [(0, 5), (2, -6), (2, 4), (3, -6), (3, 3), (4, -6), (4, 2), (5, -5), (5, 0), (6, -4), (6, -3), (6, -2)]
+all checks passed

@@ -1,0 +1,5 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CosimplePunctured.question_1_17_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosimplePunctured.contained_cosimple_eq_up_to_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosimplePunctured.sunflower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosimplePunctured.diagram' depends on axioms: [propext]
