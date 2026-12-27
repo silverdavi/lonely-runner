@@ -1,10 +1,10 @@
 {
-  "title": "A Map of the Lonely Runner Conjecture: Verified Bounds, Spectra, Random Laws, Complexity, and Barriers (v4.0.0)",
+  "title": "Shifted Lonely Runner Covers Beyond 1/88 and Unified LRC Verification Archive (v4.1.0)",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "MIT",
-  "description": "Unified verification archive (v4.0.0) building on v3.0.0 (1 <= k <= 19, 20 runners). Adds the 14-page unified panoramic map paper (lonely-runner-unified-map-v4.pdf) with front-page SOTA table across the field through 24 Dec 2026, 14-module pure-kernel Lean 4 formalization of Fixed-Core Loneliness Spectra (D^{r-1}(S_r(C)) = S_1(C) for all r >= 1 and 31/102 counterexample at every depth r >= 3, lean_sota/FixedCore/), Lean 4 formalization of a rigid 12-dimensional cosimple lattice zonotope counterexample with 14 generators (lean_sota/CosimpleZonotope12D/, MIT-adapted from Cinna Davis & Codex), all 5 audited regimes of random lonely runners and rare deletions, exact sum-free multiple deletions, and audited NP-/Pi_2^P-/coNP-completeness at the exact shifted threshold 1/(k+1) (repro/exact_threshold_complexity/), alongside the complete v3.0.0 lrc20/ archive and 17 Lean 4 libraries.",
+  "description": "Unified verification archive (v4.1.0) building on v4.0.0 and v3.0.0. Adds the 7-page short paper 'Shifted Lonely Runner Covers Beyond 1/88: Double-Duty Odd Velocities and an Independent Finite Greedy Proof' (paper/lonely-runner-shifted-beyond-1-88.pdf) and its self-contained exact-rational verification bundle (repro/shifted_88/), proving liminf E(n)/n > 1/87.95392 (reciprocal 87.95391300159505) and E(n) >= floor(n/88) for all n >= 1,787,820, corroborated by an independent finite greedy proof (> 1/87.965), alongside the complete v4.0.0 unified map paper, FixedCore/ and CosimpleZonotope12D/ Lean 4 libraries, exact-threshold complexity proof, and v3.0.0 lrc20/ archive.",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -24,7 +24,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v4.0.0",
+      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v4.1.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

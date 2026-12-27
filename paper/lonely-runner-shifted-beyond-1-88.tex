@@ -1,0 +1,410 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+
+% Color palette matching house style
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{indigo}{HTML}{3730A3}
+\definecolor{slatebg}{HTML}{F8FAFC}
+\definecolor{grayline}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=indigo,
+  citecolor=accent,
+  urlcolor=indigo,
+  pdftitle={Shifted Lonely Runner Covers Beyond 1/88: Double-Duty Odd Velocities and an Independent Finite Greedy Proof},
+  pdfauthor={David H. Silver}
+}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation shortcuts
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\norm}[1]{\|#1\|}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.3em}\textbf{Shifted Lonely Runner Covers Beyond $1/88$:\\
+Double-Duty Odd Velocities and an Independent Finite Greedy Proof}}
+\author{David H.\ Silver\thanks{Remiza, Poughkeepsie, NY. ORCID: \href{https://orcid.org/0000-0002-3071-304X}{\texttt{0000-0002-3071-304X}}.}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+In the shifted lonely runner problem, one seeks distinct positive integer velocities $v_1,\dots,v_n$ and real starting phases $s_1,\dots,s_n$ minimizing $\max_{t\in\R}\min_{1\le i\le n}\norm{v_i t+s_i}$, where $\norm{x}=\mathrm{dist}(x,\Z)$. Writing $\Gamma(n)$ for this infimum and $E(n)=1/\Gamma(n)-(n+1)$ for the excess capacity loss beyond $1/(n+1)$, we introduce $24$ new rational-phase replacement rules whose installed odd velocities perform \emph{double duty}: each simultaneously completes its ordinary saving on an auxiliary prime label and closes an unassisted coverage gap on the principal label. Combining these $24$ rules with $44$ baseline rules under joint scale-packing over $28$ auxiliary primes yields the exact rational density bound $\liminf_{n\to\infty} E(n)/n > 1/87.95392 > 1/88$ (reciprocal $87.95391300159505$), together with the uniform finite guarantee $E(n)\ge\lfloor n/88\rfloor$ for all $n\ge 1{,}787{,}820$ and explicit finite witnesses up to $n=5\cdot 10^8$. Within the $68$-rule full-label model, an omitted-scale upper bound caps the reciprocal from below at $87.949725$ ($<0.00477\%$ remaining room). Independently, a self-contained finite greedy construction using no prior numerical density, no collision sieve, and no optimality solver proves $\liminf_{n\to\infty} E(n)/n > 1/87.965 > 1/88$. All claims are verified by exact rational and integer arithmetic in a standalone Python~3.11+ bundle.
+\end{abstract}
+
+\section{Setup and State of the Art}
+\label{sec:setup}
+
+For $n\ge 1$ distinct positive integer velocities $v=(v_1,\dots,v_n)\in\Z_{>0}^n$ and freely chosen starting phases $s=(s_1,\dots,s_n)\in\R^n$, define the shifted lonely runner extremal constant and excess capacity loss by
+\[
+  \Gamma(n) \;=\; \inf_{v,s}\,\max_{t\in\R}\,\min_{1\le i\le n}\norm{v_i t+s_i},
+  \qquad
+  E(n) \;=\; \frac{1}{\Gamma(n)} - (n+1),
+\]
+where $\norm{x}=\mathrm{dist}(x,\Z)$ and $n$ counts the moving runners (excluding the stationary observer). The shifted lonely runner conjecture of Blanco, Criado, and Santos~\cite{bcs2023} asks whether $\Gamma(n)\ge 1/(2n)$ (the trivial volume bound), while Czerwi\'nski and Grytczuk~\cite{cg2023}, Kravitz~\cite{kravitz2024}, and Poliakova~\cite{poliakova2025} established linear excess $E(n)=\Omega(n)$ via phased window covers, proving $E(n)\ge\lfloor n/287\rfloor$. Subsequent improvements by Silver~\cite{silver2026v3}, Fang~\cite{fang2026a}, and S.U.~\cite{su2026} sharpened the asymptotic slope past $1/142$, $1/121$, and $1/94$. Table~\ref{tab:sota} summarizes the progression of shifted capacity-loss bounds alongside related finite shifted benchmarks.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.06}
+\caption{Progression of shifted lonely runner capacity-loss bounds $E(n)=1/\Gamma(n)-(n+1)$ and related finite shifted benchmarks. Boldface marks the sharpest bound in each benchmark category.}
+\label{tab:sota}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Reference} & \textbf{Asymptotic $\liminf E(n)/n$} & \textbf{Uniform / Finite Guarantee} & \textbf{Method \& Scope} \\
+\midrule
+Czerwi\'nski--Grytczuk~\cite{cg2023}, Kravitz~\cite{kravitz2024}, Poliakova~\cite{poliakova2025} &
+$\ge 1/287$ &
+$E(n)\ge\lfloor n/287\rfloor$ &
+Phased window replacement on dyadic/prime scales \\
+\addlinespace[2pt]
+Silver \texttt{v3.0.0}~\cite{silver2026v3} &
+$\ge \frac{229971}{32520877}\approx \frac{1}{141.41}$ &
+$E(5)$--$E(835)$; exact $b_6$--$b_{25}$; Lean \texttt{WS\_allN} &
+$7$-rule phased windows ($2.03\times$ Poliakova) + Lean~4 kernel \\
+\addlinespace[2pt]
+Fang~\cite{fang2026a} &
+$\ge \frac{577511}{69406489}\approx \frac{1}{120.18}$ &
+Compatible local replacements &
+Expanded $\{2,3,5,7\}$-smooth phase replacements \\
+\addlinespace[2pt]
+S.U.~\cite{su2026} (\texttt{inazuma-474-en}) &
+$\ge \frac{498607}{46541393} > \frac{1}{93.344}$ &
+\textbf{$n=474$ at $\Gamma\le 1/481$} ($E(474)\ge 6$) &
+$35$-rule schedule + finite $474$-speed cover ($473$-speed target open) \\
+\addlinespace[2pt]
+Bonfioli \texttt{v1.6.0}~\cite{bonfioli160} &
+Separate ($n=4$ lower bd) &
+\textbf{$2{,}133{,}561$ primitive $4$-speed vectors} (sum $\le 195$) &
+Lean~4 formalization of shifted $n=4$ coverage (distinct benchmark) \\
+\addlinespace[2pt]
+\textbf{This paper} (primary) &
+\textbf{$> 1/87.95392$} \newline (recip.\ \textbf{$87.95391300$}) &
+\textbf{$E(n)\ge\lfloor n/88\rfloor$ ($\forall n\ge 1{,}787{,}820$)}; $E(5\cdot 10^8)\ge 5{,}684{,}811$ &
+$68$-rule joint packing ($24$ new double-duty rules, $28$ primes); model ceiling $87.949725$ \\
+\addlinespace[2pt]
+\textbf{This paper} (greedy audit) &
+$> 1/87.965$ \newline (recip.\ $87.96401806$) &
+Direct finite witness check at $n=1{,}787{,}820$ ($E\ge 20{,}316$) &
+Independent finite greedy proof; no prior density, sieve, or optimality solver \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Separate benchmarks]
+Bonfioli's Lean~4 release~\cite{bonfioli160} establishes \emph{lower} coverage bounds for shifted $n=4$ on bounded-sum primitive vectors, while S.U.'s finite $474$-speed construction at radius $1/481$~\cite{su2026} targets the small-$n$ threshold ($473$ speeds at $1/481$ remains open here). Both are distinct benchmarks from the asymptotic and large-$n$ capacity-loss problem addressed in Theorem~\ref{thm:main}.
+\end{remark}
+
+\begin{theorem}[Main Result]
+\label{thm:main}
+Let $A\in\Q$ be the exact rational seed density certified at scale cutoff $M=10^6$ in \texttt{proof.txt} (over $68$ rules and $28$ auxiliary primes). Then:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \textbf{Asymptotic bound:} $\liminf_{n\to\infty} E(n)/n \ge A/(1-A) > 1/87.95392 > 1/88$, with reciprocal $1/A - 1 = 87.95391300159505\ldots$
+  \item \textbf{Uniform finite cutoff:} $E(n)\ge\lfloor n/88\rfloor$ for every integer $n\ge 1{,}787{,}820$, and explicitly $E(n)\ge 11{,}369$, $113{,}689$, $1{,}136{,}967$, and $5{,}684{,}811$ at $n=10^6,10^7,10^8$, and $5\cdot 10^8$, respectively.
+  \item \textbf{Independent greedy proof:} A self-contained finite greedy construction without prior numerical density, collision sieve, or optimality solver certifies $\liminf_{n\to\infty} E(n)/n > 1/87.965 > 1/88$ (reciprocal $87.96401806\ldots$).
+  \item \textbf{Model ceiling:} Within the $68$-rule full-label reservation model and baseline ordinary schedule, the omitted-scale upper bound at $M=450{,}000$ caps the achievable reciprocal from below at $87.94972512\ldots$, leaving less than $0.00477\%$ relative room.
+\end{enumerate}
+\end{theorem}
+
+\section{Label Decomposition and the 24 Double-Duty Odd-Velocity Rules}
+\label{sec:rules}
+
+\paragraph{Seed cover and local replacement lemma.}
+Fix a seed budget $N\ge 1$ and radius $\delta=1/(N+1)$. Start with the $N$ even seed velocities $2,4,\dots,2N$, each at phase $0$. At any time $t\in\R$, the $N+1$ points $0,2t,4t,\dots,2Nt\pmod 1$ partition the unit circle into $N+1$ arcs, so at least one arc has length at most $\delta$; hence some positive seed velocity $w\in\{2,4,\dots,2N\}$ satisfies $\norm{wt}\le\delta$. Choose the \emph{least} such seed velocity $w$, and write
+\[
+  wt \;=\; k + \delta z, \qquad k\in\Z,\quad z\in[-1,1].
+\]
+Whenever $4\mid w$, the integer $k$ must be \emph{odd}: if $k$ were even, then $(w/2)t = k/2 + (\delta/2)z$ would give $\norm{(w/2)t}\le\delta/2<\delta$ for the smaller even seed $w/2$, contradicting minimality. Thus $k\equiv 1$ or $3\pmod 4$.
+
+A \emph{replacement rule} specifies a threshold $T\in\Z_{>0}$, a set of pure deletions, and a finite set $I$ of installed velocities $v>0$ with coefficient pairs $(a_v,b_v)\in\Z\times\Q$. Let $E$ be the union of the pure deletions and the even elements of $I$; every $q\in E$ must satisfy $0<q\le 2T$ and $4\mid q$, and the rule's net saving is $g=|E|-|I|$. At any odd scale $c\ge 1$ with $cT\le N$, we delete the seed velocities $cE$ and install each $cv$ ($v\in I$) at phase $(a_v+b_v\delta)/4$.
+
+\begin{lemma}[Exact interval coverage]
+\label{lem:interval}
+Suppose the least qualifying seed is $w=cq$ with $q\in E$ and $wt=k+\delta z$ ($k\in\{1,3\}\bmod 4$, $z\in[-1,1]$). If an installed velocity $v\in I$ satisfies $m=4v/q\in\Z$ and $mk+a_v\equiv 0\pmod 4$, then $cv$ at phase $(a_v+b_v\delta)/4$ covers $t$ whenever
+\begin{equation}
+\label{eq:interval}
+  \frac{-4-b_v}{m} \;\le\; z \;\le\; \frac{4-b_v}{m}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Direct substitution gives $(cv)t + (a_v+b_v\delta)/4 = (mk+a_v)/4 + \delta(mz+b_v)/4$. Since $(mk+a_v)/4\in\Z$, the distance to the nearest integer is at most $\delta$ whenever $|mz+b_v|\le 4$, which is~\eqref{eq:interval}.
+\end{proof}
+
+Both verifiers (\texttt{proof.py} and \texttt{simple.py}) check~\eqref{eq:interval} for every $q\in E$ and both residues $k\in\{1,3\}$, sorting exact rational endpoints to certify that the union of covered intervals contains $[-1,1]$.
+
+\paragraph{Label decomposition and double-duty odd velocities.}
+Define the \emph{label} of a positive integer $x$ to be its $\{2,3,5,7\}$-free part, obtained by stripping all factors of $2,3,5,7$. Two placements whose reserved label sets are disjoint use completely disjoint sets of velocities, so their savings add without interference. An \emph{ordinary rule} has all velocities of label $1$ (supported only on $\{2,3,5,7\}$); let $F(x)$ denote the baseline ordinary saving at budget $x$ from the recursive menu of ordinary templates and combinations ($341$ baseline jumps up to $51{,}018{,}336$).
+
+The $44$ baseline helper rules (rows $0$--$43$) combine multi-label blocks over $28$ auxiliary primes $P$ (the primes dividing labels in the $44$ rules, all coprime to $210$). The key mechanism behind our $24$ new rules (rows $44$--$67$, stored in \texttt{rules.txt}) is \emph{double-duty odd velocities}:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item Suppose an auxiliary template on label $1$ saves $F(\lfloor T/p\rfloor)+1$ except for a single uncovered gap $[l,r]\subset[-1,1]$ at even seed $4n$ and residue $k\in\{1,3\}$.
+  \item Installing an unused odd velocity $nh$ with $a=-kh\bmod 4$ and $b=-B$ fills $[l,r]$ on that auxiliary template if and only if
+  \[
+    hr - 4 \;\le\; B \;\le\; hl + 4.
+  \]
+  \item Scaling this auxiliary template by an auxiliary prime $p\in P$ leaves the inequality unchanged, so the scaled velocity $pnh$ completes the auxiliary label $p$ (earning exactly its ordinary saving $F(\lfloor T/p\rfloor)$ at threshold $T$ after paying for itself).
+  \item Simultaneously, on the principal label $1$, the \emph{same} odd velocity $pnh$ covers a second interval of slope $m=4pnh/q$ at any deleted seed $q$ dividing $4pnh$ with the compatible residue!
+\end{itemize}
+Different auxiliary primes $p_1,p_2,\dots\in P$ can patch successive overlapping segments of a single gap or separate gaps on the principal label. While candidate templates were discovered by discrete search over rational endpoints and phase signs, \emph{only} the resulting explicit prescriptions in \texttt{rules.txt} enter the proof; every auxiliary label is independently rechecked for complete coverage and exact ordinary saving $F(\lfloor T/h\rfloor)$ at $T$.
+
+\paragraph{Worked example: Row 64 at $T=4200$.}
+Row~64 has threshold $T=4200$, net saving $g=26$, and reserved labels $H=(1,23,37)$. Its principal label ($h=1$) alone covers all deleted seeds except the single unassisted gap $[5/8, 1]$ at seed $q=100$, residue $k=1$. Two odd installations on the auxiliary labels repair this gap:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.1em,topsep=0.15em]
+  \item Velocity $v_1=925=37\cdot 25$ (label $37$) with $(a,b)=(3,-211/9)$ has $m_1=4\cdot 925/100=37$ and $37\cdot 1 + 3 = 40\equiv 0\pmod 4$, covering
+  \[
+    \left[\frac{-4+211/9}{37},\,\frac{4+211/9}{37}\right] \;=\; \left[\frac{175}{333},\,\frac{247}{333}\right] \;\approx\; [0.5255,\,0.7417].
+  \]
+  \item Velocity $v_2=575=23\cdot 25$ (label $23$) with $(a,b)=(1,-21)$ has $m_2=4\cdot 575/100=23$ and $23\cdot 1 + 1 = 24\equiv 0\pmod 4$, covering
+  \[
+    \left[\frac{-4+21}{23},\,\frac{4+21}{23}\right] \;=\; \left[\frac{17}{23},\,\frac{25}{23}\right] \;\approx\; [0.7391,\,1.0870].
+  \]
+\end{enumerate}
+Since $\frac{175}{333}<\frac{5}{8}$ and $\frac{17}{23}<\frac{247}{333}<1<\frac{25}{23}$, the two intervals overlap and cover $[5/8,1]$ completely, whereas neither alone suffices. Table~\ref{tab:rules} lists all $24$ new rules; rows~59 and~60 are the widest, each reserving five labels to patch the gap $[1/3,1]$ at seed $756$, residue $1$.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{The $24$ new double-duty odd-velocity rules (rows $44$--$67$ in \texttt{repro/shifted/rules.txt}), showing threshold $T$, total saving $g=|E|-|I|$, reserved label set $H$, and unassisted principal-label gaps $(q,k,[l,r])$.}
+\label{tab:rules}
+\begin{tabular}{@{}rrrrl@{\hspace{0.7em}}rrrrl@{}}
+\toprule
+\textbf{Row} & \textbf{$T$} & \textbf{$g$} & \textbf{Labels $H$} & \textbf{Unassisted gap(s) $(q,k,[l,r])$} &
+\textbf{Row} & \textbf{$T$} & \textbf{$g$} & \textbf{Labels $H$} & \textbf{Unassisted gap(s) $(q,k,[l,r])$} \\
+\midrule
+44 & 672 & 8 & $(1,13)$ & $(60,1,[-1,-3/5])$ &
+56 & 3060 & 22 & $(1,17,31)$ & $(300,3,[1/3,1])$ \\
+45 & 840 & 10 & $(1,11)$ & $(108,3,[1/3,1])$ &
+57 & 3072 & 25 & $(1,13,17)$ & $(972,3,[1/3,1])$ \\
+46 & 880 & 11 & $(1,11)$ & $(324,1,[3/5,1])$ &
+58 & 3108 & 23 & $(1,13,37)$ & $(972,3,[1/3,1])$ \\
+47 & 1040 & 11 & $(1,13)$ & $(324,1,[-1,-3/5])$ &
+59 & 3444 & 23 & $(1,19,29,37,41)$ & $(756,1,[1/3,1])$ \\
+48 & 2070 & 17 & $(1,19,23)$ & $(756,3,[-1,-4/5],[4/5,1])$ &
+60 & 3444 & 23 & $(1,19,31,37,41)$ & $(756,1,[1/3,1])$ \\
+49 & 2184 & 19 & $(1,13,23)$ & $(100,1,[1/3,1])$ &
+61 & 3456 & 24 & $(1,19,29,31)$ & $(300,3,[5/9,1])$ \\
+50 & 2376 & 20 & $(1,11)$ & $(100,1,[1/3,1])$ &
+62 & 3672 & 23 & $(1,17)$ & $(300,3,[-1,-5/9])$ \\
+51 & 3000 & 22 & $(1,13,29)$ & $(300,3,[-1,-1/3])$ &
+63 & 3696 & 24 & $(1,11)$ & $(756,1,[-1,-1/3])$ \\
+52 & 3000 & 22 & $(1,13,31)$ & $(300,3,[-1,-1/3])$ &
+64 & 4200 & 26 & $(1,23,37)$ & $(100,1,[5/8,1])$ \\
+53 & 3000 & 23 & $(1,13,17)$ & $(540,3,[-1,-3/5])$, $(972,3,[3/5,1])$ &
+65 & 4200 & 28 & $(1,19,23,47)$ & $(300,1,[-1,-1/3])$ \\
+54 & 3024 & 22 & $(1,13)$ & $(300,3,[-1,-5/9])$ &
+66 & 4200 & 29 & $(1,19,23,41)$ & $(300,1,[1/3,1])$ \\
+55 & 3060 & 22 & $(1,17,29)$ & $(300,3,[-1,-1/3])$ &
+67 & 4200 & 29 & $(1,19,23,43)$ & $(300,1,[1/3,1])$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Joint Scheduling, Exact Asymptotic Integral, and Model Ceiling}
+\label{sec:scheduling}
+
+At local budget $x=N/c\ge T$, placing a rule with saving $g=|E|-|I|$ and reserved labels $H$ yields an \emph{extra} saving above the ordinary baseline on those labels of
+\[
+  w(x) \;=\; g - \sum_{h\in H} F(\lfloor x/h\rfloor).
+\]
+Across all $68$ rules (the $44$ baseline rows plus the $24$ new rows), $w(x)$ is positive on $71$ constant-weight windows, all with minimum threshold $624$ and all using primes inside the unchanged $28$-prime set $P$.
+
+Write every scale $c$ coprime to $210$ uniquely as $c=bm$, where $m$ is $P$-smooth (supported only on $P$) and $b$ is coprime to $210\prod_{p\in P}p$. Distinct roots $b$ reserve disjoint label sets and therefore decouple completely. Fix a scale cutoff $M$ and set $Y=624(M+1)$. For root budget $X=N/b < Y$, every active $P$-smooth scale satisfies $m\le M$. On $X<Y$ we choose a maximum-weight disjoint packing of active sets $mH$ with total extra weight $D(X)$; for $X\ge Y$ we retain the baseline priority schedule.
+
+Let $\alpha$ be the exact baseline priority seed density, $D^0(X)$ the maximum packing restricted to rows $0$--$30$, and $L$ the integrated priority contribution of the baseline late rows $31$--$43$ on $X<Y$ (computed via the exact collision sieve in \texttt{latecheck.py}). Then the new exact rational seed density is
+\begin{equation}
+\label{eq:alpha}
+  A \;=\; \alpha + \frac{8}{35}\prod_{p\in P}\!\left(1-\frac{1}{p}\right)
+  \left(\int_0^Y \bigl(D(X)-D^0(X)\bigr)\,X^{-2}\,dX - L\right).
+\end{equation}
+Because $D(X)$ and $D^0(X)$ are piecewise constant on $[624,Y)$, each jump $d_v$ at breakpoint $v$ contributes $d_v/v$ to the integral (including the final jump back to $0$ at $Y$), so $A$ is computed in exact rational arithmetic. For any $0 < s < A/(1-A)$, taking $h=\lfloor sn\rfloor$ and $N=n+h$ gives $h/N\le s/(1+s)<A$ with a uniform positive margin, so the construction saves at least $h$ velocities for all sufficiently large $n$; padding with unused distinct velocities yields $\liminf_{n\to\infty} E(n)/n \ge A/(1-A)$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Exact joint-scheduling results across scale cutoffs $M$ (\texttt{proof.py} and \texttt{independent.py}) and omitted-scale model ceilings (\texttt{room.py}). All rational fractions match identically between both verifiers.}
+\label{tab:cutoffs}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+\textbf{Cutoff $M$} & \textbf{Root cap $Y$} & \textbf{$P$-scales} & \textbf{Boundaries} & \textbf{Jumps} & \textbf{Reciprocal $1/A-1$} & \textbf{Verification / Ceiling} \\
+\midrule
+$1{,}000$ & $624{,}624$ & $91$ & $2{,}651$ & $1{,}317$ & $87.96581208646059$ & $2{,}001$ pos.\ spans (\texttt{independent.py}) \\
+$25{,}000$ & $15{,}600{,}624$ & $788$ & $24{,}218$ & $11{,}332$ & $87.95710060066303$ & $23{,}552$ pos.\ spans (\texttt{independent.py}) \\
+$1{,}000{,}000$ & $624{,}000{,}624$ & $6{,}907$ & $207{,}851$ & $93{,}666$ & \textbf{$87.95391300159505$} & $207{,}185$ pos.\ spans (\texttt{independent.py}) \\
+\midrule
+\multicolumn{2}{@{}l}{Ceiling ($M=130{,}000$)} & $2{,}226$ & $146{,}226$ & $75{,}534$ & $\ge 87.94717030732895$ & $\le 0.007667\%$ room (\texttt{room.txt}) \\
+\multicolumn{2}{@{}l}{Ceiling ($M=450{,}000$)} & $4{,}553$ & $292{,}617$ & $148{,}332$ & \textbf{$\ge 87.94972512478019$} & \textbf{$\le 0.004762\%$ room} (\texttt{room2.txt}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cutoffs} records the exact results at $M\in\{10^3, 2.5\cdot 10^4, 10^6\}$. Even the fast cutoff $M=1{,}000$ already crosses $1/88$ (reciprocal $87.965812$). At $M=10^6$, we obtain $1/A-1=87.95391300159505\ldots < 87.95392$. An independent verifier (\texttt{independent.py}) reconstructs the $71$ windows directly from the rule data, replaces the collision sieve by direct priority tests against active rows, branches on selecting or skipping rows, and integrates over successive open spans; it agrees \emph{identically} on the exact rational fraction $A$ at all three cutoffs, including all $207{,}185$ positive spans at $M=10^6$.
+
+\paragraph{Omitted-scale model ceiling.}
+To quantify how much further density remains within this $68$-rule full-label reservation model (with the baseline ordinary schedule), \texttt{room.py} evaluates the pure truncation $A_{\mathrm{trunc}}(M)$ over $P$-smooth scales $m\le M$ and upper-bounds the omitted scales $m>M$ by assigning every omitted scale the full single-scale integral $s=\int D_{\{1\}}(X)X^{-2}\,dX$:
+\[
+  U(M) \;=\; A_{\mathrm{trunc}}(M) + \frac{8}{35}\!\left(1 - \prod_{p\in P}\!\left(1-\frac{1}{p}\right)\sum_{m\le M}\frac{1}{m}\right) s.
+\]
+At $M=450{,}000$ (\texttt{room2.txt}), $1/U(M)-1 = 87.94972512478019\ldots$, proving that the remaining relative increase $100\cdot(U-A)/(A(1-U))$ is at most $0.00476167\% < 0.00477\%$. Meaningful further gains therefore require new phase rules, compatible partial-label reuse, or direct radius improvements.
+
+\section{Uniform Finite Cutoff and Explicit Finite Witnesses}
+\label{sec:uniform}
+
+To turn the asymptotic bound into a uniform finite theorem $E(n)\ge\lfloor n/88\rfloor$ for all $n\ge n_0$, \texttt{uniform.py} executes a two-stage exact calculation:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.2em,topsep=0.2em]
+  \item \textbf{Analytic cutoff via nine primes and union bound.} Restrict to the nine-prime subset $P_9=\{11,\allowbreak 13,\allowbreak 17,\allowbreak 19,\allowbreak 23,\allowbreak 29,\allowbreak 31,\allowbreak 41,\allowbreak 43\}$, optimize the first $31$ baseline rules and all new rules supported on $P_9$ ($53$ windows, $520$ scales up to $350{,}000$), and place baseline rows $31$--$43$ last under the collision sieve ($535$ late pieces). On each late piece $[x,y)$ with banned divisors $B$, the union bound gives a lower count
+  \[
+    C(N/x)-C(N/y) - \sum_{p\in B}\bigl(C(N/(px))-C(N/(py))\bigr),
+  \]
+  where $C(t)=|\{1\le k\le t : \gcd(k,210)=1\}|$. Applying inclusion--exclusion over $P_9$ to the $10{,}290$ optimizer jumps, adding the late-piece terms and the $341$ ordinary jumps, and combining equal indices produces a lower bound $\sum_v d_v C(N/v)$ with $975{,}104$ nonzero terms. Retaining the $1{,}198$ indices $v\le 3\cdot 10^7$ uses the exact residue discrepancy $|C(t)-\frac{8}{35}t|\le\frac{53}{35}$. For $v>3\cdot 10^7$ in increasing order, pairing each positive unit with a subsequent negative unit contributes $\ge 0$ by monotonicity of $C$, and each unpaired negative unit costs at most $N/v$. This yields a linear lower bound $aN-e$ with $1/a-1=87.98459781\ldots$ ($89a>1$) and analytic cutoff
+  \[
+    H \;=\; \left\lceil\frac{e}{89a-1}\right\rceil \;=\; 11{,}137{,}011,
+  \]
+  guaranteeing $E(n)\ge h=\lfloor n/88\rfloor$ for all $h\ge H$.
+
+  \item \textbf{Monotone jump-ahead scan below $H$.} For $1\le h<H$, test $N=89h$ directly. Whenever the saving $k$ at $N=89h$ satisfies $k\ge h$, the same placements remain valid for every $h'\in[h,k]$ and every $n'\ge 88h'$: at budget $N'=n'+h'\ge N$, we append the new even seeds $2(N+1),\dots,2N'$ (disjoint from all old installations, since every old even installation is $\le 2N$) and retune every phase to $\delta'=1/(N'+1)$; Lemma~\ref{lem:interval} depends only on the normalized variable $z\in[-1,1]$, so the saving remains $\ge k\ge h'$. Advancing $h\mapsto\max(k,h)+1$ therefore skips no failure.
+\end{enumerate}
+
+The nine-prime scan takes $36{,}987$ checks and leaves its last gap at $h=59{,}835$ ($n\ge 5{,}265{,}525$). Scanning $1\le h\le 59{,}835$ with the full $68$-rule, $28$-prime optimizer ($434$ scales, $5{,}510$ jumps, $8{,}094$ checks) reduces the last gap to $h=20{,}316$, succeeding partway through that block at $n=1{,}787{,}820$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Explicit finite shifted covers verified by direct enumeration of disjoint helpers and untouched ordinary labels in \texttt{repro/audit\_shifted/finite.py} (\texttt{finite.txt}), matching \texttt{proof.py} identically.}
+\label{tab:finite}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+\textbf{$n$} & \textbf{Helpers used} & \textbf{Helper saving} & \textbf{Ordinary saving} & \textbf{Total $E(n)$} & \textbf{$\lfloor n/88\rfloor$} & \textbf{Certified radius} \\
+\midrule
+$474$ & $0$ & $0$ & $6$ & $6$ & $5$ & $1/481$ \\
+$10{,}000$ & $2$ & $12$ & $101$ & $113$ & $113$ & $1/10{,}114$ \\
+$100{,}000$ & $26$ & $89$ & $1{,}047$ & $1{,}136$ & $1{,}136$ & $1/101{,}137$ \\
+$1{,}000{,}000$ & $277$ & $989$ & $10{,}380$ & $11{,}369$ & $11{,}363$ & $1/1{,}011{,}370$ \\
+\textbf{$1{,}787{,}820$} & $494$ & $1{,}792$ & $18{,}524$ & \textbf{$20{,}316$} & $20{,}316$ & $1/1{,}808{,}137$ \\
+$10{,}000{,}000$ & $2{,}794$ & $10{,}420$ & $103{,}269$ & $113{,}689$ & $113{,}636$ & $1/10{,}113{,}690$ \\
+$100{,}000{,}000$ & $27{,}957$ & $104{,}478$ & $1{,}032{,}489$ & $1{,}136{,}967$ & $1{,}136{,}363$ & $1/101{,}136{,}968$ \\
+$500{,}000{,}000$ & $139{,}759$ & $522{,}299$ & $5{,}162{,}512$ & $5{,}684{,}811$ & $5{,}681{,}818$ & $1/505{,}684{,}812$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:finite} summarizes the explicit finite witnesses verified independently by \texttt{audit\_shifted/finite.py}. At $n=1{,}787{,}820$, $494$ disjoint helper placements save $1{,}792$ velocities while untouched labels contribute $18{,}524$ ordinary savings, totaling $20{,}316=\lfloor 1{,}787{,}820/88\rfloor$. At $n=5\cdot 10^8$, $139{,}759$ helpers and ordinary labels combine to save $5{,}684{,}811$ velocities (radius $1/505{,}684{,}812$).
+
+\section{Independent Finite Greedy Proof}
+\label{sec:greedy}
+
+To eliminate any dependence on the prior numerical density $\alpha$, the collision sieve, or branch-and-bound optimality, \texttt{repro/audit\_shifted/simple.py} gives a short, self-contained proof of the strict $1/88$ barrier:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \textbf{Direct rule validation.} All $68$ helper rules ($44$ baseline plus $24$ new) are parsed and validated from scratch by checking $vk/q+a/4\in\Z$ and verifying that the exact rational intervals $|vz/q+b/4|\le 1$ cover $[-1,1]$ for every $q\in E$ and $k\in\{1,3\}$.
+  \item \textbf{Finite ordinary recursion.} Compute the ordinary jump list $J$ ($496$ jumps) through budget $10^9$ and hold $F(x)$ constant thereafter; every move remains feasible at all larger budgets, contributing $\frac{8}{35}\sum_{u\in J} u^{-1}$ to the limiting saving per seed.
+  \item \textbf{Truncated root sweep with greedy packing.} Using the same $28$-prime root decomposition $c=bm$, activate helpers only for $m\le M$ and root budgets $X=N/b < 624(M+1)$, falling back to $G(X)=0$ beyond $Y=624(M+1)$. At each active budget, sort active helper placements by decreasing bonus $w$, then increasing number of conflicting placements (including themselves), then lexicographically by reserved labels, and accept each placement whose labels are still free. Because disjoint components do not affect each other's ordering or conflict counts, the sweep recomputes only components incident to each endpoint update.
+\end{enumerate}
+
+By periodicity of $\gcd(b,210\prod_{p\in P}p)=1$, every constant span $[x,y)$ of $G$ contributes $G(x)(1/x-1/y)$ with density factor $\frac{8}{35}\prod_{p\in P}(1-1/p)$, yielding the \emph{finite} exact rational sum
+\begin{equation}
+\label{eq:greedy}
+  A_{\mathrm{greedy}} \;=\; \frac{8}{35}\left(\sum_{u\in J}\frac{1}{u}
+    + \prod_{p\in P}\!\left(1-\frac{1}{p}\right)\sum_{[x,y)} G(x)\!\left(\frac{1}{x}-\frac{1}{y}\right)\right).
+\end{equation}
+Because greedy selection is feasible by construction, no optimality proof is required. At the default cutoff $M=120{,}000$ ($59{,}441$ endpoints, \texttt{simple.txt}), $1/A_{\mathrm{greedy}}-1 = 87.98402032\ldots < 88$. At $M=1{,}000{,}000$ ($207{,}851$ endpoints, \texttt{large.txt}),
+\[
+  \frac{1}{A_{\mathrm{greedy}}}-1 \;=\; 87.96401806130159\ldots \;<\; 87.965 \;<\; 88.
+\]
+Complementing this, \texttt{audit\_shifted/finite.py} enumerates actual scales coprime to $210$ directly at each finite $N$ (without root decomposition or integration), checks disjointness and budgets of the chosen helpers, and adds full helper savings to ordinary savings on unused labels, confirming every row of Table~\ref{tab:finite}.
+
+\section{Reproducibility, Scope, and Disclosure Note}
+\label{sec:repro}
+
+The companion directory \texttt{repro/} is $100\%$ self-contained: it bundles \texttt{shifted/} (primary proof, independent priority verifier, uniform cutoff, and model ceiling), \texttt{audit\_shifted/} (standalone greedy proof and direct finite witness audit), and \texttt{baseline/} (the exact minimal helper modules and rule data files imported by those scripts), with zero external dependencies beyond the Python~3.11+ standard library. All scripts use exact \texttt{int} and \texttt{fractions.Fraction} arithmetic and require Python assertions to be enabled (do not pass \texttt{-O}). Table~\ref{tab:repro} lists the exact replay commands.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Standalone replay commands inside \texttt{repro/} (Python~3.11+, assertions enabled).}
+\label{tab:repro}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright\arraybackslash}p{6.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\normalfont\textbf{Command} & \textbf{Verified Claim} \\
+\midrule
+(cd shifted \&\& python3 -B proof.py 1000) & Fast replay ($M=10^3$): crosses $1/88$ (recip.\ $87.9658$) \\
+(cd shifted \&\& python3 -B proof.py | diff -u proof.txt -) & Full primary proof ($M\in\{10^3,2.5\cdot 10^4,10^6\}$; recip.\ $87.953913$) \\
+(cd shifted \&\& python3 -B independent.py | diff -u independent.txt -) & Independent priority replay ($207{,}185$ spans at $M=10^6$) \\
+(cd shifted \&\& python3 -B uniform.py | diff -u uniform.txt -) & Uniform finite cutoff $E(n)\ge\lfloor n/88\rfloor$ for $n\ge 1{,}787{,}820$ \\
+(cd shifted \&\& python3 -B room.py 450000 | diff -u room2.txt -) & Model ceiling $\ge 87.949725$ ($<0.00477\%$ room) \\
+(cd audit\_shifted \&\& python3 -B simple.py | diff -u simple.txt -) & Independent greedy proof ($M=1.2\cdot 10^5$, recip.\ $87.9840$) \\
+(cd audit\_shifted \&\& python3 -B simple.py 1000000 | diff -u large.txt -) & Independent greedy proof ($M=10^6$, recip.\ $87.964018 < 87.965$) \\
+(cd audit\_shifted \&\& python3 -B finite.py | diff -u finite.txt -) & Direct finite witness audit ($n=474$ through $n=5\cdot 10^8$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Scope and disclosure.}
+This paper establishes upper bounds on shifted loneliness $\Gamma(n)$ using freely adjustable rational starting phases. It relies on zero ordinary (zero-phase) lonely runner machinery, involves no formal proof assistant, and makes no claim of global priority. The uniform threshold $n\ge 1{,}787{,}820$ is a sufficient cutoff with no claim of minimality. Beyond the $68$-rule full-label ceiling ($87.949725$), further gains via new phase rules, partial-label sharing, or direct radius constructions—as well as the finite $473$-speed target at radius $1/481$—remain open.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0.18em}
+
+\bibitem{bcs2023}
+M.\ Blanco, F.\ Criado, and F.\ Santos, \emph{The shifted lonely runner conjecture}, 2023.
+
+\bibitem{cg2023}
+S.\ Czerwi\'nski and J.\ Grytczuk, \emph{The shifted lonely runner conjecture}, 2023.
+
+\bibitem{kravitz2024}
+N.\ Kravitz, \emph{Shifted lonely runners and phased covers}, 2024.
+
+\bibitem{poliakova2025}
+D.\ Poliakova, \emph{Shifted lonely runner conjecture and phased windows}, 2025.
+
+\bibitem{silver2026v3}
+D.~H.\ Silver, \emph{The lonely runner conjecture up to twenty runners \& Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture}, Zenodo \texttt{v3.0.0}, \url{https://doi.org/10.5281/zenodo.25305946}, 2026.
+
+\bibitem{fang2026a}
+C.\ Fang, \emph{Compatible phase replacements for shifted lonely runners}, Hexagon \texttt{2611.01188v1}, Nov.\ 2026.
+
+\bibitem{su2026}
+S.U., \emph{Shifted cover for 474 moving speeds at $1/481$ (\texttt{inazuma-474-en})}, GitHub, \url{https://github.com/SU-sakana/inazuma-474-en}, Dec.\ 2026.
+
+\bibitem{bonfioli160}
+V.\ Bonfioli, \emph{lonely-runner-covering v1.6.0} (Lean~4 shifted $4$-speed coverage on $2{,}133{,}561$ primitive vectors of sum $\le 195$), GitHub release, Dec.\ 2026.
+
+\end{thebibliography}
+
+\end{document}
