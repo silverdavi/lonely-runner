@@ -1,0 +1,8 @@
+Doubling, excess above 1/625, squared margins: 74101/264062500 33801/264062500
+Numerator three, widths: 119/300 23/60 1/3 4/15
+Surviving fractions at least: 181/300 1467/5000 993/10000 7/10000
+Squared margins: 4139/337500000 4397/180000000 3349/225000000
+Sixteen blocks, surviving fractions in 1/100000: 89180 78894 69217 60150 51695 43854 36629 30022 24037 18677 13948 9856 6409 3622 1517 140
+Layer caps checked on overlapping prime valuations and varying ratios.
+Projection tests, including wraps and coincident centers: 830 561 633
+Blocked grids: 1999 speeds: 999 chains: 76 multiples: 24 minimum > 1/158

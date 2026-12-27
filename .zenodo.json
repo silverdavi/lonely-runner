@@ -1,10 +1,10 @@
 {
-  "title": "Shifted Lonely Runner Covers Beyond 1/88 and Unified LRC Verification Archive (v4.1.0)",
+  "title": "Linearly Many Doubling Chains, Five-Dimensional Cosimple Zonotopes, and Unified LRC Verification Archive (v4.2.0)",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "MIT",
-  "description": "Unified verification archive (v4.1.0) building on v4.0.0 and v3.0.0. Adds the 7-page short paper 'Shifted Lonely Runner Covers Beyond 1/88: Double-Duty Odd Velocities and an Independent Finite Greedy Proof' (paper/lonely-runner-shifted-beyond-1-88.pdf) and its self-contained exact-rational verification bundle (repro/shifted_88/), proving liminf E(n)/n > 1/87.95392 (reciprocal 87.95391300159505) and E(n) >= floor(n/88) for all n >= 1,787,820, corroborated by an independent finite greedy proof (> 1/87.965), alongside the complete v4.0.0 unified map paper, FixedCore/ and CosimpleZonotope12D/ Lean 4 libraries, exact-threshold complexity proof, and v3.0.0 lrc20/ archive.",
+  "description": "Unified verification archive (v4.2.0) building on v4.1.0, v4.0.0, and v3.0.0. Adds the 10-page paper 'Linearly Many Doubling Chains in the Lonely Runner Problem and Dilation-4/3 Containment for Five-Dimensional Cosimple Zonotopes' (paper/lonely-runner-doubling-chains-and-5d-zonotopes.pdf) together with two new zero-sorry, zero-native_decide Lean 4 packages: lean_sota/DoublingChainsN13/ (7 modules, 100% Lean FULL proof of <= floor(N/13) doubling chains with > 1/625 integer clear period, arbitrary positive real speeds via pigeonhole, and all 830 kernel-checked projection tests) and lean_sota/CosimpleZonotope5D/ (7 modules, Lean 4 structural backbone including unconditional reduce_to_le_10, S-monotonicity, and induction spine for dilation-4/3 and S <= 511 unit containment in dimension 5 for arbitrary column count, paired with audited 36,045-profile and 21,986-profile exact C++/Python searches).",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -24,7 +24,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v4.1.0",
+      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v4.2.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },

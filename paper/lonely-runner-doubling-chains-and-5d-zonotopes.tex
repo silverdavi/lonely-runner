@@ -1,0 +1,485 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+
+% Color palette matching house style
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{indigo}{HTML}{3730A3}
+\definecolor{slatebg}{HTML}{F8FAFC}
+\definecolor{grayline}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=indigo,
+  citecolor=accent,
+  urlcolor=indigo,
+  pdftitle={Linearly Many Doubling Chains in the Lonely Runner Problem and Dilation-4/3 Containment for Five-Dimensional Cosimple Zonotopes},
+  pdfauthor={David H. Silver}
+}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation shortcuts
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.6em}{\Large\textbf{Linearly Many Doubling Chains in the Lonely Runner Problem\\
+and Dilation-$4/3$ Containment for Five-Dimensional Cosimple Zonotopes}}}
+\author{David H.\ Silver\thanks{Remiza, Poughkeepsie, NY. ORCID: \href{https://orcid.org/0000-0002-3071-304X}{\texttt{0000-0002-3071-304X}}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\begin{abstract}\vspace{-0.3em}
+We present two self-contained advances connected to the lonely runner problem and its zonotope reformulation.
+First, in the classical (zero-phase) lonely runner problem with $k=N-1$ moving runners, we prove via a finite prime-exponent projection inequality that any set of $k$ distinct positive integer speeds partitioned into at most $\lfloor N/13\rfloor$ doubling chains clears strictly above $1/N$ on a set of times modulo~$1$ of Lebesgue measure $>1/625$, with no restriction on heights, common factors, or divisibility by $2N-1$; an elementary pigeonhole argument extends strict clearance to arbitrary positive real speeds. This replaces prior constant bounds ($\le 9$ or $\le 10$ chains) with a bound linear in $N$ (surpassing $10$ at $N=143$) and is formalized 100\% end-to-end in Lean~4 (\texttt{DoublingChainsN13/}, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}, including all $830$ finite projection checks); an audited partition corollary covers $\le\lfloor N/100\rfloor$ $\{3,3/2\}$-chains ($U_N\ge 7/10000$).
+Second, addressing Question~1.17 of Blanco, Criado, and Santos (\texttt{arXiv:2603.24784v4}), we prove that in dimension~$5$, for \emph{every} spanning cosimple integral list $U$ with \emph{arbitrary} column count $n\ge 6$ and no restriction on determinants, heights, holes, or lattice index, a translated strong integral zonotope fits in $(4/3)Z[U]$, and unit dilation~$1$ suffices for $S\le 511$. The structural spine---including the unconditional reduction to $6\le m\le 10$ and the large-volume lift $S\ge 7776$---is formalized in Lean~4 (\texttt{CosimpleZonotope5D/}, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}) and combines with audited exact C++/Python searches ($36{,}045$ higher-rank and $21{,}986$ seven-column profiles, $0$ survivors).
+\end{abstract}
+
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+
+The lonely runner conjecture of Wills~\cite{wills1967} and Cusick~\cite{cusick1973} (see the sixty-year survey of Perarnau and Serra~\cite{perarnau2024}) asserts that for $k=N-1$ moving runners with distinct positive speeds $v_1,\dots,v_k$ starting together at the origin alongside a stationary observer, there exists a time $t\in\R$ such that $\norm{v_i t}\ge 1/N$ for all $1\le i\le k$, where $\norm{x}=\mathrm{dist}(x,\Z)$. Two complementary lines of attack have received substantial recent attention: (i) proving strict clearance for structured speed families such as lacunary sequences~\cite{barajas2009,pandey2009,dubickas2011} and unions of doubling chains, and (ii) studying the lattice-zonotope covering-radius formulation~\cite{henze2017,mss2024,alcantara2026} and the strong-zonotope containment problem for cosimple lattice zonotopes introduced by Blanco, Criado, and Santos~\cite{bcs2026}. Table~\ref{tab:summary} places the results of the present paper alongside prior benchmarks and states the exact verification status of each component.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Summary of results, prior state of the art, and exact verification boundaries. Boldface marks the sharpest bound in each problem.}
+\label{tab:summary}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{3.15cm} >{\raggedright\arraybackslash}p{4.45cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Problem} & \textbf{Prior SOTA} & \textbf{Present Paper} & \textbf{Verification} \\
+\midrule
+Lonely runner: doubling chains ($k=N-1$ speeds) &
+$\le 9$ chains ($\forall k$, Silver \texttt{v3.0.0}~\cite{silver2026v3}); $\le 10$ chains ($k\ge 79$ or $k\in\{19,20,21\}$~\cite{silver2026v3}) &
+\textbf{$\le \lfloor N/13\rfloor$ doubling chains} (linear in $N$; surpasses $10$ at $N=143$): clear measure $>1/625$ for integers; strict $>1/N$ for arbitrary positive reals &
+\textbf{100\% Lean~4 FULL} (\texttt{DoublingChainsN13/}, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}, incl.\ all $830$ finite projection checks) \\
+\addlinespace[2.5pt]
+Lonely runner: $\{3, 3/2\}$-chains (partitioned) &
+--- (branching/mixed ratio tests with analytic inputs) &
+\textbf{$\le \lfloor N/100\rfloor$ chains} (partition required): clear measure $U_N\ge 7/10000$ for integers; strict $>1/N$ for arbitrary positive reals &
+Audited hand proof + exact Python rational replay (\texttt{NO GAP}; not Lean-formalized) \\
+\addlinespace[2.5pt]
+Cosimple lattice zonotopes (BCS Q1.17~\cite{bcs2026}) &
+Positive for $\dim\le 4$~\cite{bcs2026}; negative counterexamples at $\dim 36$ (Davis~\cite{davis2026}) and $\dim 12$ (Silver \texttt{v4.0.0}~\cite{silver2026v4}) &
+\textbf{In $\dim 5$, arbitrary column count $n\ge 6$} (no height/det/hole/index cap): \textbf{dilation $4/3$ always suffices}; \textbf{unit dilation $1$ suffices for $S\le 511$} (and $\rho\le 1+2S^{-1/5}$ for $S\ge 7776$) &
+Lean~4 spine (\texttt{CosimpleZonotope5D/}, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}, incl.\ uncond.\ \texttt{reduce\_to\_le\_10}) + audited C++/Python base ($36{,}045$ higher-rank \& $21{,}986$ $7$-col profiles, $0$ survivors) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Part I: Linearly many doubling chains.}
+For a set $V$ of $k=N-1$ distinct positive integer speeds and a real $L>2$, write
+\[
+  U_L(V) \;=\; \mu\!\left(\bigl\{t\in[0,1) : \norm{vt} > 1/L \text{ for all } v\in V\bigr\}\right)
+\]
+for the Lebesgue measure of strictly clearing times modulo~$1$. A \emph{doubling chain} is a finite sequence $h, 2h, 4h, \dots, 2^{\ell-1}h$ ($\ell\ge 1$); singletons ($\ell=1$) are allowed. Previously, fixed-count doubling-chain bounds reached at most $9$ chains for all $k$ and $10$ chains for $k\ge 79$ or $k\in\{19,20,21\}$~\cite{silver2026v3}. Our first main result upgrades this to a linear fraction of $N$.
+
+\begin{theorem}[Linearly many doubling chains; Lean~4 FULL]
+\label{thm:doubling}
+Let $N\ge 1$ and $k=N-1$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \textbf{Integer speeds (\texttt{doubling\_chains\_int\_measure}).} If $V\subset\Z_{>0}$ has $|V|=k$ and can be partitioned into at most $\lfloor N/13\rfloor$ doubling chains, then $U_N(V) > 1/625$. Moreover, if the number of chains is at most $\lfloor k/13\rfloor$ (with $k\ge 13$), then $U_k(V) > 1/625$.
+  \item \textbf{Arbitrary positive real speeds (\texttt{doubling\_chains\_real\_exists}).} If $V\subset\R_{>0}$ has $|V|=k$ and can be partitioned into at most $\lfloor N/13\rfloor$ doubling chains, then there exists $t\in\R$ such that $\norm{vt} > 1/N$ for all $v\in V$.
+\end{enumerate}
+\end{theorem}
+
+The proof is completely elementary: it splits retained hit intervals by the $2$-adic valuation of the reduced denominator of each interval center, projects lower levels onto full odd grids after merging coincident centers, and bounds their second moment via Cauchy--Schwarz. For $p=3$, the exact same projection inequality yields a corollary for chains with successive ratios chosen freely from $\{3, 3/2\}$.
+
+\begin{corollary}[Linearly many $\{3, 3/2\}$-chains; audited]
+\label{cor:three_halves}
+If $V\subset\Z_{>0}$ has $|V|=N-1$ and is \emph{partitioned} into at most $\lfloor N/100\rfloor$ chains whose successive ratios lie in $\{3, 3/2\}$, then $U_N(V)\ge 7/10000$ (and $U_k(V)\ge 7/10000$ if the chain count is at most $\lfloor k/100\rfloor$). By the same elementary pigeonhole argument, any set of $N-1$ positive real speeds partitioned into at most $\lfloor N/100\rfloor$ such chains admits $t\in\R$ with $\norm{vt}>1/N$ for all $v\in V$.
+\end{corollary}
+
+Note that while the maximal doubling-chain partition of a set $V$ is unique (of size $k - |\{v\in V : v/2\in V\}|$), a speed in a $\{3, 3/2\}$-graph can have two successors ($3v$ and $3v/2$), so Corollary~\ref{cor:three_halves} explicitly assumes a \emph{partition} into chains.
+
+\paragraph{Part II: Five-dimensional cosimple lattice zonotopes.}
+Let $U=(u_1,\dots,u_n)\in\Z^{5\times n}$ be a spanning list of $n$ integral vectors in $\R^5$, generating the lattice $\Lambda = U\Z^n\subseteq\Z^5$ and the centered zonotope $K = U[-1,1]^n$ (so the standard zonotope $Z[U]=U[0,1]^n$ is a translate of $\tfrac{1}{2}K$). Following Blanco, Criado, and Santos~\cite{bcs2026}, $U$ is \emph{cosimple} if its kernel contains a vector $\lambda\in\R^n$ with all coordinates nonzero and pairwise distinct in absolute value, and a $6$-column spanning integral list $W$ in $\Lambda$ is \emph{strong} if its six maximal ($5\times 5$) minors are nonzero and pairwise distinct in absolute value. Let $S$ denote the sum of absolute maximal minors of $U$ \emph{in coordinates of $\Lambda$}, i.e., $S = \vol_5(K)/(32\,\covol(\Lambda))$. Question~1.17 of~\cite{bcs2026} asks whether every spanning cosimple integral list contains a translated strong integral zonotope (unit dilation $\rho=1$). This holds in dimensions $\le 4$~\cite{bcs2026}, whereas negative counterexamples exist in dimension~$36$ (Cinna Davis~\cite{davis2026}) and dimension~$12$ (Silver~\cite{silver2026v4}). Dimension~$5$ is the first open dimension.
+
+\begin{theorem}[Dilation-$4/3$ and $S\le 511$ unit containment in dimension~$5$]
+\label{thm:zonotope}
+Let $U=(u_1,\dots,u_n)\in\Z^{5\times n}$ be any spanning cosimple integral list in $\R^5$ with arbitrary column count $n\ge 6$, generated lattice $\Lambda=U\Z^n$, centered zonotope $K=U[-1,1]^n$, and normalized minor sum $S=\vol_5(K)/(32\,\covol(\Lambda))$. There is no restriction on $n$, determinants, heights, missing lattice points, or the index $[\Z^5:\Lambda]$. Then there exists a strong $6$-column integral list $W$ in $\Lambda$ such that $W[-1,1]^6 \subseteq \rho\, K$ (equivalently, a translate of $Z[W]$ fits in $\rho\, Z[U]$), where
+\[
+  \rho \;\le\;
+  \begin{cases}
+    1, & S \le 511,\\
+    4/3, & 512 \le S \le 7775,\\
+    1 + 2 S^{-1/5} \;\le\; 4/3, & S \ge 7776.
+  \end{cases}
+\]
+In particular, dilation $4/3$ suffices for every spanning cosimple integral list in dimension~$5$, and unit dilation $1$ suffices whenever $S\le 511$.
+\end{theorem}
+
+As detailed in Section~\ref{sec:boundary}, the entire structural induction spine of Theorem~\ref{thm:zonotope}---including the unconditional reduction \texttt{reduce\_to\_le\_10} from arbitrary $n$ to $6\le m\le 10$ and the large-volume lift threshold $S\ge 7776$---is formalized in Lean~4 (\texttt{CosimpleZonotope5D/}, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}), leaving four explicitly isolated finite base-case predicates backed by audited, overflow-trapped exact C++17 and Python~3.10+ searches with zero survivors. Unit containment for arbitrary $S$ in dimension~$5$ remains open.
+
+% ============================================================================
+\section{Prime-Exponent Splitting and the Finite Projection Inequality}
+\label{sec:projection}
+% ============================================================================
+
+We now give the self-contained proof of Part~I. Fix a prime $p$, a finite set $V\subset\Z_{>0}$ of $k$ distinct positive integer speeds, and a real $L>2$. For each $v\in V$, the bad set $\{t\in[0,1) : \norm{vt}\le 1/L\}$ is the union of intervals of radius $1/(Lv)$ centered at $j/v$ ($0\le j<v$).
+
+\paragraph{Marking and prime-exponent splitting.}
+Call a speed $v\in V$ \emph{marked} if $av/p\in V$ for some integer $1\le a<p$, and let $D_p$ be the number of marked speeds. On every marked speed $v$, discard all centers $j/v$ with $p\mid j$ and retain only centers with $p\nmid j$; on unmarked speeds, retain all centers. This preserves the union of bad intervals: if $p\mid j$ and $w=av/p\in V$, then $j/v = (a\cdot j/p)/w$ is an exact center of the slower speed $w$, whose interval radius $1/(Lw)$ strictly exceeds $1/(Lv)$, and descending to slower speeds terminates. The total raw length of all retained intervals is
+\begin{equation}
+\label{eq:raw_total}
+  s \;=\; \frac{2}{L}\!\left(k - \frac{D_p}{p}\right).
+\end{equation}
+
+To separate the zero-exponent centers cleanly, fix a large integer $R\ge 1$ and multiply every speed in $V$ by $p^R$; this preserves $U_L(V)$ and all markings. Writing $v$ for the scaled speeds, group every retained center $j/v$ by the exact exponent $i\ge 0$ of $p$ in the \emph{reduced denominator} of $j/v$. On a speed of $p$-adic valuation $e\ge R$, only a fraction $p^{-e}\le p^{-R}$ of its centers have reduced denominator exponent $i=0$, so omitting level $i=0$ incurs total measure at most $2k p^{-R}/L$, which we subtract once at the end.
+
+For each $i\ge 1$, let $n_i$ be the number of scaled speeds with $p$-adic valuation $i$, and $r_i$ the number of \emph{unmarked} scaled speeds with valuation $i$. A center of reduced denominator exponent $i$ arises either from a speed of valuation $i$ with $p\nmid j$ (fraction $1-1/p$ of its centers) or from an unmarked speed of valuation $i+h$ ($h\ge 1$) whose numerator $j$ has $p$-adic valuation exactly $h$ (fraction $(1-1/p)p^{-h}$). Thus the raw length at level $i\ge 1$ is
+\begin{equation}
+\label{eq:level_mass}
+  m_i \;=\; \frac{2(1-1/p)}{L}\!\left(n_i + \sum_{h\ge 1} p^{-h} r_{i+h}\right).
+\end{equation}
+If $V$ is partitioned into $C$ chains whose successive ratios all take the form $p/a$ ($1\le a<p$), then each chain has at most one speed at each $p$-adic valuation, and only its smallest element (head) can be unmarked. At any level $i\ge 1$, a chain contributes at most $1$ inside the parentheses of~\eqref{eq:level_mass} (either directly via $n_i$ if it reaches valuation $i$, or via its head at some valuation $i+h$ with weight $p^{-h}<1$, never both since chains increase in valuation). Hence $D_p\ge k-C$ and every level satisfies the uniform cap
+\begin{equation}
+\label{eq:chain_cap}
+  m_i \;\le\; m \;:=\; \frac{2(1-1/p)\,C}{L} \qquad (\forall\, i\ge 1).
+\end{equation}
+Critically, decomposing the head's $p$-divisible centers across \emph{lower} levels $i<e_{\mathrm{head}}$ keeps the factor $1-1/p$ intact; assigning all of a head's mass to its own level would lose this factor.
+
+\begin{proposition}[Finite projection inequality; \texttt{projection\_inequality}]
+\label{prop:projection}
+Fix a cut level $a\ge 1$ and gap $d\ge 0$, and let $m\ge \max_{1\le i\le a} m_i$. Let $F\subset[0,1)$ be the event of avoiding all retained intervals at levels $i>a$, with measure $x=\mu(F)$. Consider any subset (block) of levels contained in $\{1,\dots,a\}$, with raw length $M$ in $(a-d,a]$ and raw length $b$ in $\{1,\dots,a-d\}$. Then the measure of points in $F$ that also avoid every retained interval in the block is at least
+\begin{equation}
+\label{eq:proj_ineq}
+  x - M - \sqrt{x(b^2 + K)}, \qquad K \;=\; \frac{p+1}{p-1}\,p^{-d}\,m.
+\end{equation}
+Moreover, if the block has total raw length at most $W\ge dm$, then~\eqref{eq:proj_ineq} is at least $x - dm - \sqrt{x((W-dm)^2+K)}$.
+\end{proposition}
+
+\begin{proof}
+The event $F$ is invariant under the translations $t\mapsto t+j/p^a$: shifting a center $z/(p^i u)$ ($p\nmid u$, $p\nmid z$) with $i>a$ by $j/p^a$ preserves both its speed $v$ and its exact denominator exponent $i>a$. We charge the $d$ gap levels $(a-d,a]$ directly by their raw length $M$, and bound the remaining lower levels $1\le i\le a-d$ by projecting modulo $1/p^a$.
+
+At each lower level $i\le a-d$, merge identical physical centers across speeds, keeping only the widest interval at each physical center. Let $X(t)$ be the counting function of these merged lower-level intervals (viewed periodically on $\R/\Z$), and let $Y(y)$ be its average over the $p^a$ translates $t$ with $p^a t\equiv y\pmod 1$:
+\[
+  Y(y) \;=\; \frac{1}{p^a}\sum_{j=0}^{p^a-1} X\!\left(\frac{y+j}{p^a}\right), \qquad y\in[0,1).
+\]
+For a speed $v=p^e u$ ($p\nmid u$), its retained centers at level $i\le a-d$ are precisely $z/(p^i u)$ with $p\nmid z$. Under $t\mapsto p^a t\bmod 1$, these project onto the \emph{full} $u$-grid $\{r/u : 0\le r<u\}$. Above each projected point $r/u$, there are exactly $(p-1)p^{i-1}$ preimages of exact denominator exponent $i$, and this preimage set depends \emph{only} on $(r/u, i)$, not on the supplying speed. Consequently, merging equal physical centers before projection leaves \emph{at most one} interval per projected point $r/u$ and level $i$, with radius $p^a/(Lv)$ and weight
+\[
+  \alpha_i \;=\; (p-1)p^{i-1-a}.
+\]
+(We use periodized indicator sums if a projected interval wraps around $[0,1)$.) The integral of the unmerged projection for a single speed and level equals its contribution to $m_i$, so $\int_0^1 Y(y)\,dy \le b$.
+
+We bound $\int_0^1 Y(y)^2\,dy$ by splitting ordered pairs of projected intervals into \emph{distinct real centers} and \emph{coincident real centers} (counting integer translates of a projected center as distinct real centers when their real lifts differ):
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item \textbf{Distinct real centers.} Restore the unmerged grids for an upper bound. For two full grids of orders $u$ and $w$, the nonzero real separations between centers are $h/\lcm(u,w)$ ($h\in\Z\setminus\{0\}$), each occurring with multiplicity $\gcd(u,w)$ per unit period. The overlap of two intervals as a function of separation is even and nonincreasing on $[0,\infty)$, so comparing each positive and negative term to the adjacent interval of width $1/\lcm(u,w)$ bounds the sum over $h\neq 0$ by $\lcm(u,w)$ times the integral of the overlap function, which equals the product of the two interval lengths. Since $\gcd(u,w)\lcm(u,w)=uw$, multiplying by weights yields at most the product of the two row-level means. Summing over all ordered pairs (including each grid with itself at nonzero separation) contributes at most $b^2$.
+  \item \textbf{Coincident real centers.} At a fixed real center and level $j$, there is only one merged interval, so the diagonal contributes at most $\alpha_j m_j$. For a cross term with $i<j$, there is at most one interval at level $i$ at that center, and its intersection with the level-$j$ interval fits inside the level-$j$ interval, contributing at most $\alpha_i m_j$ in each order. Summing over $j\le a-d$ gives
+  \[
+    \sum_{j\le a-d} m_j\!\left(\alpha_j + 2\sum_{1\le i<j}\alpha_i\right)
+    \;\le\; m\sum_{j\le a-d} \left(\alpha_j + 2 p^{j-1-a}\right)
+    \;=\; \frac{p+1}{p-1}\,m\sum_{j\le a-d}\alpha_j
+    \;\le\; \frac{p+1}{p-1}\,p^{-d}\,m \;=\; K,
+  \]
+  using $\sum_{1\le i<j}(p-1)p^{i-1} = p^{j-1}-1 < p^{j-1}$ and $\sum_{j=1}^{a-d}(p-1)p^{j-1-a} < p^{-d}$.
+\end{enumerate}
+Hence $\int_0^1 Y^2 \le b^2 + K$. By $1/p^a$-invariance of $F$, the indicator $\mathbf{1}_F(t)=\mathbf{1}_{\tilde{F}}(p^a t\bmod 1)$ satisfies $\mu(\tilde{F})=x$, and the measure of points in $F$ hit by at least one lower-level interval is at most
+\[
+  \int_F X(t)\,dt \;=\; \int_{\tilde{F}} Y(y)\,dy \;\le\; \sqrt{\mu(\tilde{F})\int_0^1 Y(y)^2\,dy} \;\le\; \sqrt{x(b^2+K)}
+\]
+by Cauchy--Schwarz. Subtracting the gap length $M$ gives~\eqref{eq:proj_ineq}. Finally, for fixed $x\in[0,1]$, the function $M \mapsto M + \sqrt{x((W-M)^2+K)}$ has derivative $1 - \sqrt{x}\,(W-M)/\sqrt{(W-M)^2+K} \ge 0$ on $[0,W]$, so substituting $M\le dm$ yields the iterated form.
+\end{proof}
+
+% ============================================================================
+\section{Doubling Chains (\texorpdfstring{$\lfloor N/13\rfloor$}{floor(N/13)}), Real Speeds, and \texorpdfstring{$\{3,3/2\}$}{\{3, 3/2\}}-Chains}
+\label{sec:doubling}
+% ============================================================================
+
+\paragraph{Proof of Theorem~\ref{thm:doubling}(1) (Integer speeds).}
+Set $p=2$, $L=N$ (or $L=k$ when the chain count is $\le \lfloor k/13\rfloor$), and $c=1/13$. By~\eqref{eq:raw_total} and~\eqref{eq:chain_cap}, the total retained length satisfies $s\le 1+c$ and every positive level satisfies $m_i\le c$. Choose $R=16$ (so the omitted zero level costs at most $2k\cdot 2^{-16}/L < 2^{-15} = 1/32768$). For $N\ge 13$, the total mass of positive levels is at least $k/L - 2^{-15} \ge 12/13 - 2^{-15} > 0.42$. Since each step $m_i\le c = 1/13 < 0.08$, the shortest prefix $\{1,\dots,a_0\}$ whose raw mass reaches $0.42$ satisfies
+\[
+  b \;=\; \sum_{i=1}^{a_0} m_i \;\in\; \left[\frac{42}{100},\, \frac{1}{2}\right].
+\]
+Set $a = a_0 + 2$, $d=2$, and $M = m_{a_0+1} + m_{a_0+2} \le 2c$. The retained mass strictly above level $a$ is at most $s - b - M \le 1 + c - b - M$, so the event $F$ of avoiding all levels $i>a$ has measure $x\ge b + M - c$. Applying Proposition~\ref{prop:projection} with $p=2$, $d=2$, and $K = 3c/4$ gives $Q := b^2 + 3c/4 \le b-c$ on $[42/100, 1/2]$ (since $b-c-b^2-3c/4$ is concave with positive endpoint values). Because $x\mapsto x-\sqrt{xQ}$ is increasing for $x\ge Q$, substituting $x\ge b+M-c$ and $M\le 2c$ bounds the remaining measure after avoiding all positive levels from below by
+\[
+  x - M - \sqrt{xQ} \;\ge\; b - c - \sqrt{(b+c)\!\left(b^2 + \frac{3c}{4}\right)}.
+\]
+Consider the cubic polynomial $P(b) = (b - c - \delta_0)^2 - (b+c)(b^2 + 3c/4)$ at $\delta_0 = 49/30000 = 1/625 + 1/30000$. Direct polynomial identity shows that on $[u,v] = [42/100, 1/2]$,
+\[
+  P(b) \;=\; \frac{v-b}{v-u}P(u) + \frac{b-u}{v-u}P(v) + (b-u)(v-b)\bigl(b + u + v - (1-c)\bigr).
+\]
+Since $b+u+v-(1-c) \ge 0.42 + 0.42 + 0.50 - 12/13 > 0$ and both endpoint values $P(u)$ and $P(v)$ are strictly positive (at $\delta=1/625$, the exact endpoint margins are $74101/264062500$ and $33801/264062500$, verified in \texttt{FiniteChecks.doubling\_endpoint\_margins}), we have $P(b)>0$ throughout $[42/100, 1/2]$. Thus the positive-level clearance measure exceeds $1/625 + 1/30000$. Subtracting the omitted zero-level cost $2^{-15} = 1/32768 < 1/30000$ leaves $U_L(V) > 1/625$, with no limiting argument in $R$ required. \hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:doubling}(2) (Elementary pigeonhole real-speed extension).}
+Let $V\subset\R_{>0}$ be a set of $k=N-1$ distinct positive real speeds partitioned into at most $\lfloor N/13\rfloor$ doubling chains (for $N=1$, $V=\emptyset$ and $t=0$ is trivial; otherwise $N\ge 13$). Set $\delta = 1/625$ and choose an integer $Q = 1250k + 1$ so that $\varepsilon := 1/Q$ satisfies
+\[
+  2k\varepsilon \;<\; \delta, \qquad 5\varepsilon \;<\; 1, \qquad \frac{1}{N} + \varepsilon \;<\; \frac{1}{2}.
+\]
+Choose a positive integer $B$ large enough that $Bv > 2$ for every $v\in V$ and $|Bv - Bw| > 2$ for all distinct $v,w\in V$. Partition $[0,1)^k$ into $Q^k$ half-open cubes of side $1/Q = \varepsilon$. By the pigeonhole principle applied to the $Q^k+1$ fractional-part vectors $(\{jBv\})_{v\in V}$ for $j=0,1,\dots,Q^k$, there exist $0\le j_1 < j_2 \le Q^k$ landing in the same cube. Setting $T = (j_2-j_1)B > 0$ and letting $n_v\in\Z$ be the nearest integer to $Tv$, we obtain simultaneous approximations $|Tv - n_v| < \varepsilon$ for every $v\in V$. Because $Tv \ge Bv > 2$ and $|Tv - Tw| \ge |Bv - Bw| > 2$, the integers $n_v$ are strictly positive and pairwise distinct.
+
+Moreover, every prescribed chain relation $aw = pv$ (for doubling, $a=1, p=2$; for Corollary~\ref{cor:three_halves}, $a\in\{1,2\}, p=3$) is preserved identically:
+\[
+  |a n_w - p n_v| \;=\; |a(n_w - Tw) - p(n_v - Tv)| \;<\; (a+p)\varepsilon \;\le\; 5\varepsilon \;<\; 1,
+\]
+and since $a n_w - p n_v\in\Z$, we have $a n_w = p n_v$. Thus $\{n_v : v\in V\}$ satisfies the integer theorem, yielding a measurable set $G\subset[0,1)$ of measure $\mu(G) > \delta$ on which $\norm{n_v t} > 1/N$ for all $v\in V$. For each $v\in V$, the boundary strip
+\[
+  E_v \;=\; \bigl\{t\in[0,1) : 1/N < \norm{n_v t} \le 1/N + \varepsilon\bigr\}
+\]
+has Lebesgue measure at most $2\varepsilon$ by $1/n_v$-periodicity of $t\mapsto\norm{n_v t}$. Removing $\bigcup_{v\in V} E_v$ leaves a set of measure at least $\mu(G) - 2k\varepsilon > \delta - 2k\varepsilon > 0$, hence nonempty. Picking any $t$ in this remainder and setting $t_{\mathrm{phys}} = Tt$, we have for every $v\in V$:
+\[
+  \norm{v t_{\mathrm{phys}}} \;=\; \norm{n_v t + (Tv - n_v)t} \;\ge\; \norm{n_v t} - |Tv - n_v|\cdot t \;>\; \left(\frac{1}{N} + \varepsilon\right) - \varepsilon \;=\; \frac{1}{N}.
+\]
+This establishes strict clearance for arbitrary positive real speeds without trigonometric approximation or torus equidistribution. \hfill$\square$
+
+\paragraph{Proof sketch of Corollary~\ref{cor:three_halves} ($\{3,3/2\}$-chains; audited).}
+Set $p=3$ and $C\le \lfloor N/100\rfloor$. By~\eqref{eq:raw_total} and~\eqref{eq:chain_cap}, $s\le 4/3 + 2/300 = 1.34$ and $m_i\le m := 1/75$. Cutting the positive levels from the top downward at cumulative masses nearest to $0.39, 0.76, 1.08$ partitions the levels into four blocks of lengths at most $0.39+m/2$, $0.37+m$, $0.32+m$, and $0.26+m/2$. Avoiding the first block by the union bound leaves measure $\ge 181/300$; applying the iterated form of Proposition~\ref{prop:projection} three times with $d=1$ and $K = 2m/3 = 2/225$ successively gives lower bounds $0.2934$, $0.0993$, and $0.0007 = 7/10000$, each with squared margin exceeding $10^{-5}$ (audited \texttt{NO GAP} in exact rational arithmetic). Applying the identical pigeonhole argument above with $\delta = 7/10000$ and $a+p\le 5$ yields the real-speed conclusion.
+
+\begin{remark}[A $999$-speed example blocking all small grids]
+Take $N=1000$, $q=1999$, and $H=\lcm(1,\dots,1999)$, and set
+\[
+  V \;=\; \{i\cdot 2^j : 1\le i\le 149,\ i\text{ odd},\ 0\le j<13\} \;\cup\; \{H\cdot 2^j : 0\le j<24\}.
+\]
+This gives $975+24=999$ distinct speeds with $\gcd(V)=1$, $24$ multiples of $2N-1=1999$, and $76$ doubling chains ($76\cdot 13 = 988 \le 999$). Every rational time $a/b$ with $1\le b\le 1999$ fails because $H\in V$, yet Theorem~\ref{thm:doubling} guarantees $U_{999}(V) > 1/625$ uniformly in the chain heads (independently witnessed for these heads by $t = 1/157 + 1/(3H)$).
+\end{remark}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Lean~4 formalization of Part~I in \texttt{lean/DoublingChainsN13/} ($0$~\texttt{sorry}, $0$~\texttt{native\_decide}; standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only).}
+\label{tab:lean_part1}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright\arraybackslash}p{3.0cm} >{\ttfamily\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\normalfont\textbf{Module} & \normalfont\textbf{Key Exported Theorems} & \textbf{Verified Content} \\
+\midrule
+Basic.lean & \texttt{d\_fract}, \texttt{IsDoublingPartition} & Torus distance $\norm{\cdot}$, doubling-chain partitions \\
+Periodized.lean & \texttt{periodized\_overlap\_bound} & Periodized step-function integration and distinct-center overlap bound \\
+Projection.lean & \texttt{projection\_inequality} & Proposition~\ref{prop:projection} (general prime $p$, cut $a$, gap $d$) \\
+DoublingInt.lean & \texttt{doubling\_chains\_int\_measure}, \texttt{doubling\_chains\_int\_exists} & Theorem~\ref{thm:doubling}(1): $U_N(V)>1/625$ for $\le\lfloor N/13\rfloor$ chains (finite $R=16$) \\
+DoublingReal.lean & \texttt{doubling\_chains\_real\_exists} & Theorem~\ref{thm:doubling}(2): elementary pigeonhole real-speed clearance \\
+FiniteChecks.lean & \texttt{doubling\_endpoint\_margins}, \texttt{count\_allCases}, \texttt{check\_all\_830\_projections} & Exact endpoint margins (\texttt{norm\_num}) and all $830$ finite projection checks ($p\in\{2,3,5\}$, \texttt{decide +kernel}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Gale Duality, Singleton Reductions, and the Unconditional 5D Spine}
+\label{sec:zonotope_spine}
+% ============================================================================
+
+We now turn to Part~II (Theorem~\ref{thm:zonotope}). Let $U=(u_1,\dots,u_n)\in\Z^{5\times n}$ be a spanning cosimple integral list, with centered zonotope $K=U[-1,1]^n$, generated lattice $\Lambda=U\Z^n$, and normalized volume (sum of absolute maximal minors in $\Lambda$-coordinates)
+\[
+  S \;=\; \frac{\vol_5(K)}{32\,\covol(\Lambda)}.
+\]
+Since $U$ spans $\R^5$ and admits a dependence $\lambda\in\ker U$ with all coordinates nonzero, its kernel has dimension $k = n - 5 \ge 1$, so $n\ge 6$ (\texttt{card\_ge\_6\_of\_spanning\_cosimple}).
+
+\paragraph{Gale rows, events, and singleton reductions.}
+Choose a rational basis of $\ker U$ as the columns of an $n\times k$ matrix $P$, and call its rows $p_1,\dots,p_n\in\Q^k$ the \emph{Gale rows} of $U$. Because $U$ spans $\R^5$, the Gale rows span $\Q^k$; cosimplicity of $U$ is equivalent to the Gale rows being \emph{clean}: nonzero and pairwise distinct up to sign (\texttt{clean\_of\_cosimple}). Indeed, a vector $x\in\R^k$ yields a dependence $\lambda = Px$ with all $|\lambda_i|$ nonzero and pairwise distinct if and only if $x$ avoids the hyperplanes $p_i^\perp$ and $(p_i\pm p_j)^\perp$ ($i<j$).
+
+Define the \emph{labelled events} of $P$ to be the unary rows $p_i$ ($1\le i\le n$) and the signed pairs $p_i\pm p_j$ ($1\le i<j\le n$), considered up to nonzero scalar multiple (direction). A \emph{singleton} is a labelled event whose direction occurs uniquely among all labelled events.
+\begin{itemize}[leftmargin=1.5em,itemsep=0.15em,topsep=0.2em]
+  \item A unary singleton $p_i$ permits \emph{deleting} column $u_i$.
+  \item A signed-pair singleton $p_i + s p_j$ ($s\in\{+1,-1\}$) permits dropping $u_i$ and replacing $u_j$ by $u_j - s u_i$.
+\end{itemize}
+In either case, the reduced list $U'$ has $n-1$ columns, still spans $\R^5$, and has Gale rows obtained by projecting the remaining $n-1$ rows of $P$ modulo the chosen singleton direction. Cleanliness (hence cosimplicity) is preserved because a zero or equal/opposite pair in the quotient would produce a second event along the singleton line (\texttt{validReduction\_of\_singleton}). Moreover, $U'\Z^{n-1}=\Lambda'\subseteq\Lambda$ and $K'=U'[-1,1]^{n-1}\subseteq K$ (\texttt{deleteCol\_centered\_subset}, \texttt{groupCol\_centered\_subset}). By the zonotope volume formula and $\covol(\Lambda')\ge\covol(\Lambda)$,
+\begin{equation}
+\label{eq:S_monotone}
+  S' \;=\; \frac{\vol_5(K')}{32\,\covol(\Lambda')} \;\le\; \frac{\vol_5(K)}{32\,\covol(\Lambda)} \;=\; S
+\end{equation}
+(\texttt{deleteCol\_normVol\_le}, \texttt{groupCol\_normVol\_le}). Thus both volume thresholds $S\le 511$ and $S\le 7775$ are preserved by every singleton reduction. At $n=6$ ($k=1$), the kernel is $1$-dimensional and spanned by the vector of signed maximal minors, so a clean $6$-column list is already strong (\texttt{six\_column\_strong}).
+
+\begin{proposition}[Unconditional reduction to $6\le m\le 10$; \texttt{reduce\_to\_le\_10}]
+\label{prop:reduce10}
+Every spanning cosimple list $U\in\Z^{5\times n}$ with $n\ge 11$ ($k\ge 6$) admits a singleton direction. Iterating singleton reductions produces a spanning cosimple list $V\in\Z^{5\times m}$ with $6\le m\le 10$, $V\Z^m\subseteq\Lambda$, $K[V]\subseteq K[U]$, and $S(V)\le S(U)$.
+\end{proposition}
+\begin{proof}
+Since $p_1,\dots,p_n$ span $\Q^k$, select a basis of $k$ rows $e_1,\dots,e_k$ and re-index the remaining $5$ rows as $q_1,\dots,q_5$. On the basis alone, the $k$ unary directions $e_i$ and $2\binom{k}{2}=k(k-1)$ signed-pair directions $e_i\pm e_j$ give $k^2$ distinct directions. Any event involving at least one of $q_1,\dots,q_5$ can coincide with one of these $k^2$ basis directions in at most $3$ ways per $q_r$ (the unary $q_r$ and at most two pairs $q_r\pm e_i$ hitting a basis line, since $q_r\pm e_i$ can lie in a $1$-dimensional or $2$-dimensional coordinate subspace in at most two ways unless $q_r$ itself is a basis direction, which is counted cleanly in the support analysis of \texttt{CountingReduction.lean}) plus at most $2\binom{5}{2}=20$ signed pairs $q_r\pm q_s$, for at most $3\cdot 5 + 2\binom{5}{2} = 35$ collisions in total. For $k\ge 6$, $k^2 \ge 36 > 35$, so at least one basis direction is a singleton (\texttt{exists\_singleton\_of\_gt\_dim}, \texttt{validReduction\_of\_ge\_11}). Induction on $n$ gives \texttt{reduce\_to\_le\_10}.
+\end{proof}
+
+\paragraph{Large-volume quotient lift ($S\ge 7776$).}
+For \emph{arbitrary} $n\ge 6$, $\vol_5(K)=2^5 S\,\covol(\Lambda)$, so Minkowski's first theorem supplies a nonzero lattice vector $b\in\Lambda\cap \delta K$ with $\delta = \lambda_1(K,\Lambda) \le S^{-1/5}$. Project $U$ modulo $\R b$ into a $4$-dimensional quotient; the projected list spans $\R^4$ and remains cosimple because its dependence space contains $\ker U$. We repeatedly apply singleton operations in the $4$-dimensional quotient until $5$ columns remain, lifting each deletion or signed grouping to the original columns in $\R^5$ while maintaining rank~$5$. At each step, the rank-$5$ kernel is a hyperplane inside the rank-$4$ kernel, so all rank-destroying event functionals lie in a single direction. By a separate \emph{two-singleton lemma} (every clean spanning rational list of Gale rank $r\ge 2$ and length $r+4$ has at least two singleton directions), a rank-preserving singleton always exists.
+
+Let $w_1,\dots,w_5\in\Lambda$ be the final $5$ lifted columns; they form a basis of $\R^5$, and their images modulo $\R b$ satisfy a unique clean dependence $\sum_{i=1}^5 a_i w_i = c b$ with $a_i$ nonzero and pairwise distinct in absolute value and $c\neq 0$. Choosing $j$ maximizing $|a_j|$ and replacing $w_j$ by $w_j \pm b$ so that the coefficient of $b$ changes to $|c|+|a_j| > |a_j|$, then appending $b$ as the sixth column $w_6$, yields a strong $6$-column list $W$ in $\Lambda$ (\texttt{strong\_lift\_from\_short\_vector}). The original five lifts cost at most $K$, modifying $w_j$ adds at most $\delta K$, and appending $b$ adds at most $\delta K$, giving
+\[
+  \rho \;\le\; 1 + 2\delta \;\le\; 1 + 2 S^{-1/5}.
+\]
+Whenever $S \ge 6^5 = 7776$, we have $1 + 2 S^{-1/5} \le 1 + 2/6 = 4/3$ (\texttt{large\_volume\_dilation\_le\_four\_thirds}). Thus it remains only to treat $n\in\{7,8,9,10\}$ with $S\le 7775$ (and $S\le 511$ for unit containment).
+
+% ============================================================================
+\section{Short Integral Heights, Higher-Rank Pruning, and Seven-Column Shadows}
+\label{sec:zonotope_base}
+% ============================================================================
+
+To reduce the infinite family of residual lists with $n\in\{7,8,9,10\}$ and $S\le 7775$ to a finite computation without enumerating determinants or transverse coordinates, we extract a short integral height functional on the Gale lattice.
+
+\begin{lemma}[Short integral heights in any Gale rank]
+\label{lem:short_height}
+Let $U\in\Z^{d\times(d+k)}$ span $\R^d$ with minor sum $S$ in $\Lambda$-coordinates, and write its Gale rows $p_1,\dots,p_{d+k}$ in coordinates of the lattice they generate in $\Z^k$. Then $S = \sum_{|I|=k}|\det(p_i : i\in I)|$, and there exists a primitive integral linear form $h$ on the Gale lattice such that
+\begin{equation}
+\label{eq:height_bound}
+  0 \;<\; \sum_{i=1}^{d+k} |h(p_i)| \;\le\; \bigl\lfloor (k!\, S)^{1/k}\bigr\rfloor.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalizing an independent $d$-column block of $U$ to $(I_d, A)$ exhibits the kernel matrix $(-A;\, I_k)$, matching complementary absolute minors up to a fixed proportionality factor; both integer minor lists have $\gcd 1$ by lattice generation, so the factor is~$1$. Set $H(x)=\sum_i |\langle p_i,x\rangle|$, $K_H = \{H\le 1\}$, and $V=\vol_k(K_H)$. We show $SV\ge 2^k/k!$ by induction on $k$ (equality at $k=1$). For each nonzero $p_i$, let $e=p_i/|p_i|$ and let $V_i$ be the $(k-1)$-volume of $K_H\cap e^\perp$. By Brunn--Minkowski, the section volume $f(t)=\vol_{k-1}(K_H\cap (te+e^\perp))$ is even with $f^{1/(k-1)}$ concave on its support. Comparing $f$ on $[0,\infty)$ against the cone $g(t)=V_i\max(1-t/B,0)^{k-1}$ of equal integral $V/2$ ($B=kV/(2V_i)$) shows $f-g$ changes sign at most once (from $+$ to $-$), hence $\E|\langle X,e\rangle|\le B/(k+1) = kV/(2(k+1)V_i)$ for $X$ uniform on $K_H$. Since $\Pr[H(X)\le t]=t^k$ gives $\E H(X)=k/(k+1)$, summing over $i$ yields $\sum_i |p_i|V/V_i \ge 2$. Letting $S_i$ be the minor sum of the rows projected to $p_i^\perp$ (whose unit ball has volume $V_i$), each $k$-minor contributes once for each contained index to $\sum_i |p_i|S_i$, so induction gives
+\[
+  k S V \;=\; \sum_i |p_i| S_i V \;\ge\; \frac{2^{k-1}}{(k-1)!}\sum_i |p_i|\frac{V}{V_i} \;\ge\; \frac{2^k}{(k-1)!}.
+\]
+Thus $(k!S)^{1/k}K_H$ has volume at least $2^k$. Minkowski's first theorem gives a nonzero integral point in $(k!S)^{1/k}K_H$; dividing by its coordinate $\gcd$ gives a primitive form $h$ satisfying~\eqref{eq:height_bound}.
+\end{proof}
+
+For $d=5$ and $S\le 7775$, Lemma~\ref{lem:short_height} gives exact integral height-sum caps:
+\[
+  B_7 = 124 \;\;(\text{and } 31 \text{ for } S\le 511), \qquad
+  B_8 = 35 \;\;(35^3 < 46{,}650 < 36^3), \qquad
+  B_9 = 20, \qquad
+  B_{10} = 15.
+\]
+Orienting columns and rows consistently, we assume $0\le h_1\le\dots\le h_n$ with $\gcd(h_1,\dots,h_n)=1$ and $\sum h_i \le B_n$. If the multiplicity of horizontal (height-$0$) events, $m_0^2 + \sum_{y>0}\binom{m_y}{2}$ (where $m_y = |\{i:h_i=y\}|$), equals~$1$, then that horizontal event is already a singleton.
+
+\paragraph{Higher-rank transverse-space dimension pruning ($n\in\{8,9,10\}$, $k\in\{3,4,5\}$).}
+Let $V=P\R^k\subset\R^n$, so $\dim V = k$ and $h\in V$. Choose a generic $x\in V$ avoiding the finitely many hyperplanes on which any horizontal event vanishes or any two non-proportional nonhorizontal events attain equal projected slopes. Then the planar list $(x_i,h_i)$ is clean, and if the original list has no singleton, every nonhorizontal planar slope has a partner \emph{and every slope equality holds identically as a linear equation on $V$}. After orienting zero-height rows to $x_i>0$, sorting within each height group, and shearing by $x\mapsto x - h x_{i_0}/h_{i_0}$ at the first positive-height index $i_0$, all slope equalities hold identically on the $(k-1)$-dimensional subspace
+\[
+  W \;=\; V\cap\{x_{i_0}=0\}, \qquad \dim W \;=\; k-1 \;=\; n-6.
+\]
+Starting from the sheared ambient cone of dimension $n-1$, the exact C++17 solver \texttt{higher/rank.cpp} tracks the linear-span dimension \texttt{dimension} of the current cone: every nontrivial equality cut (from extremal ties or slope-partner equations) decrements \texttt{dimension} by~$1$, while strict inequalities preserve it. Whenever \texttt{dimension} reaches $k-1$ and an unpaired nonhorizontal slope remains, any further nontrivial equality would force the span below $\dim W = k-1$, so the branch cannot contain the generic realization and is pruned. Table~\ref{tab:computations} records the exhaustive results across all $36{,}045$ searched profiles in ranks $k=3,4,5$: $194{,}129{,}284$ recursive states and $0$ survivors, independently re-audited by \texttt{audit\_rank.py} using a weaker generator-count upper bound.
+
+\paragraph{Seven-column unit cases ($S\le 511$) and shadow contraction ($512\le S\le 7775$).}
+For $n=7$ ($k=2$), $S\le 511$ gives $\sum h_i\le\lfloor\sqrt{2\cdot 511}\rfloor = 31$. The planar slope solver \texttt{geometry/slopes.cpp} exhausts all $12{,}994$ eligible profiles of total $\le 31$ ($9{,}872{,}365$ states, $0$ survivors), establishing unit containment for $S\le 511$.
+
+For the residual range $32\le \sum h_i\le 124$, choose a rational $\tau$ and integers $t_i$ with $|\tau h_i - t_i|\le 1/3$ for all $i$. The integral auxiliary column $b = -\sum_i t_i u_i = \sum_i (\tau h_i - t_i)u_i$ fits in $(1/3)K$, and augments the Gale rows to $(x_i,h_i,t_i)$ ($1\le i\le 7$) together with $(0,0,1)$. Projecting onto the two-dimensional \emph{shadow} $(h_i,t_i)$ collapses each positive-height group to a single shadow point. Any compressed unary or signed-pair shadow singleton $(a,b')$ with $a>0$ lifts to a full singleton of the augmented Gale list (choosing the unique extreme transverse coordinate $x_i$ in each involved height group), contracting the $8$-column augmented list back to $7$ columns inside $(4/3)K$. The quotient inherits the nonzero integral height form $(y,t)\mapsto at - b'y$ on the $7$ surviving rows. Running \texttt{geometry/shadow.cpp} over all $37{,}991{,}251$ sorted height septuples of sum $\le 124$ finds a valid $\tau = r/(3y)$ ($0<2r\le 3y$, $3\nmid r$) for every single one of the $21{,}569{,}843$ cases passing the initial filters, reducing them either to height sum $\le 31$ or to $8{,}992$ additional profiles (maximum sum~$81$). All $8{,}992$ additional profiles are refuted by \texttt{geometry/slopes.cpp} ($64{,}127{,}644$ states, $0$ survivors). Together with the six-row exterior check ($57{,}874{,}252$ states, $169$ terminal cones rejected by exact rational tests) and \texttt{Two}-singleton affine checks, this completes Theorem~\ref{thm:zonotope}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Summary of audited exact C++17 (128-bit signed integer, overflow-trapped) and Python~3.10+ computations backing the four base predicates of Theorem~\ref{thm:zonotope}. Every search terminates with $0$ survivors.}
+\label{tab:computations}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Stage / Rank} & \textbf{Cols $n$} & \textbf{Height cap} & \textbf{Profiles searched} & \textbf{Recursive states} & \textbf{Survivors} \\
+\midrule
+Higher rank $k=3$ (\texttt{rank.cpp}) & $8$ & $35$ & $33{,}338$ & $189{,}779{,}015$ & $0$ \\
+Higher rank $k=4$ (\texttt{rank.cpp}) & $9$ & $20$ & $2{,}117$ & $3{,}950{,}884$ & $0$ \\
+Higher rank $k=5$ (\texttt{rank.cpp}) & $10$ & $15$ & $590$ & $399{,}385$ & $0$ \\
+\textit{Higher-rank subtotal} & $8$--$10$ & --- & \textbf{$36{,}045$} & \textbf{$194{,}129{,}284$} & \textbf{$0$} \\
+\midrule
+$7$-col unit base (\texttt{slopes.cpp}) & $7$ & $31$ & $12{,}994$ & $9{,}872{,}365$ & $0$ \\
+$7$-col shadow reduction (\texttt{shadow.cpp}) & $7$ & $124$ & $21{,}569{,}843$ / $37{,}991{,}251$ & (witnesses) & $0$ \\
+$7$-col shadow targets (\texttt{slopes.cpp}) & $7$ & $81$ & $8{,}992$ & $64{,}127{,}644$ & $0$ \\
+\textit{$7$-col slope subtotal} & $7$ & --- & \textbf{$21{,}986$} & \textbf{$74{,}000{,}009$} & \textbf{$0$} \\
+$6$-row exterior check (\texttt{planar6}) & $6$ & --- & $169$ terminal cones & $57{,}874{,}252$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Formalization Boundary, Reproducibility, and Open Problems}
+\label{sec:boundary}
+% ============================================================================
+
+Because Part~I is fully formalized in Lean~4 while Part~II combines a Lean~4 structural spine with audited computer-assisted finite base cases, we make the exact formalization boundary completely explicit in Table~\ref{tab:lean_part2}. Every exported theorem in both \texttt{DoublingChainsN13/} and \texttt{CosimpleZonotope5D/} passes \texttt{\#print axioms} with only the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), zero \texttt{sorryAx}, and zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Exact formalization boundary for Part~II in \texttt{lean/CosimpleZonotope5D/} ($0$~\texttt{sorry}, $0$~\texttt{native\_decide}).}
+\label{tab:lean_part2}
+\begin{tabularx}{\textwidth}{>{\ttfamily\raggedright\arraybackslash}p{2.9cm} >{\ttfamily\raggedright\arraybackslash}p{5.3cm} >{\raggedright\arraybackslash}X}
+\toprule
+\normalfont\textbf{Module} & \normalfont\textbf{Key Theorems / Predicates} & \textbf{Status \& Role} \\
+\midrule
+Defs.lean, SixColumn.lean & \texttt{exists\_translate\_zonotope\_of\_centered}, \texttt{six\_column\_strong}, \texttt{six\_column\_unit\_containment} & \textbf{Lean~4 FULL (unconditional):} centered-to-translated equivalence, $n=6$ strong base \\
+Grouping.lean, Gale.lean & \texttt{deleteCol\_normVol\_le}, \texttt{groupCol\_normVol\_le}, \texttt{clean\_of\_cosimple}, \texttt{validReduction\_of\_singleton} & \textbf{Lean~4 FULL (unconditional):} Gale duality, singleton deletion/grouping preserving $K,\Lambda,S$ \\
+CountingReduction.lean & \texttt{exists\_singleton\_of\_gt\_dim}, \texttt{validReduction\_of\_ge\_11} & \textbf{Lean~4 FULL (unconditional):} $k\ge 6$ ($n\ge 11$) counting reduction ($35 < k^2$) \\
+LargeVolumeLift.lean & \texttt{strong\_lift\_from\_short\_vector}, \texttt{large\_volume\_dilation\_le\_four\_thirds} & \textbf{Lean~4 FULL (unconditional):} $1+2\delta$ lift and $S\ge 7776 \Rightarrow \rho\le 4/3$ \\
+InductionSpine.lean & \texttt{card\_ge\_6\_of\_spanning\_cosimple}, \texttt{reduce\_to\_le\_10} & \textbf{Lean~4 FULL (unconditional):} reduces arbitrary $n$ to $6\le m\le 10$ \\
+InductionSpine.lean & \texttt{reduce\_to\_le\_7\_of\_le\_7775}, \texttt{unit\_containment\_le\_511}, \texttt{four\_thirds\_dilation\_all\_n} & \textbf{Lean~4 spine conditional on 4 explicit base predicates:} \texttt{SevenColUnitBase}, \texttt{SevenColFourThirdsBase}, \texttt{HigherRankSingletonBase}, \texttt{MinkowskiTwoSingletonLiftBase} (Table~\ref{tab:computations}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Reproducibility.}
+Both Lean~4 packages build and check axioms via standalone scripts:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.12em,topsep=0.15em]
+  \item \texttt{lean/DoublingChainsN13/check.sh} — compiles all $7$ modules and runs \texttt{\#print axioms} on every exported theorem (including all $830$ finite projection checks in \texttt{FiniteChecks.lean}).
+  \item \texttt{lean/CosimpleZonotope5D/check.sh} — compiles all $8$ modules and runs \texttt{AxiomsCheck.lean} on all $24$ exported theorems.
+  \item The audited C++17/Python base-case searches use 128-bit signed integers with overflow traps, independent partition-inventory checkers verifying exact coverage with zero duplicates, and the independent weaker-guard audit \texttt{audit\_rank.py}.
+\end{itemize}
+
+\paragraph{Scope and open problems.}
+Part~I settles linear-count doubling chains ($\le\lfloor N/13\rfloor$) and partitioned $\{3,3/2\}$-chains ($\le\lfloor N/100\rfloor$) for every $N$, but leaves arbitrary speed lists open (for example, the consecutive speeds $1,2,\dots,k$ form roughly $k/2$ doubling chains). Part~II proves that dilation~$4/3$ suffices for every spanning cosimple integral list in dimension~$5$ (and unit dilation~$1$ for $S\le 511$), but leaves open whether unit dilation $\rho=1$ always suffices in dimension~$5$ as well as whether any uniform dilation bound holds in dimensions $6\le d\le 11$.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0.18em}
+
+\bibitem{wills1967}
+J.~M.\ Wills, \emph{Zwei S\"atze \"uber inhomogene diophantische Approximation von Irrationalzahlen}, Monatsh.\ Math.\ \textbf{71} (1967), 263--269.
+
+\bibitem{cusick1973}
+T.~W.\ Cusick, \emph{View-obstruction problems}, Aequationes Math.\ \textbf{9} (1973), 165--170.
+
+\bibitem{perarnau2024}
+G.\ Perarnau and O.\ Serra, \emph{The lonely runner conjecture turns 60}, \texttt{arXiv:2409.20160}, 2024.
+
+\bibitem{barajas2009}
+J.\ Barajas and O.\ Serra, \emph{On the chromatic number of circulant graphs}, Discrete Math.\ \textbf{309} (2009), 5687--5696.
+
+\bibitem{pandey2009}
+R.~K.\ Pandey, \emph{A note on the lonely runner conjecture}, J.\ Integer Seq.\ \textbf{12} (2009), Article~09.4.6.
+
+\bibitem{dubickas2011}
+A.\ Dubickas, \emph{The lonely runner problem for many runners}, Glasnik Mat.\ \textbf{46} (2011), 25--30.
+
+\bibitem{henze2017}
+M.\ Henze and R.~D.\ Malikiosis, \emph{On the covering radius of lattice zonotopes and its relation to view-obstruction and the lonely runner conjecture}, Aequationes Math.\ \textbf{91} (2017), 331--352.
+
+\bibitem{mss2024}
+R.~D.\ Malikiosis, F.\ Santos, and M.\ Schymura, \emph{Linearly-exponential checking is enough for the lonely runner conjecture and some of its variants}, \texttt{arXiv:2411.06903}, 2024.
+
+\bibitem{alcantara2026}
+D.\ Alc\'antara and F.\ Santos, \emph{The shifted lonely runner conjecture for five runners via covering radii of $3$-zonotopes}, 2026.
+
+\bibitem{bcs2026}
+M.\ Blanco, F.\ Criado, and F.\ Santos, \emph{Coloopless zonotopes and counterexamples to the Shifted Lonely Runner Conjecture}, \texttt{arXiv:2603.24784v4}, 2026.
+
+\bibitem{davis2026}
+C.\ Davis, \emph{A $36$-dimensional counterexample to strong zonotope containment}, 2026.
+
+\bibitem{silver2026v3}
+D.~H.\ Silver, \emph{The lonely runner conjecture up to twenty runners \& Subproblems, machinery, barriers, and new bounds across the lonely runner conjecture}, Zenodo \texttt{v3.0.0}, \url{https://doi.org/10.5281/zenodo.25305946}, 2026.
+
+\bibitem{silver2026v4}
+D.~H.\ Silver, \emph{A $12$-dimensional counterexample to strong zonotope containment for cosimple lattice zonotopes}, Zenodo \texttt{v4.0.0}, \url{https://doi.org/10.5281/zenodo.25305946}, 2026.
+
+\end{thebibliography}
+
+\end{document}
