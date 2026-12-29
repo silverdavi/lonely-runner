@@ -1,0 +1,73 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+5ad72c4e26a767fd5e3f278447978bcdd7ac87d9ec3c37f759f56c663414b3df 2026-12-24_independent/spectra/Base.lean
+364cd465af4019b2d218cffaf7e5ec8a84bb551dc5eaa680a3c9e21aee28649a 2026-12-24_independent/spectra/Peak.lean
+a74143100996f01f84c4d1ec609ad3b1a43c53fe6e8bbc40852f56d35ec5931d 2026-12-24_independent/spectra/G1.lean
+0ced013e2a39164d442798a46d994173f9fc29f882689fb45b6c8a1d0d2dd57f 2026-12-24_independent/spectra/Wave.lean
+e4bfb9d0d1588778926e7511f8c053e181f414d8f44e118524e0991b24fae1f2 2026-12-24_independent/spectra/Derived.lean
+e3cf164a35c2627f6c02ab19fd28917b13087cf275c0f6a18ccd687785cc9c10 2026-12-24_independent/spectra/Fibre.lean
+e9cb8ebf79933e16e0c6665b940a70e6d56b3c51ba7f9c3030afb475452cc028 2026-12-24_independent/spectra/Upper.lean
+dc264ffbd95770502e8327b3232df3db999aeae748410b66d85d8d8f42c90e84 2026-12-24_independent/spectra/Main.lean
+f547e7ca1992877501b8a3b53a19d4b4e2aa7c605404690eb5f895388e41e8ea 2026-12-26_independent/spectra/SliceRank.lean
+5c51bbc84edbedc88ddbfc53d64689693d8bbe687baa54021cc1e1d34c4d8e8e 2026-12-26_independent/spectra/Grid.lean
+2c807b689479490b8a4bc42d16b8c9924f5b113e17383e92183d3fb5b2e7f859 2026-12-26_independent/spectra/Free.lean
+41000b104eef5924ad53afd8a61f8f2d4242656cf677da097028e9e62ff2fed4 2026-12-26_independent/spectra/Window.lean
+4f4c47ba9956104b38f68c1d815ded08d9a9469db5a3e35adb498a656586ace4 Earlier.lean (import Window)
+73e4e6456fdf9e4dff29835be744cd8bb392e93654d338399f30653a772c4aec 2026-12-26_frontiers/spectra/Moving.lean
+d16f70e65a9ba21a91076bc254210d8452ad51d6bd387ea1950140c357dc998d 2026-12-26_breakthroughs/spectra/Returning.lean
+f69b1722ffd704764464ee19a46648321b81b9a202e081e08e10650b1bea6f9c 2026-12-26_breakthroughs/spectra/Progress.lean
+8b31bc0400c72b1f9cd589fce9d2b04a939cef418b89fbe54ce3086b99c17bcd 2026-12-26_breakthroughs/spectra/Budget.lean
+0f00183ede1db0ad1282fcfcaf8e6f4aedb656fa1ca9912c92b606b9eab968eb 2026-12-26_breakthroughs/spectra/Costs.lean
+4185b023a5e823bb6c732edb4360b96e8e547becf8f277ace246fc16232ac7d3 2026-12-26_breakthroughs/spectra/Translate.lean
+33f5a6b697337617e68e891cd3a01c70971096e9600529e862f08a50706c87f4 2026-12-26_breakthroughs/spectra/Moments.lean
+aa9b042f9813b9f4f96cff620b910441001c615e5b27eff26ee76d4c1d201994 2026-12-26_breakthroughs/spectra/Five.lean
+cb4e6bfb14f8379e6aae4aab5b56d315c1dbfbe2d6649822f2d20d9ef710804f 2026-12-26_breakthroughs/spectra/Smaller.lean
+952e7e2b3416fff6c8a280c3117fd51ccf7fbafbe256fa4e5afa7dae7d7c2554 2026-12-26_breakthroughs/spectra/Four.lean
+8928f7c777544626c698ce64fedcab9c7848e828a3fe539dd89172e42cd169e6 2026-12-26_breakthroughs/spectra/Profile.lean
+4bfad1e6648cf868ea9797e0dd8259431ea55ae844fff40c67ff4f1776dbde27 2026-12-26_breakthroughs/spectra/Pool.lean
+7f32a38f710023e028a695acc325f5cb02040e16ac6cb09ac7a0594d062602a2 2026-12-26_breakthroughs/spectra/Localization.lean
+c68b20ff67d815a42128d034e157bf10f685ee86e9a4f63bb591996cd6629de4 2026-12-26_breakthroughs/spectra/Endpoint.lean
+9914fd55ed4dc2f5de7030125f4d5ff3baa8332f31a5ea2e9f30108684b93fb0 2026-12-26_breakthroughs/spectra/Target.lean
+447a45078bc82f77b3b8fca1ab268277d871ee41dae16763b41795541209ceec 2026-12-26_breakthroughs/spectra/Scalars.lean
+11e76ac42945e12f7f9bc326786672a787a868d9f8b4d746e0b52e521968eebb 2026-12-26_breakthroughs/spectra/Family.lean
+acbcfe1d27f6692e60a2aa80878db3844ddf6122ac8827314e07de4559d5b636 2026-12-26_breakthroughs/spectra/Powers.lean
+1efe625548a9b5878499e37df5aed39d196f0046808ed06164a4f0b2c326f905 2026-12-26_breakthroughs/spectra/Screens.lean
+4f06c8fec275ace0a855a15967b30d97f2840ebb45b691db945a703d24531a19 2026-12-26_breakthroughs/spectra/Lifting.lean
+6cb3efc44c9d35c0bbbfec1469a3aa30acc62a532be234d48a56c3cd07cfdc49 2026-12-26_breakthroughs/spectra/FiniteCaps.lean
+c603dca5698bc19c62e6af563200742cbe866b842a1a23b96f2108d77f1d3564 2026-12-26_breakthroughs/spectra/Catalogue.lean
+34218e5fc6e02eb76177ceead8aaa638b677711f6079823eec2d0b1a2370bfa0 2026-12-26_breakthroughs/spectra/Collision.lean
+39863523935b7f00925109cc6fff815f37929d792e55270ada3a360680fbf288 2026-12-26_breakthroughs/spectra/Rates.lean
+2d384fc698b4b9049821ba49fed0e8cc119a2230e70c1706511fd91ba7c0df53 2026-12-26_breakthroughs/spectra/Joins.lean
+6f50cae89560d716181593f8aabe8c848f5b28282e90909cbbe8354c4f3e4a6d 2026-12-26_breakthroughs/spectra/Amplify.lean
+a5dfd5994da159fcd26f25c3f7c38f25397267995089ca9ef5c7dc43d1c59336 2026-12-26_next/spectra/Multiples.lean
+c4647d6609818d814c051af5af52f42b06ea816b44adb503e7ba7f74c13fcf86 2026-12-26_next/spectra/Kernel.lean
+18622cda9673a9ec0e9d870193bb1a577cdf7de7fc2cd10a2147523062c5c943 2026-12-26_next/spectra/Universal.lean
+b0010fe9b5700bf17d95144be2fa383734c847e72f94135c9afbe75c9f7b210f 2026-12-26_next/spectra/Touch.lean
+26ebd96e0b05e67279ef0c27e6c0e1fab94f4e2340defdbe95944326ba8c945e 2026-12-26_next/spectra/Strict.lean
+5d19aed3d66bb3ec4e840eea6836e58636d8d0163996fb52d654dbf307a71417 2026-12-26_next/spectra/Orient.lean
+0bf20b30f22657ce75c4130279d6035ab109ccd180316bab41da7edeb7cd6bb9 2026-12-26_next/spectra/Lock.lean
+2151dd35a112b2ff831f3b5db0d890067bf8b46ae52bdf626e531fedd62281db 2026-12-26_next/spectra/Alignment.lean
+b161322258a3882981ae04559b1175d7b38d6b79dffa9514cfd53d46fe161480 2026-12-26_next/spectra/Meeting.lean
+ad6bcc16015380a704c63cdc1cbb3f644d39a90e9c9efc2d057b7c7eaecdf519 2026-12-26_next/spectra/GPoints.lean
+f69be665e946c550c4ef532cca9a88999936b0e8a74d7b71d770b1edf00a6cc7 2026-12-26_next/spectra/Mixed.lean
+fcdf0477dd3dfd5f84125aea1b8fcd00149dae2830701bdb6e6638e836e55822 2026-12-26_next/spectra/Order.lean
+dff7f3306785cb615461a0df864664f64658d3e25c259e8fe8afb9e73053b777 2026-12-26_next/spectra/Layout.lean
+c86a5bf09bcd3adfcc7d208653b0dcd623670608391ab3bd92943141d2ff1022 2026-12-26_next/spectra/Ready.lean
+691a90ac9b94c1746db69e66998b4e66414d922bee7646042d58ea0372de41c8 2026-12-26_next/spectra/Resolution.lean
+'FixedCore.Third.Family.protected_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.no_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.bound_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.obtain_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.exclude_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Resolution checked from 53 original sources and one import line.
+fbecc329ea3bc95ea9409cb281aada23f7aac3760b0e68532a573f15e316a110 2026-12-26_further/spectra/Specification.lean
+'Audit.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent statement checked.

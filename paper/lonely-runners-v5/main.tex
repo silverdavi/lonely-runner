@@ -1,0 +1,131 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz,xurl}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+
+\definecolor{ink}{HTML}{1E293B}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{indigo}{HTML}{3730A3}
+\definecolor{slatebg}{HTML}{F8FAFC}
+\definecolor{grayline}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{64748B}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=indigo,
+  citecolor=accent,
+  urlcolor=indigo,
+  pdftitle={Lonely runners at equality and with shifted starts},
+  pdfauthor={David H. Silver}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\T}{\mathbb{T}}
+\DeclareMathOperator{\ML}{ML}
+\DeclareMathOperator{\dist}{dist}
+\input{numbers}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},width=.94\textwidth}
+\setlength{\emergencystretch}{1.4em}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\raggedbottom
+\title{\vspace{-2.8em}\LARGE\bfseries Lonely runners at equality and with shifted starts}
+\author{David H. Silver\\[3pt]{\normalsize Remiza, Poughkeepsie, NY, USA}\\[1pt]
+{\small\href{mailto:david@remiza.ai}{\texttt{david@remiza.ai}} \,\textperiodcentered\,
+\href{https://orcid.org/0000-0002-3071-304X}{ORCID 0000-0002-3071-304X}}}
+\date{\small December 29, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.3em}
+\begin{abstract}
+The runners of speeds $1$ and $2$ clear a third of a lap twice per period, for a total time of zero.
+Move the second clock a little and the length of clear time equals the change on that clock.
+For any number of speeds we can divide the runners between two clocks so that the right derivative of the clear time is half the number of isolated contacts.
+A finite test decides whether the corresponding Gaussian slope can approach zero at fixed count.
+For a fixed core of speeds we obtain sharp uniform cutoffs $1/4$ and $1/8$ for the spectra with two and three free speeds.
+With shifted starts we construct covers of radius $1/(n+1+h)$ with $h/n$ eventually greater than $1/\ShiftDenom$.
+At distance $1/(n+1)$ we give a parity reduction for the universal decision problem.
+The planar diagram of Blanco, Criado and Santos gives a ten-dimensional cosimple zonotope in which a translate of a strong zonotope first fits at dilation $4/3$.
+\end{abstract}
+
+\section{How long is a third of a lap?}\label{sec:third}
+Give the faster runner a head start of a tenth of a lap.
+The observer gains time.
+
+Write $\T=\R/\Z$, and let $\|x\|$ denote the distance from $x$ to the nearest integer.
+For speeds $1,2$ and starts $0,s$, the best distance is
+\[
+ \max_{t\in\T}\min\{\|t\|,\|2t+s\|\}=\frac{1+s}{3}
+ \qquad (0\le s\le 1/2).
+\]
+Indeed, put $a=(1+s)/3$.
+If $a<t<1-a$, then $1-a<2t+s<1+a$.
+At $t=1-a$ both distances equal $a$.
+For $s=0$ the only good times at distance $1/3$ are $1/3$ and $2/3$.
+For $s=1/10$ they fill $[37/60,40/60]$.
+The best one, $38/60$, is a third of the way along that interval.
+\input{figures/contacts}
+
+For a finite nonempty list $V=(v_i)$ of positive integral speeds and starts $s=(s_i)$, put
+\[
+ L(V;s,t)=\min_i\|v_i t+s_i\|,\qquad
+ \ML(V;s)=\max_{t\in\T}L(V;s,t),\qquad \ML(V)=\ML(V;0).
+\]
+With $k$ distinct moving speeds and one stationary observer the lonely runner conjecture asks for $\ML(V)\ge 1/(k+1)$ \cite{survey}.
+The approximation problem goes back to Wills \cite{wills}, the view-obstruction formulation to Cusick \cite{cusick}, and the runners to Bienia, Goddyn, Gvozdjak, Seb\H{o} and Tarsi \cite{bienia}.
+
+We cannot ask for a strict inequality.
+The speeds $1,\ldots,k$ give equality by the spacing of $0,t,\ldots,kt$ on a circle, with $t=1/(k+1)$ attaining the bound.
+At $2t$ this same spacing argument will give a cover with shifted starts.
+In the first calculation the close pair bounds the best distance from above.
+In the second we use the pair to decide which runner can go home.
+
+\clearpage
+\input{parts/ordinary}
+There is another way to ask how small the clear set can get.
+Keep some of the speeds fixed and look at the distances obtained as the others run off to infinity.
+
+\input{parts/spectra}
+\input{parts/shifted}
+\input{parts/complexity}
+\input{parts/quotient}
+\input{parts/geometry}
+\input{parts/end}
+\begingroup
+\small
+\bibliographystyle{plainurl}
+\bibliography{references,parts/ordinary_refs,parts/complexity_refs,parts/geometry_refs}
+\endgroup
+\end{document}

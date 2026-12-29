@@ -1,0 +1,517 @@
+\section{What remains at equality}\label{sec:ordinary}
+
+In Section~\ref{sec:third} the head start of $s$ laps amounts to moving the second runner's clock forward by $h=s/2$.
+For small positive $h$ this closes the contact at $1/3$ and opens an interval of length $h$ at $2/3$.
+What should one expect if three or more runners are on the boundary at once?
+And if one perturbs the runners independently, can the coefficient of the first power of the perturbation tend to zero with the number of runners fixed?
+
+Write $N=k+1$, $b=1/N$ and take $N\ge3$.
+Throughout this section speeds are distinct positive integers.
+For a set $V$ of speeds put
+\[
+ C_V=\{t\in\T:\|vt\|\ge b\ (v\in V)\},\qquad
+ G_\rho(V)=|\{t\in\T:\|vt\|>\rho\ (v\in V)\}|.
+\]
+The length is normalized, and $|C_V|=G_b(V)$ since only finitely many endpoints intervene.
+A \emph{weak cover} means $\ML(V)\le b$, equivalently $G_b(V)=0$.
+We call $V$ tight at $b$ if $\ML(V)=b$, keeping the same $b$ even when we delete speeds.
+Then $C_V$ is finite and nonempty.
+An active speed at $t\in C_V$ has $vt\equiv s_v b\pmod1$ for $s_v=\pm1$.
+At an isolated point both signs occur, since otherwise we can move a little to one side.
+
+\subsection{Two clocks}
+
+We can separate the signs at every contact by the same partition, chosen before finding any contacts.
+Write $v=d_v u_v$ with all prime factors of $d_v$ dividing $N$ and $(u_v,N)=1$.
+Choose one of each pair $\{a,-a\}$ of units modulo $N$.
+Put $v$ in $A$ if $u_v$ is chosen and in $B$ otherwise.
+Use $C_\varnothing=\T$.
+
+\begin{proposition}\label{ord:clocks}
+Let $I$ count the isolated points of $C_V$.
+For all sufficiently small real $h$,
+\[
+               |C_A\cap(C_B-h)|=G_b(V)+\tfrac12 I|h|.
+\]
+\end{proposition}
+\begin{proof}
+If $v,w$ are active together, then $i=Nvt$, $j=Nwt$ are integers prime to $N$, with $wi=vj$.
+Taking valuations at primes dividing $N$ gives $d_v=d_w$.
+Cancellation gives $u_ws_v\equiv u_vs_w\pmod N$.
+Thus two active speeds have the same sign precisely when they belong to the same part.
+
+Each group separately has only intervals, with a single jump of its indicator at a boundary point even if several constraints are active.
+A common boundary point is an isolated intersection and conversely.
+The overlap length as a function of $h$ is piecewise linear.
+At zero each common boundary contributes one to the jump of the derivative, since the two intervals extend in opposite directions.
+All other endpoints contribute linear functions near zero.
+Reflection makes the length even, proving the formula.
+\end{proof}
+
+\subsection{Independent errors}
+
+Let $t$ be uniform on $\T$ and let the $Z_v$ be independent standard normals, independent of $t$.
+For a tight set, Olev's contact formula \cite[Theorem~2.2(a)]{ordthermal} gives
+\begin{align*}
+ \Pr(\|vt+\sigma Z_v\|\ge b\ (v\in V)) &=
+             \sigma K(V)+o(\sigma),\qquad \sigma\downarrow0,\\
+ K(V)&=\sum_{t\in C_V}K_t,\qquad
+ K_t=\int_{\R}\prod_{v\text{ active at }t}\Phi(s_vvx)\,dx ,
+\end{align*}
+where $\Phi$ is the standard normal distribution function.
+Indeed, writing the time as $t+\sigma x$ near a contact gives the inequalities $s_v(vx+Z_v)\ge0$.
+The length in $x$ is bounded by a constant times $\max_v|Z_v|$ because both signs occur.
+For $\sigma\max_v|Z_v|$ small enough these intervals account for the entire clear set by compactness, and the omitted Gaussian tail is exponentially small in $1/\sigma^2$.
+
+Keeping only opposite signs $v,w$ gives the expected positive part of a centred normal of variance $v^{-2}+w^{-2}$.
+In the other direction, if the active speeds above $H$ have at most one sign, integrate towards that sign for length $1/(3H)$.
+Every factor is at least $\Phi(-1/3)>1/3$.
+Thus, for $|V|\le k$, the respective bounds are
+\begin{equation}\label{ord:bounds}
+ K_t\le\frac{\sqrt{v^{-2}+w^{-2}}}{\sqrt{2\pi}},
+ \qquad K_t\ge\frac{3^{-k}}{3H}.
+\end{equation}
+For $V=\{1,2\}$ the first bound is exact twice, so $K(V)=\sqrt{5/(2\pi)}$.
+
+Part of Olev's Problem~3 \cite{ordthermal} concerns a uniform lower bound.
+The following finite test for positivity uses no smaller instance of the conjecture.
+Set
+\[
+ B_0=(4N^3)^N,\quad B_{i+1}=N^3 B_i^2,\quad B=B_{\lfloor N/2\rfloor},
+ \qquad T=2N^2,\quad c_N=\frac{3^{-k}}{4NT^kB}.
+\]
+
+\begin{theorem}\label{ord:slope}
+Either every tight $k$-element set satisfies $K(V)\ge c_N$, or the infimum is zero.
+The latter occurs precisely when the following finite data exist.
+There is a tight set $W$ at $b$, with $\gcd W=1$, $s=|W|\le k-2$ and $\max W\le B$, an integer $1\le D\le T^{k-s}$ and a set $U$ of $k-s$ further speeds disjoint from $DW$, with
+\[
+              \max U\le(k+1)L,\qquad L=ND\operatorname{lcm}(W).
+\]
+The set $C_{DW\cup U}$ is nonempty, and at every one of its points $U$ alone supplies both active signs.
+\end{theorem}
+
+In particular a single slope below $c_N$ implies failure of ordinary clearance at a smaller count, since $\ML(W)=1/N<1/(s+1)$.
+The test does not determine the value of a positive infimum.
+
+\begin{lemma}\label{ord:core}
+If $V$ is a weak cover with at most $k$ speeds and no proper subset is a weak cover at $b$, then $|V|>N/2$ and $\max V/\gcd V\le B$.
+\end{lemma}
+\begin{proof}
+The hit sets $\|vt\|\le b$ have length $2/N$ each and overlap near zero.
+This gives the first assertion.
+For the second we find at least half the coordinates with bounded ratios and then add one coordinate at a time.
+
+Write $n=|V|$, $\eta=1/(4N^2)$ and $R=\sqrt n/\eta$.
+Let $E$ be the real kernel of the integer rows $a$ with $a\cdot V=0$ and $|a|_2\le R$, regarding $V$ as a column.
+Every $y\in E$ lies within $\eta$ in each coordinate, modulo one, of some $tV$.
+Indeed take $f(x)=\cos(\pi x/\eta)$ for $|x|\le\eta/2$, zero elsewhere on the circle, and put
+\[
+ F(x)=\prod_i(f*f)(x_i),\qquad P=F+\frac{\Delta F}{4\pi^2R^2}.
+\]
+The two positive atoms in $f''+(\pi/\eta)^2f$ give $P\ge3F/4$.
+The absolutely summable Fourier coefficients of $P$ are
+$(1-|a|_2^2/R^2)\prod_i|\widehat f(a_i)|^2$, since $\widehat f(j)=O_\eta((1+|j|)^{-2})$.
+In $\int_\T P(tV-y)\,dt$ only relations survive.
+The positive terms retain phase one, and the real part of each negative term can only increase from its value at $y=0$.
+The integral is therefore positive, giving the assertion by the support of $P$.
+
+Every $y\in E$ consequently has a coordinate within $b+\eta$ of an integer.
+Parametrize $E$ by integral spanning vectors and group the coordinate forms by proportionality.
+None vanishes since $V\in E$.
+For all sufficiently large primes $p$ the groups persist modulo $p$, by the nonzero minors.
+On the parameter grid of denominator $p$, a group of $a$ coordinates forbids at most $a(2p(b+\eta)+1)$ values of its representative linear form.
+These forbidden sets cover the grid, and the sum of their sizes is less than $2p-N$.
+
+Here is why one group must forbid all $p$ values.
+Suppose $m$ pairwise nonproportional forms $\ell_i$ cover by $0<b_i<p$ forbidden values each, with $e=\sum b_i$ and $e+m\le2p$.
+The product of the corresponding affine factors vanishes on the grid.
+Reducing by $X_j^p=X_j$ and interpolating shows that its top part $\prod\ell_i^{b_i}$ lies in the ideal $(X_j^p)_j$.
+The case of one form is immediate.
+Otherwise restrict to a general two-dimensional subspace over the algebraic closure and dehomogenize, choosing distinct finite roots $r_i$.
+Frobenius preserves the ideal condition, so
+\[
+ f_0(X)=c\prod_i(X-r_i)^{b_i}=U(X)+X^p Q(X),\qquad
+                \deg U,\deg Q\le e-p,\quad Q\ne0 .
+\]
+For $A=\prod_i(X-r_i)$ and $C=\sum_i b_i A/(X-r_i)$ we have $Af_0'=Cf_0$.
+Since $\deg(AU'-CU)\le e-p+m-1<p$, we obtain $AQ'=CQ$.
+The residues of $Q'/Q$ force multiplicity at least $b_i$ at each $r_i$, impossible.
+
+The full group $J$ has $|J|\ge\lceil N/2\rceil$ since $p/(2p(b+\eta)+1)>(N-1)/2$ for large $p$.
+If the defining rows of $E$ have rank $r$, Cramer's rule and Hadamard's inequality give integral spanning vectors with entries bounded by $R^r$.
+Use a nonzero $r$-minor as the value of one free coordinate at a time and set the others to zero.
+Some such vector is nonzero on $J$ and there is proportional to $V_J$.
+Hence the largest speed in $J$ divided by the common divisor is at most $R^r\le B_0$.
+
+For any proper set of speeds $J$ so obtained put $g=\gcd J$, $H=\max J/g$, $j=|V\setminus J|<N/2$.
+By minimality $J/g$ clears strictly on a component of length $\lambda\ge1/(NH^2)$, since its endpoints have denominators dividing $Nx,Ny$ for $x,y\le H$.
+Choose $z$ uniformly there and $a$ uniformly modulo $g$.
+At $(z+a)/g$ some exterior speed $v$ hits with probability at least $1/j$.
+Put $r=g/(g,v)$ and $u=v/(g,v)$.
+At fixed $z$ the hit probability is $2/N+\psi(uz)/r$, where $\psi$ counts integers within $r/N$ of its argument and subtracts $2r/N$.
+It is periodic of mean zero and $|\psi|\le1$.
+Discarding complete periods gives
+\[
+ \frac1{N^2}\le\frac1j-\frac2N\le\frac1r\min\{1,1/(u\lambda)\}.
+\]
+Thus $r\le N^2$ and $ru\le N^3H^2$.
+Adjoining $v$ changes the normalized maximum to $\max(rH,u)\le N^3H^2$.
+At most $\lfloor N/2\rfloor$ additions suffice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ord:slope}]
+Given the finite data, every point of $C_{DW}$ belongs to $L^{-1}\Z/\Z$ by an active speed.
+Replacing every $u\in U$ by $u+jL$ leaves the clear times and signs unchanged for large positive integers $j$.
+The first estimate in \eqref{ord:bounds} now gives $K=O(1/j)$.
+
+Conversely let $K(V)<c_N$ and choose a minimal weak cover $gW\subseteq V$ with $\gcd W=1$.
+It is tight, and Lemma~\ref{ord:core} gives $s>N/2$ and $\max W\le B$.
+Starting with $g'=g$, select an unselected exterior speed $u$ whenever $g'/\gcd(g',u)\le T$ and replace $g'$ by $\gcd(g',u)$.
+At termination $D=g/g'\le T^{k-s}$.
+Divide the core and all selected speeds by $g'$ to obtain $DW\cup U_0$.
+It is tight by projecting $C_V$ and using the core.
+
+At each contact $x$ of this smaller list, every remaining speed takes values on a translated grid of order greater than $T$ among the $g'$ lifts $(x+j)/g'$.
+The fraction of lifts where all these speeds clear strictly is at least
+\[
+       1-(N/2-1)(2/N+1/T)\ge1/N.
+\]
+If $U_0$ failed to supply both signs at $x$, the active speeds above $g'DB$ at each such lift would have at most one sign.
+The second estimate in \eqref{ord:bounds} would give $K(V)\ge3^{-k}/(3NDB)>c_N$.
+Thus $|U_0|\ge2$ and both signs occur at every contact.
+Take distinct representatives of $U_0$ modulo $L$ above $\max DW$ and at most $(k+1)L$, adding copies of one selected residue as needed to reach $k-s$.
+There is room since $\max DW<L$, and on $C_{DW}$ all these replacements preserve the conditions.
+\end{proof}
+
+\section{Missing speeds and short equations}\label{ord:holes}
+
+At $t=1/(cN)$ every speed in $c[1,N-1]$ clears, for any positive integer $c$.
+Replace one speed by $cN$ and this particular time is lost.
+There is a difference between inserting a multiple of $c$ and inserting an arbitrary integer.
+If all the replacements are multiples of $c$, divide through by $c$.
+Otherwise the $c$ lifts of a time can give different answers.
+
+We give the arguments for the reductions below and specify where they require additional estimates.
+For arbitrary steps we prove a finite range and outline the sieve for its proposed extension.
+The stability estimate also requires a limiting argument.
+The later rank and height estimates have further hypotheses.
+
+\subsection{Replacing entries in a progression}
+
+For $c=1$ write $r=|[1,N-1]\setminus V|$, where $|V|=N-1$.
+Wang \cite{ordwang} treats $r\le10$ at every count.
+For $29r\le N$, Alvarez \cite[version~2]{ordalvarez} gives an exact classification in Lean.
+One has $\ML(V)\ge1/N$, with equality precisely when each missing $j=N-d$ has a partner $mj\in V$, $m\ge2$, such that
+\[
+         2md<N,\qquad (F,j)>1\quad\text{for every integer }d\le F<md.
+\]
+These are the accelerations of Goddyn and Wong \cite{ordgw}.
+In particular, once divisibility by $c$ is known, the classification covers a larger fraction of replacements than the following argument.
+
+\paragraph{Proposed bound for arbitrary step.}
+Put $H=\{1\le j<N:cj\notin V\}$ and $r=|H|$.
+Suppose $750r\le N$, with no upper bound or congruence condition on the $r$ inserted speeds.
+The proposed conclusion is that every weak cover has a different partner $cmj$ for each $j\in H$, with $m\ge2$ and $m(N-j)<N$.
+In particular, any insertion outside $c\Z$ forces strict clearance.
+Indeed $(m-1)N<mj<mN$ determines $m$ and then $j$ from the partner.
+All $r$ insertions are accounted for and none is divisible by $cN$.
+Thus $1/(cN)$ works in the weak cover case, and Alvarez applies after division by $c$.
+
+Here is how the divisibility enters the argument.
+At a hole $j$ write $x=j/N$, $d=N-j$.
+For $0<E\le N$ set $h=\min(1/2,d/E)$.
+Take
+\begin{equation}\label{ord:probes}
+ d\le s<N,\quad(s,j)=1,\quad as\equiv-1\pmod j,\quad
+ t=\frac{a+y/N}{cj},\qquad h<y<\min(2h,d/s).
+\end{equation}
+Average over the $c$ choices of $a\bmod cj$ and integrate with $dy/y$.
+For $v/c=P/Q$ in lowest terms a hit requires
+\begin{equation}\label{ord:label}
+        |Py/N-i|\le Qx,\qquad i\equiv-aP\pmod{Qj}.
+\end{equation}
+Among the original speeds only $cj$ can hit.
+Indeed for $v=cw$, $w<N$, only $i=0,1$ are possible.
+Zero requires $j\mid w$ and $wy\le j$, forcing $w=j$ since either $j>N/2$ or $y>1/2$.
+At one, $w\equiv s\pmod j$ gives $w\le s$, contrary to $wy\ge d$.
+
+\begin{proposition}\label{ord:finite}
+The partner and clearance conclusions hold if $200r\le N\le10^{20000}$, or if $160r\le N\le10^{600}$.
+\end{proposition}
+\begin{proof}
+Assume a weak cover with an unpartnered hole $j$, so $N\ge160$.
+Take $E=N$ in \eqref{ord:probes}, now drawing $a$ uniformly among units modulo $cj$.
+Then $s$ is uniform among the $\varphi(j)$ admissible choices, by surjectivity of reduction on units.
+The mean logarithmic length of the tests is at least $\tfrac12\log(4/3)$.
+Indeed at least half the choices satisfy $s\le d+j/2$ by reflection, and there $d/(hs)\ge4/3$.
+For $j=1$ use $s=d$.
+
+We use the elementary bound, for $\delta,z>0$,
+\[
+ \int_z^{2z}\sum_{i\in\Z\setminus\{0\}}{\bf1}_{|u-i|\le\delta}\frac{du}{u}
+   \le4\delta\log2.
+\]
+For $\delta\ge1/2$ there are at most $2\delta+1$ terms at any point, and for $1/3\le\delta<1/2$ the bands are disjoint.
+Otherwise, if $m$ is the first contributing index the last is at most $2m$.
+Halving the part at $2m$ puts it in the band at $m$ below $z$.
+Sum the full bands from $m$ to $2m-1$, using
+$\log((i+\delta)/(i-\delta))\le(9/4)\delta/i$ by differentiation and $\sum_{i=m}^{2m-1}1/i\le1$.
+
+For an insertion $v$ put $g=(cj,v)$, $q=cj/g$ and $u=v/g$.
+A hit requires $|uy/N-i|\le q/N$ and $i\equiv-au\pmod q$.
+Zero would give $q=1$ and a partner $v=cju$ with $u<1/h$.
+Every other label has probability at most $1/\varphi(q)$.
+Enlarging the test to $(h,2h)$ and applying the integral bound gives a cost at most $4(\log2)Z(q)/N$, where $Z(q)=q/\varphi(q)$.
+For $q>N^3$ count units in the translated interval directly by inclusion-exclusion.
+The cost is at most $(2/N+6/\sqrt q)\log2<3/N$, since $2^{\omega(q)}/\varphi(q)\le6/\sqrt q$ by multiplying the prime-power factors, with only $2,3,5$ giving factors above one.
+
+For $q\le N^3$ the following small computation suffices.
+For each column multiply successive primes into $D$ starting at one until the next multiplication would exceed the first row, and multiply the corresponding $p-1$ into $F$.
+Replacing the prime divisors of $q$ by smaller primes can only increase $Z(q)$, so $Z(q)\le D/F$.
+\[
+ \begin{array}{c|rrr}
+ \text{bound on }q&10^{21}&10^{1800}&10^{60000}\\
+ \text{primes used}&16&578&12884\\
+ \text{first omitted}&59&4229&138497\\
+ \text{strict upper bound on }D/F&7.4&15.2&21.5
+ \end{array}
+\]
+For $N\le10^7$ the total cost is at most $4(\log2)7.4/160<\tfrac12\log(4/3)$.
+For $N>10^7$ the mean test length exceeds $0.30$.
+Indeed for $j\le N/4$ each length is at least $\log(3/2)$.
+Otherwise integrate $f(s)=\log\min(2,d/(hs))$ on $[d,N]$.
+The integral is $N/2-d\log2$ for $d\le N/2$ and $j(1+\log2)+N\log(1-j/N)$ otherwise, at least $(1-\log2)j$ by concavity.
+Inclusion-exclusion on the level intervals of $f$ changes the normalized mean by at most $6(\log2)/\sqrt j$.
+Both $4(\log2)15.2/160$ and $4(\log2)21.5/200$ are below $0.30$.
+Thus the inserted speeds cannot cover the tests.
+\end{proof}
+
+For the proposed extension to larger $N$ return to all lifts and $E\le0.65N$.
+Assign partners with $md<E$ wherever possible and let $t(E)$ count the remaining holes.
+At such a hole a zero in \eqref{ord:label} needs $P=mj$, $m<Q/h$ and $Q\mid a$.
+In particular $Q>1$, and a contributing $Q$ divides $c$ and is prime to $j$.
+Sum $\log(Q/(Q-1))$ over these candidate insertions to obtain $S_j$.
+At least the fraction $\exp(-S_j)$ of the lifts avoid every such zero.
+Indeed $a$ is uniform modulo the least common multiple of the candidate denominators, and the events $Q\nmid a$ are decreasing in independent prime valuations.
+Condition on one valuation at a time and use nonnegative covariance of decreasing functions of one variable.
+
+For clarity, the quantitative steps still needed for this argument are as follows.
+The nonzero integers in \eqref{ord:label} cost at most $4x\log 2$ per insertion after summing over $s$ and averaging the lifts.
+The zero terms are estimated together by
+\[
+   \sum_{j\ {\rm unassigned}} w_j S_j\le2t(E),\qquad
+   w_j=\begin{cases}1&j\le N/2,\\8/5&j>N/2.\end{cases}
+\]
+For fixed $P/Q$ the sum runs over distinct integers $m>P/N$, prime to $Q$, with either $m<2Q$ or $m-P/N<0.65Q$.
+For $N>10^{20000}$ the proposed sieve uses the $500$th moment of $j/\varphi(j)$ to start with $t(0.65N)\le10^{-84}N$.
+It then preserves this bound on decreasing $E$ by at most ten percent at a time down to $N/1350$.
+At this last value a separate divisor estimate would force either $t(E)=0$ or $t(E)>10^{-9}N$.
+We have given the test and the deduction from these estimates, leaving the full numerical sieve outside the proof here.
+
+\subsection{Six sevenths of the initial interval}
+
+Dumitru and Nacu \cite{orddn} show that if $G_{1/N}(V)\to0$ and all but $o(N)$ speeds are at most $2N$, then $o(N)$ replacements suffice to obtain $[1,N-1]$ or $2[1,N-1]$.
+Peng \cite{ordpeng} describes the weak covers when the largest speed is at most $(2+\epsilon)(N-1)$ for some absolute $\epsilon>0$ and $N$ is large.
+We consider a higher ceiling with a prescribed proportion in the first interval.
+
+\paragraph{Proposed stability estimate.}
+Let $|V_N|=N-1$ and suppose, as $N\to\infty$, that
+\[
+ |V_N\setminus[1,5N/2]|=o(N),\qquad
+ \liminf\frac{|V_N\cap[1,N-1]|}{N}\ge\frac67 .
+\]
+Then $G_{1/N}(V_N)\to0$ should imply $|V_N\triangle[1,N-1]|=o(N)$.
+Consequently $\ML(V_N)\ge1/N$ eventually.
+Indeed any subsequence of weak covers has zero vacancy and would eventually satisfy Alvarez's hypothesis.
+
+To see the role of parity, reserve $2j$ whenever $j>N/2$ is missing and $2j$ occurs.
+Pass to limiting fractions, with denominator $N$, of all holes, unreserved holes and odd insertions, denoted respectively by $\tau,f,a$.
+Thus $0\le a\le f\le\tau\le1/7$.
+Removing the exceptional heights costs $o(1)$ in length by the union bound.
+Use \eqref{ord:probes} with $c=1$ and $1/2<y<\min(1,d/s)$.
+At $x\le1/2$ only $i=1,2$ survive and $v\equiv is\pmod j$.
+If $i=2$ and $v=2u<2N$, then $u\equiv s\pmod{j/(2,j)}$ gives $u\le s+j/2$.
+Hence $uy<d+j/2=N-j/2$, contradicting \eqref{ord:label}.
+No reserved speed contributes at two.
+
+Take angles just above
+\[
+ y_i=\tfrac12\left(\frac{1+x}{1-x}\right)^i<1,\quad i\ge0,\qquad
+ B(x)=\sum_i\min\{x,(1-x)(1/y_i-1)\}.
+\]
+Perturb them so that consecutive ratios exceed $(1+x)/(1-x)$.
+For each fixed positive label the admissible speed intervals are then disjoint.
+For an even hole $j$, label one requires an odd insertion and label two an even insertion of at least $2N$, with at most two choices of $s$.
+For odd $j$ there is at most one choice per label.
+This gives the limiting requirements
+\[
+ B(x)\frac{\varphi(j)}j\le
+ \begin{cases}2f-a&j\text{ even},\\ \tau+f&j\text{ odd}.\end{cases}
+\]
+Here inequalities hold almost everywhere for the limiting distribution of position, parity and $j/\varphi(j)$ among the holes.
+On compact intervals of positions in $(0,1)$ the reduced centres in \eqref{ord:probes} are separated by at least $N^{-2}$.
+A fixed positive width of angles therefore costs $o(N^2)$ missed tests in total, using $dy=Nj\,dt$.
+This permits the passage to one-sided limits in the angles.
+
+The remaining estimates use $y$ near $1/3$ and $1/2$ for upper holes.
+They give $\tau\le10f$ and $1\le44f\,j/\varphi(j)$ for almost every unreserved hole.
+The second moment bound $\sum_{j\le N}(j/\varphi(j))^2\le8N$ then gives $f\le8\cdot44^2 f^2$.
+Thus $f=0$ or $f>1/16000$.
+For the latter range the proposed count uses the conditional law of $j/\varphi(j)$, namely
+\[
+ W=\prod_{p\ge3\ {\rm prime}}\left(\frac p{p-1}\right)^{X_p}
+ \quad\text{on odd integers},\qquad 2W\quad\text{on even integers},
+\]
+with independent Bernoulli variables of means $1/p$.
+The finite calculation bounds the permitted mass by $0.990 f$ in 28 rectangles in $(f,a)$.
+The outstanding justification is the full set of limiting inequalities, including the counts at upper holes and the error estimates in truncating this product.
+
+\subsection{How many equations survive a deletion?}
+
+There need be no visible progression in $V$.
+A different way of detecting dependence is to take the matrix $A(H,s)$ of all nonzero integer rows $z$ with
+\[
+              z\cdot V=0,\qquad \|z\|_\infty\le H,\qquad
+              |\operatorname{supp}z|\le s.
+\]
+Beck and Everett \cite{ordbeck} and Yi, Gill, Kim and Bu \cite{ordyi} obtain short relations with odd coordinate sum in a weak cover.
+For $k\ge9$ the latter allow entries in $\{-1,0,1\}$.
+Olev \cite[Theorem~1.2]{ordrank} obtains rational rank at least $\lfloor\alpha k\rfloor$ for fixed $0<\alpha<1/2$ at height $O_\alpha(k\log k)$, and $\lfloor k/2\rfloor$ at height $O(k^2\log k)$, without a support restriction.
+
+For a sublist $J$ write
+\[
+ \mu(J)=\frac2N\sum_{d\mid v\ {\rm for\ some}\ v\in J}
+                \frac{\varphi(d)}{\min\{v\in J:d\mid v\}}.
+\]
+This is the sum of the lengths of the widest hit intervals at the distinct centres.
+At a reduced fraction with denominator $d$ it is the slowest multiple of $d$ that gives the widest interval.
+In particular $\mu$ increases under inclusion and $\mu(J)\le2|J|/N$.
+
+\paragraph{Conditional rank bound.}
+For $|V|\le N$ the proposed estimate uses absolute constants $c,\eta>0$ and $C,K<\infty$.
+For large $N$ and $G_{1/N}(V)<\eta$, every set $I$ meeting the support of every row of $A(CN,(\log N)^K)$ satisfies $\mu(I)>1+c$.
+Here are the precise two inputs sufficient for this conclusion, with $c$ reduced to the smaller of their margins.
+\begin{enumerate}
+\item There is $a>0$ such that $\mu(J)\le1+c$ implies $G_{1/N}(J)\ge a$ whenever $|J|\le N$ and $N$ is large.
+\item Given $\xi>0$, there are $C,K,\eta$ such that if $V=I\sqcup P$ has $G_{1/N}(V)<\eta$, $\mu(I)\le1+c$ and no such row is supported in $P$, some $J\subseteq I$ has $G_{1/N}(J)<\xi$.
+\end{enumerate}
+Taking $\xi=a/2$ gives the contradiction.
+The first input compares counts at distinct centres at two times.
+The second requires an upper estimate for the count on $I$ restricted to the times clearing $P$, also at two times, and an inverse estimate for the discrepancy in a finite box of frequencies.
+The proposed proof smooths the hits on $P$ with squared Fej\'er kernels of order $O(N)$.
+Products on few coordinates then have their independent means by the absence of a row on $P$.
+The same assertion with an extra factor counting hits on $I$ is harder, since its frequencies may cancel those on $P$.
+The two inputs, including the uniform error after this restriction, remain assumptions here.
+
+The passage to fields is elementary.
+Take a column basis of the matrix over $\Q$ or over $\mathbb F_p$.
+If a row missed every basis column, divide it by the highest common power of $p$ in its entries in the latter case.
+The resulting row still belongs to the matrix and is nonzero over the field but vanishes on a column basis, an impossibility.
+Thus the rank exceeds $(1+c)N/2$ over each of these fields.
+Deleting at most $N/2$ speeds still leaves rank greater than $cN/2$ among the rows supported entirely on the remaining speeds.
+Indeed a set meeting those rows, together with the deleted coordinates, meets every original row.
+
+\subsection{Twenty moving speeds}
+
+Suppose $\ML(V)<1/21$ for twenty moving speeds.
+Here strict failure is essential.
+The proposed rational rank bounds are
+\[
+\begin{array}{c|rrrr}
+       H&20&20&22&23\\
+       s&6&20&20&20\\ \hline
+       \operatorname{rank}_{\Q} A(H,s)\ \text{at least}&7&15&17&18 .
+\end{array}
+\]
+The rows can be chosen successively by basis extension.
+Even the last bound leaves two dimensions.
+
+The first column uses a simple exact transfer.
+Let $R$ be the real row space of $A(20,6)$ and integrate with Haar probability on the image of $R^\perp$ in $\T^{20}$.
+A product of trigonometric polynomials of degree at most twenty on at most six distinct coordinates has the same integral there as on $tV$.
+Indeed a frequency occurring in the product annihilates $V$ exactly when it belongs to $R$.
+If each polynomial takes values in $[0,1]$, one can regard it as the success probability of a trial, independent of the other trials conditional on the phases.
+All joint moments on up to six different trials transfer.
+The proposed exclusion of ranks through six uses bounds on these moments after grouping proportional columns and counting the frequencies left on successive restrictions.
+Those incidence estimates and their finite checks are needed in addition to the transfer.
+
+The last three columns use clearance through nineteen moving speeds \cite{silverthree} and further estimates on projected lattice lengths, proportional classes of coordinate forms and rounding probabilities.
+The useful point in the rounding step is that a failed lift need not be discarded.
+Keep its original basis row.
+Subsequent lifts may still add multiples of that row, since the total change of basis remains triangular with diagonal one.
+Thus four failures among nineteen are permissible for the second column.
+The numerical bounds for the possible projected lengths and the rounding errors are additional inputs to these three columns.
+None gives clearance for twenty moving speeds.
+
+\subsection{Reduced heights of pairs}
+
+For $k$ speeds let $E(V)$ count ordered solutions of $a+b=c+d$ in $V^4$ and put $H(v,w)=\max(v,w)/\gcd(v,w)$.
+Ren \cite[whole-table estimate]{ordren} gives a positive proportion of ordered pairs with $H(v,w)<N^{2.16}$ for small vacancy and large $N$.
+The proof at this exponent uses a relative logarithmic Jacobian inequality and a zero-free half-plane estimate for Dirichlet $L$-functions.
+Our question concerns the fraction of pairs lying between two specified powers.
+
+\paragraph{Conditional estimate.}
+Fix $0<\xi\le1$.
+For sufficiently large $k$ assume $E(V)\le k^{3-\xi}$ and $G_{1/(k+1)}(V)<\epsilon$.
+The proposed conclusion, for some $\epsilon,\eta>0$ depending on $\xi$, is
+\[
+ \#\{(v,w)\in V^2:k^{4/3+\eta}<H(v,w)<k^{2.8615}\}>0.0327 k^2 .
+\]
+The exponent is larger than Ren's, and the energy condition is substantial.
+For example, $[1,k]$ itself has energy $(2k^3+k)/3$.
+
+The calculation uses simultaneous hits of three speeds with distinct rational centres.
+An integer relation is imposed on both the speeds and the corresponding nearest integers.
+The estimates required are a total retained weight at least $7466287/9000000-0.000031-o(1)$, negligible weight when $\max(v_1,v_2,v_3)/\gcd(v_1,v_2,v_3)\ge k^{2.8615}$, and a distribution of the remaining weight over the indicated ordered pairs with at most $76/(3k^2)$ per pair.
+The margin is
+\[
+        \frac{7466287}{9000000}-0.000031-\frac{76}{3}\,0.0327
+                     =\frac{1301}{1125000}.
+\]
+The second estimate uses two determinant calculations.
+The first fixes a short list of possible irreducible factors from a single ratio before choosing the primes in the second calculation.
+The argument requires estimates for singular cubics and for coefficient heights in the span of the smooth cubics, as well as the transfer from polynomially bounded to arbitrary speeds.
+With these estimates, imposing in addition a uniform bound $k^{0.30+o(1)}$ for the number of rational points of projective height $\le k^4$ on smooth plane cubics over $\Q$ of coefficient height $\le k^A$ for each fixed $A$ would replace $2.8615$ by $2.860$.
+
+\subsection{A smaller distance for all speeds}
+
+A positive proportion of good times is possible uniformly in $V$ if we decrease the distance.
+Hu and Jing \cite{ordhu} obtain $\ML(V)>(1+c)/(2k)$ for an absolute $c>0$.
+For $k\ge2$ our earlier estimate \cite{silverfour} is
+\[
+   \delta+\tfrac{12}{5}G_{(1+\delta)/(2k)}(V)>\tfrac1{100},
+       \qquad 0\le\delta\le\tfrac1{100}.
+\]
+It gives $\ML(V)>101/(200k)$ and $G_{1/(2k)}(V)>1/240$.
+Dubats \cite{orddubats} has since formalized $G_{211/(400k)}(V)>10^{-14}$ in Lean for every $k\ge2$.
+At the original distance our earlier result for sets partitioned into at most $\lfloor N/13\rfloor$ doubling chains gives $G_{1/N}(V)>1/625$ \cite{silverchains}.
+
+Our proposed asymptotic bound for arbitrary sets is $G_{113/(200k)}(V)\ge\epsilon$ for some absolute $\epsilon>0$ and all sufficiently large $k$.
+It uses a limiting comparison of pairs of hit intervals retained at distinct rational centres.
+At a fixed ratio of speeds the comparison adds an autocorrelation in the logarithm of that ratio.
+The advantage can be seen in the identity
+\[
+ \sum_{v,w}a_va_w\int_{\R} f(x)f(x+\log(v/w))\,dx
+       =\int_{\R}\left(\sum_v a_v f(x+\log v)\right)^2dx\ge0
+\]
+for real $a_v$ and real $f\in L^2(\R)$.
+The comparison also needs a second correlation weighted by the larger height, for which this identity alone gives no sign.
+The passage from $0.561/k$ to $0.5649/k$ depends on controlling that loss and on reducing a sequence of vanishing vacancy to finite inequalities.
+
+The last step to $0.565/k$ replaces a maximum by an average.
+Write $P\le B$ for the comparison kernel and its pointwise bound in one range of the calculation.
+For a small $\lambda>0$ put $F=(P-B+\lambda)_+/\lambda$, so that $0\le F\le1$ and $P\le B-\lambda+\lambda F$.
+The estimate needed at this step concerns a class $C$ of speeds with a common $2$-adic valuation, at scale $M=2k/1.13$ with $2|C|/M\to m$.
+Writing $d=(v,w)$ in each summand, the proposed operator estimate is
+\[
+ \limsup\frac4{M^2}\sum_{v,w\in C}
+      F\left(\frac{v}{Md},\frac{w}{Md}\right)
+       \le 2.253\,m^{5/3}\|T\|_{2\to2}^{1/3}.
+\]
+Here $F$ is supported on $(0,8]^2$, $w(x)=\min(1,\sqrt{25x/8})$, and the matrix on intervals of length $1/200$ has entries
+$T_{ij}=(\int_{I_i\times I_j} F(x,y)^6/(w(x)w(y))\,dx\,dy)^{1/2}$.
+An upper bound strictly below $m^2$ saves a fixed amount over $B$ in the average.
+This sixth-power comparison and the earlier analytic reductions are hypotheses of the proposed bound.
+The rational checks concern only the resulting inequalities.
+Even at the conjectured distance a bound for small vacancy still has to distinguish a finite nonempty $C_V$ from the empty set.

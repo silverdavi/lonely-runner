@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The lonely runner conjecture: subproblems, machinery, barriers, and Lean 4 formalizations"
+title: "Lonely runners at equality and with shifted starts"
 message: "If you use this manuscript, data, figures, or Lean 4 libraries, please cite this archive."
 type: software
 authors:
@@ -12,8 +12,8 @@ repository-code: "https://github.com/silverdavi/lonely-runner"
 url: "https://github.com/silverdavi/lonely-runner"
 doi: "10.5281/zenodo.25305946"
 license: MIT
-version: "4.2.0"
-date-released: "2026-12-27"
+version: "5.0.0"
+date-released: "2026-12-29"
 keywords:
   - lonely runner conjecture
   - view obstruction
@@ -21,3 +21,16 @@ keywords:
   - Lean 4
   - formal verification
   - shifted lonely runner conjecture
+  - loneliness spectra
+  - cosimple zonotopes
+preferred-citation:
+  type: generic
+  title: "Lonely runners at equality and with shifted starts"
+  authors:
+    - family-names: Silver
+      given-names: David H.
+      orcid: "https://orcid.org/0000-0002-3071-304X"
+  year: 2026
+  version: "5.0.0"
+  doi: "10.5281/zenodo.25771794"
+  url: "https://doi.org/10.5281/zenodo.25771794"

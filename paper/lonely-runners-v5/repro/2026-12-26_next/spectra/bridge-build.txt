@@ -1,0 +1,17 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.gap_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+All three axiom checks passed.
+'FixedCore.Third.Ordinary.finite_low_scores' depends on axioms: [propext, Classical.choice, Quot.sound]

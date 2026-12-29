@@ -1,0 +1,73 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Base
+Checking Peak
+Checking G1
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wave
+'FixedCore.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Derived
+'FixedCore.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fibre
+'FixedCore.fibre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'FixedCore.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid
+Checking SliceRank
+Checking Free
+'FixedCore.Window.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Window
+'FixedCore.Window.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exception
+'FixedCore.Window.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoint
+'FixedCore.Quarter.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Core
+Checking Trio
+'FixedCore.Quarter.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contact
+Checking Windows
+Checking Split
+Checking Small
+Checking Divisors
+Checking Large
+Checking Sharp
+'FixedCore.Quarter.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.strictAnti_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.tendsto_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Zones
+Checking Shift
+'FixedCore.Quarter.shifted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Block
+Checking Triple
+'FixedCore.Quarter.Block.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Minor
+Checking Plane
+'FixedCore.Quarter.Block.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Projection
+'FixedCore.Quarter.three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Optimum
+Checking Last
+Checking Failure
+Checking FibreBands
+Checking Trap
+'FixedCore.Quarter.Fail.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Multiple
+Checking Even
+'FixedCore.Quarter.Fail.not_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Odd
+'FixedCore.Quarter.Fail.false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cutoff
+'FixedCore.Quarter.quarter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 18 quarter-theorem axiom checks passed.

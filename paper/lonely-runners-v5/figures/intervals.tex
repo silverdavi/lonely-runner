@@ -1,0 +1,19 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=19cm,y=.68cm,font=\small]
+\fill[accent!12] ({-21/29},-.18) rectangle ({-15/23},1.18);
+\draw[muted,dashed] (-.6,-.33)--(-.6,2.12);
+\foreach \start/\stop/\y/\txt/\c in {-1/-.6/2/{Gap}/ink,-1/{-15/23}/1/{4347}/indigo,{-21/29}/{-13/29}/0/{5481}/accent}{
+\node[left] at (-1.025,\y) {\txt};
+\draw[\c,line width=2pt] (\start,\y)--(\stop,\y);
+\foreach \x in {\start,\stop} \fill[\c] (\x,\y) circle (2.4pt);}
+\node[above] at (-1,2.07) {$-1$};
+\node[above] at (-.6,2.07) {$-3/5$};
+\node[above] at ({-15/23},1.04) {$-15/23$};
+\node[below] at ({-21/29},-.05) {$-21/29$};
+\node[below] at ({-13/29},-.05) {$-13/29$};
+\end{tikzpicture}
+\caption{Two runners cover the gap at $q=756$, $j\equiv3\pmod4$.
+The shaded overlap has length $48/667$ in the variable $z$.}
+\label{fig:gaps}
+\end{figure}

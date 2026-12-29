@@ -1,10 +1,10 @@
 {
-  "title": "Linearly Many Doubling Chains, Five-Dimensional Cosimple Zonotopes, and Unified LRC Verification Archive (v4.2.0)",
+  "title": "Lonely runners at equality and with shifted starts",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "MIT",
-  "description": "Unified verification archive (v4.2.0) building on v4.1.0, v4.0.0, and v3.0.0. Adds the 10-page paper 'Linearly Many Doubling Chains in the Lonely Runner Problem and Dilation-4/3 Containment for Five-Dimensional Cosimple Zonotopes' (paper/lonely-runner-doubling-chains-and-5d-zonotopes.pdf) together with two new zero-sorry, zero-native_decide Lean 4 packages: lean_sota/DoublingChainsN13/ (7 modules, 100% Lean FULL proof of <= floor(N/13) doubling chains with > 1/625 integer clear period, arbitrary positive real speeds via pigeonhole, and all 830 kernel-checked projection tests) and lean_sota/CosimpleZonotope5D/ (7 modules, Lean 4 structural backbone including unconditional reduce_to_le_10, S-monotonicity, and induction spine for dilation-4/3 and S <= 511 unit containment in dimension 5 for arbitrary column count, paired with audited 36,045-profile and 21,986-profile exact C++/Python searches).",
+  "description": "<p>David H. Silver, <em>Lonely runners at equality and with shifted starts</em>, 29 December 2026. Preprint and verification materials, version 5.0.0.</p>\n<p>The runners of speeds one and two leave the observer a third of a lap twice per period, for a total time of zero. A small change to one clock turns one of these instants into an interval. The paper uses a partition into two clocks to count isolated contacts, then studies fixed-core spectra, shifted covers, the all-starts decision problem and translated zonotope containment.</p>\n<p>The uniform spectral cutoffs for two and three added speeds are 1/4 and 1/8. With 78 shifted rules the lower bound for the asymptotic excess exceeds 1/87.93572, and the floor bound with denominator 88 holds from 1,646,316 moving speeds. The distinct-speed hardness result uses parity. A many-one reduction uses repeated speeds with independent phases. The ten-dimensional example arising from the diagram of Blanco, Criado and Santos has exact dilation 4/3. In dimension five, unit containment is established through normalized volume 2,047.</p>\n<p>Section 3 distinguishes the finite replacement theorem from conditional estimates, including the proposed 0.565/k bound. The general lonely runner conjecture remains open.</p>\n<p>Start with <strong>lonely-runners-at-equality-and-with-shifted-starts.pdf</strong>. The standalone source archive <strong>lonely-runners-v5-source.zip</strong> includes the manuscript, bibliography, Lean sources, computation programs, verification record and checksums. The full repository snapshot also includes the earlier releases. The files inherited from the previous Zenodo version preserve the earlier papers and certificates.</p>\n<p><a href=\"https://github.com/silverdavi/lonely-runner/releases/tag/v5.0.0\">GitHub release</a> · <a href=\"https://github.com/silverdavi/lonely-runner/tree/v5.0.0/paper/lonely-runners-v5\">Paper and proofs</a> · <a href=\"https://github.com/silverdavi/lonely-runner/tree/v5.0.0/paper/lonely-runners-v5/repro/verification\">Verification record</a></p>",
   "creators": [
     {
       "name": "Silver, David H.",
@@ -20,11 +20,14 @@
     "Lean 4",
     "formal verification",
     "geometry of numbers",
-    "combinatorial number theory"
+    "combinatorial number theory",
+    "loneliness spectra",
+    "computational complexity",
+    "cosimple zonotopes"
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v4.2.0",
+      "identifier": "https://github.com/silverdavi/lonely-runner/tree/v5.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
@@ -53,5 +56,7 @@
       "relation": "cites",
       "scheme": "doi"
     }
-  ]
+  ],
+  "publication_date": "2026-12-29",
+  "version": "5.0.0"
 }

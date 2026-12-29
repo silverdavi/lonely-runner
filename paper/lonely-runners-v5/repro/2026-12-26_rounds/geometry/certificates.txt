@@ -1,0 +1,23 @@
+D= 1  boards= 1
+D= 2  boards= 3
+D= 3  boards= 4
+D= 4  boards= 7
+D= 5  boards= 6
+D= 6  boards=12
+D= 7  boards= 8
+D= 8  boards=15
+D= 9  boards=13
+D=10  boards=18
+D=11  boards=12
+D=12  boards=28
+D=13  boards=14
+D=14  boards=24
+D=15  boards=24
+D=16  boards=31
+D=17  boards=18
+D=18  boards=39
+D=19  boards=20
+boards 297 largest board 58
+clauses 28109 largest proof 1571
+cuts 21659 incompatible 6209 cardinality 239 exceptional 2
+All 20 certificate modules match byte for byte.

@@ -1,0 +1,73 @@
+theorem FixedCore.Third.Family.exclude_profiles : FixedCore.Third.Family.Exclude := _
+
+theorem FixedCore.Third.Family.sharp :
+  forall {z : Real},
+  LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)) z → Exists
+    (fun (C : FixedCore.Core) =>
+    Exists
+      (fun (y : Real) =>
+      And (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)) y)
+        (And (LT.lt y z)
+          (And (Not (Membership.mem (FixedCore.spectrum C (OfNat.ofNat 3)) y))
+            (forall (r : Nat),
+            LE.le (OfNat.ofNat 4) r → Membership.mem
+              (FixedCore.deriv (FixedCore.spectrum C r) (HSub.hSub r (OfNat.ofNat 3))) y))))) :=
+  _
+
+theorem FixedCore.Third.Family.cutoff :
+  forall {z : Real} (r : Nat),
+  LE.le (OfNat.ofNat 4) r → Iff
+    (forall (C : FixedCore.Core),
+    Eq (Min.min (FixedCore.deriv (FixedCore.spectrum C r) (HSub.hSub r (OfNat.ofNat 3))) (Set.Iic z))
+      (Min.min (FixedCore.spectrum C (OfNat.ofNat 3)) (Set.Iic z)))
+    (LE.le z (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))) :=
+  _
+
+theorem Audit.exclude : FixedCore.Third.Family.Exclude := _
+
+theorem Audit.pointwise :
+  forall {r : Nat} (C : FixedCore.Core) (v : Fin r → Nat) (t z : Real),
+  Iff (FixedCore.Good C (HSMul.hSMul t (FixedCore.vec v)) z)
+    (forall (w : Nat),
+    Membership.mem (Max.max (FixedCore.Core.speeds C) (Finset.image v Finset.univ)) w → (forall (m : Int),
+    LE.le z (abs (HSub.hSub (HMul.hMul (Nat.cast w) t) (Int.cast m))))) :=
+  _
+
+theorem Audit.extend (C : FixedCore.Core) (r : Nat) :
+  Eq (FixedCore.spectrum C r) (Audit.scores (FixedCore.Core.speeds C) r) :=
+  _
+
+theorem Audit.limit (S : Set Real) (j : Nat) : Eq (FixedCore.deriv S j) (Nat.iterate derivedSet j S) := _
+
+theorem Audit.uniform (r : Nat) (hr : GE.ge r (OfNat.ofNat 4)) (z : Real) :
+  Iff
+    (forall (B : Finset Nat),
+    Finset.Nonempty B → Not (Membership.mem B (OfNat.ofNat 0)) → (forall (y : Real),
+    LE.le y z → Iff
+      (Membership.mem (Nat.iterate derivedSet (HSub.hSub r (OfNat.ofNat 3)) (Audit.scores B r)) y)
+      (Membership.mem (Audit.scores B (OfNat.ofNat 3)) y)))
+    (LE.le z (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))) :=
+  _
+
+theorem Audit.witness (z : Real) (hz : LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)) z) :
+  Exists
+    (fun (B : Finset Nat) =>
+    Exists
+      (fun (y : Real) =>
+      And (Finset.Nonempty B)
+        (And (Not (Membership.mem B (OfNat.ofNat 0)))
+          (And (LT.lt (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)) y)
+            (And (LT.lt y z)
+              (And (Not (Membership.mem (Audit.scores B (OfNat.ofNat 3)) y))
+                (forall (r : Nat),
+                LE.le (OfNat.ofNat 4) r → Membership.mem
+                  (Nat.iterate derivedSet (HSub.hSub r (OfNat.ofNat 3)) (Audit.scores B r)) y))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

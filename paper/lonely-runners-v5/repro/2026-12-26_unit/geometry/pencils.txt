@@ -1,0 +1,8 @@
+family 1 0 1 1 nodes 7612323 candidates 1002
+family 1 0 1 1 1 2 nodes 219371680 candidates 4311
+family 1 0 1 1 2 1 nodes 150765009 candidates 3460
+family 1 0 1 1 2 2 nodes 152640343 candidates 6991
+family 1 0 2 0 2 1 nodes 222719952 candidates 23051
+family 1 1 1 2 2 2 nodes 153746967 candidates 7972
+distinct profiles 46647 max sum 1879 max height 434
+residual states 7356465 survivors 0

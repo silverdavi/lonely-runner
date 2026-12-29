@@ -1,0 +1,53 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Core
+Checking Engine
+Checking Sound
+Checking Search18
+Checking Search16
+Checking Search17
+Checking Search19
+Checking Search12
+Checking Search15
+Checking Search13
+Checking Search14
+Checking Search10
+Checking Search11
+Checking Search9
+Checking Search8
+Checking Search7
+Checking Search6
+Checking Search5
+Checking Search4
+Checking Search3
+Checking Search2
+Checking Search1
+Checking Transfer
+Checking Tables
+Checking Normalize
+Checking Grid
+Checking Equivalence
+Checking Exceptional
+'Gale.standard_hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage
+'Gale.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Census
+'Gale.low_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.twelve_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'Gale.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking General
+Checking Grouping
+'Gale.minimality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Align
+Checking Endpoint
+'Gale.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cosimple
+'Gale.small_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Directions
+'Gale.no_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.unique_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.failure_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Presentations
+'Gale.two_presentations' depends on axioms: [propext, Classical.choice, Quot.sound]

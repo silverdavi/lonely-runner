@@ -1,0 +1,30 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Base
+Checking Peak
+Checking G1
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wave
+'FixedCore.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Derived
+'FixedCore.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fibre
+'FixedCore.fibre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'FixedCore.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grid
+Checking SliceRank
+Checking Free
+'FixedCore.Window.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Window
+'FixedCore.Window.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exception
+'FixedCore.Window.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Depth
+'FixedCore.Window.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+All six axiom checks passed.

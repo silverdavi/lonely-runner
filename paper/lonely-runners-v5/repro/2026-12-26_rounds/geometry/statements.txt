@@ -1,0 +1,24 @@
+Gale.no_survivor {s : Finset Pt} {D : ℕ} (hd : 0 < D) (hi : D ≤ 19) (size : s.card ≤ 11) (cs : Clean s)
+  (mx : MaxDet s D) : SingletonDirection s
+Gale.unique_survivor {s : Finset Pt} {D : ℕ} (hd : 0 < D) (hi : D ≤ 12) (size : s.card ≤ 12) (cs : Clean s)
+  (mx : MaxDet s D) : ¬SingletonDirection s ↔ D = 8 ∧ s.card = 12 ∧ Equivalent s standard
+Gale.two_presentations :
+  {t | Survivor t.1 t.2.1 t.2.2.1 t.2.2.2.1 t.2.2.2.2} = {(8, 8, 3, 1, sample true), (8, 8, 5, 1, sample false)}
+Gale.failure_diagram {d : ℕ} {U : Fin (d + 2) → Vec d} {s : Fin (d + 2) → Pt} (dim : d ≤ 10) (co : Cosimple U)
+  (ker : Kernel U s) (bnd : ∀ (i j : Fin (d + 2)), proj (s i) (s j) ≤ 12) (bad : ¬Admits U 1) :
+  d = 10 ∧ MaxDet (rows s) 8 ∧ Equivalent (rows s) standard
+Gale.small_dimension {d : ℕ} {U : Fin (d + 2) → Vec d} (dim : d ≤ 9) (co : Cosimple U) (bg : BoundedGale U 19) :
+  Admits U 1
+Gale.uniform_bound {d : ℕ} {U : Fin (d + 2) → Vec d} (dim : d ≤ 10) (co : Cosimple U) (bg : BoundedGale U 12) :
+  Admits U (4 / 3)
+Gale.optimal_factor :
+  IsLeast {ρ | 0 < ρ ∧ ∀ d ≤ 10, ∀ (U : Fin (d + 2) → Vec d), Cosimple U → BoundedGale U 12 → Admits U ρ} (4 / 3)
+Gale.least_dimension : IsLeast {d | ∃ U, Cosimple U ∧ BoundedGale U 19 ∧ ¬Admits U 1} 10
+'Gale.no_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.unique_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.two_presentations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.failure_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.small_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.optimal_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.least_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]

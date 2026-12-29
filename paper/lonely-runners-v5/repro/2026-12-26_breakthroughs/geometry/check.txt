@@ -1,0 +1,11 @@
+Dimension 48, height 5, holes 8, both singleton tests fail, 49 distinct nonzero absolute minors verified
+height 4 cases 79 max pool 89 states 8811
+height 5 cases 80 max pool 103 states 1117
+height 6 cases 159 max pool 100 states 92488
+height 7 cases 88 max pool 88 states 367
+height 8 cases 94 max pool 86 states 4918
+height 9 cases 97 max pool 91 states 510
+height 10 cases 17 max pool 64 states 147
+height 11 cases 5 max pool 54 states 5
+Passed through 18 missing pairs
+Verified the unit census through determinant 28

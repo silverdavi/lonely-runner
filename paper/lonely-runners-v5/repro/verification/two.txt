@@ -1,0 +1,73 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Bundling Base at line       15
+Bundling Peak at line      122
+Bundling G1 at line      183
+Bundling Wave at line      374
+Bundling Derived at line      517
+Bundling Fibre at line      702
+Bundling Upper at line      859
+Bundling Main at line      976
+Bundling Grid at line     1105
+Bundling SliceRank at line     1236
+Bundling Free at line     1326
+Bundling Window at line     1446
+Bundling Exception at line     1608
+Bundling Endpoint at line     1670
+Bundling Core at line     1800
+Bundling Trio at line     1911
+Bundling Contact at line     2063
+Bundling Windows at line     2204
+Bundling Split at line     2399
+Bundling Small at line     2490
+Bundling Divisors at line     2592
+Bundling Large at line     2693
+Bundling Sharp at line     2821
+Bundling Zones at line     2872
+Bundling Shift at line     2980
+Bundling Block at line     3155
+Bundling Triple at line     3320
+Bundling Minor at line     3436
+Bundling Plane at line     3544
+Bundling Projection at line     3669
+Bundling Optimum at line     3782
+Bundling Last at line     3878
+Bundling Failure at line     3984
+Bundling FibreBands at line     4171
+Bundling Trap at line     4307
+Bundling Multiple at line     4416
+Bundling Even at line     4513
+Bundling Odd at line     4596
+Bundling Cutoff at line     4718
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.no_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.strictAnti_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.tendsto_Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.shifted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.Block.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.Block.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.three_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.Fail.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.Fail.not_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.Fail.false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.quarter_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Quarter.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 18 quarter-theorem axiom checks passed.

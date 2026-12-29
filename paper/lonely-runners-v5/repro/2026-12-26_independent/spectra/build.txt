@@ -1,0 +1,30 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Bundling Base at line       15
+Bundling Peak at line      122
+Bundling G1 at line      183
+Bundling Wave at line      374
+Bundling Derived at line      517
+Bundling Fibre at line      702
+Bundling Upper at line      859
+Bundling Main at line      976
+Bundling Grid at line     1105
+Bundling SliceRank at line     1236
+Bundling Free at line     1326
+Bundling Window at line     1446
+Bundling Exception at line     1608
+Bundling Depth at line     1670
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.rescue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.low_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Window.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+All six axiom checks passed.

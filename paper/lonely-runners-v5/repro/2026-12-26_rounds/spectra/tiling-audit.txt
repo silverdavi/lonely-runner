@@ -1,0 +1,9 @@
+d=2 lists=3 tilings=2
+d=3 lists=7 tilings=3
+d=4 lists=35 tilings=7
+d=5 lists=56 tilings=8
+d=6 lists=434 tilings=21
+d=7 lists=848 tilings=26
+d=8 lists=2569 tilings=54
+d=9 lists=4582 tilings=75
+All eight lists agree exactly.

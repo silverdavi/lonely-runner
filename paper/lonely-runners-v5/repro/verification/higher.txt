@@ -1,0 +1,2 @@
+profiles 10 nodes 9878 leaves 0 distinct 0 refutations {}
+profiles 4 nodes 169 leaves 0 distinct 0 refutations {}

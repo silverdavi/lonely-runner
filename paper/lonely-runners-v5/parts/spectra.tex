@@ -1,0 +1,329 @@
+\section{Keeping the old speeds}\label{sec:cs-spectra}
+
+Keep the speeds $2,7,8,12$ and adjoin
+\[
+              v,\quad v+2,\quad 5v+55,\qquad v=51n .
+\]
+The best distances tend to $31/102$ from below.
+No two additions to these same four speeds give $31/102$ \cite[Theorem 5.2]{silverfour}.
+How far down can such an exception occur?
+
+Let $C$ be a nonempty finite set of positive integers and put
+\[
+ f_C(t)=\min_{c\in C}\|ct\|,\qquad
+ S_r(C)=\{\ML(C\cup V): V\subset\Z_{>0}\setminus C,\ |V|=r\}.
+\]
+Thus $S_0(C)=\{\ML(C)\}$.
+Write $D$ for accumulation of distinct real values, and $D^0$ for the identity.
+Giri and Kravitz \cite{csgiri} study accumulation when all speeds may vary.
+Jain and Kravitz \cite{csjain} and Trakulthongchai \cite{cstrak} study spectra relative to a subtorus.
+Here a speed in $C$ must remain that very integer.
+For one large additional speed Bonfioli gives an exact formula valid from $2(\max C)^2$ on \cite{cstight}.
+
+\begin{theorem}\label{thm:cs-window}
+Let $r=d+j$, with $d\ge1$ and $j\ge0$.
+Then
+\[
+   D^j S_r(C)\cap(-\infty,z]=S_d(C)\cap(-\infty,z]
+   \quad\text{for }z\le\frac1{2d+2}.
+\]
+For $j\ge1$ the largest $z$ valid for every core is $1/4$ when $d=2$ and $1/8$ when $d=3$.
+In both cases, given any larger $z$, a single core and a single exceptional value below $z$ work for all $j\ge1$.
+\end{theorem}
+
+For $d=1$ equality holds on the whole line \cite[Theorem 5.2]{silverfour}.
+For $d=3$ the theorem gives equality on the whole line whenever $C$ contains $1,\dots,7$, by the spacing of $0,t,\dots,7t$.
+The exceptional examples below vary $C$ as $z$ decreases.
+
+\subsection{How many coordinates must change together?}
+
+Use coordinates $(t,x_1,\ldots,x_r)$, with score $\min(f_C(t),\min_i\|x_i\|)$.
+A list $v$ of additions gives the line through $(1,v)$.
+Restricting to lines in a rational linear space $V$ gives a spectrum $S(C,V)$.
+
+We recall two facts used in \cite{silverfour}.
+First, an optimum survives the addition of any prescribed number of fresh speeds.
+Take a maximizing rational time and add large speeds congruent to an old speed modulo its denominator.
+Also $S_r(C)\subset D S_{r+1}(C)$.
+Indeed the finitely many maxima of the piecewise linear score occur at rational times.
+A new speed divisible by all their denominators spoils every maximum.
+As that speed tends to infinity it reaches a half-integer arbitrarily close to an old maximum, giving convergence from below.
+
+Second, if a point of $V$ has score strictly above $y$, the lines in $V$ of score at most $y$ lie in finitely many proper rational subspaces of $V$.
+Here is the separation argument, which will also be useful with ordinary starts.
+Choose a small open box about the point $a$, modulo one, on which the score exceeds $y$.
+Average the trigonometric polynomial
+\[
+  \prod_i\left(\frac{1+\cos(2\pi(x_i-a_i))}{2}\right)^n
+\]
+over the image of $V$ on the torus.
+The average is $\gg_V n^{-\dim V}$ by integrating on a box of radius $1/n$ in integral basis coordinates about $a$.
+Outside the given box the polynomial is exponentially small.
+For a fixed sufficiently large $n$ every line missing the box must therefore annihilate a frequency which does not vanish on $V$.
+Otherwise the averages would agree term by term.
+The finitely many frequency kernels give the assertion.
+For real lines the same proof uses long-time averages.
+
+Choose $V$ of least dimension retaining $y\in D^j S(C,V)$.
+Its dimension is at least $j+1$ and no point of $V$ has score above $y$.
+Indeed separation at a slightly larger threshold would retain $y$ in a proper subspace, since derivatives commute with finite unions and depend only on a neighbourhood of $y$.
+For the dimension bound, in dimension one there is at most one list.
+If $j>0$, distinct values of $D^{j-1}S(C,V)$ approaching $y$ are all below $y$.
+Separate at a threshold between any one of them and $y$, using scores arbitrarily close to $y$.
+Induction in a proper subspace gives the bound.
+
+Keep a smallest set $I$ of added coordinates for which the core and $I$ still cannot clear $y$ strictly in $V$.
+Suppose $0\le y<1/2$ and a direction in $V$ at fixed time changes a nonempty subset $A$ of $I$.
+We claim
+\begin{equation}\label{eq:cs-support}
+                              2y|A|>1.
+\end{equation}
+It suffices to consider a rational direction with the same support, by rationality, and scale it to an integral vector $p$.
+By minimality choose a point $x$ clearing the core and $I\setminus A$ strictly.
+We may vary $x$ in a relatively open set.
+On $x+up$ the bad intervals of the moving coordinates must cover the $u$-circle.
+Their total length is $2y|A|$.
+Equality would force disjoint interiors.
+If $x_i/p_i=x_l/p_l$ identically on $V$ for some distinct $i,l\in A$, their centres coincide somewhere.
+Otherwise choose $x$ avoiding the countably many proper affine hyperplanes on which endpoints of different rows coincide.
+Then disjoint intervals cannot cover, since each individual row has gaps.
+This proves \eqref{eq:cs-support} including the endpoint.
+
+\begin{proof}[Proof of the general bound]
+The reverse inclusion follows by adjoining large multiples as above.
+For the forward inclusion assume $j>0$.
+If $|I|\ge d+1$, select $d+1$ of its members.
+Fixing time and all coordinates outside the selection imposes $1+r-(d+1)=j$ homogeneous conditions.
+There is a nonzero direction left, contrary to \eqref{eq:cs-support}.
+So $|I|\le d$ and the same inequality makes every fixed-time direction vanish on $I$.
+All lists in $V$ agree there.
+The common sublist with the core has optimum at most $y$ by construction and at least $y$ since it bounds the whole restricted spectrum and its derivatives.
+Pad it to $d$ additions.
+\end{proof}
+
+In particular, for $d\ge2$ an exceptional value at or below $1/(2d)$ is isolated in $D^j S_r(C)$.
+Otherwise the next derivative puts it in $S_{d-1}(C)\subset S_d(C)$.
+For $d=2$ the same argument gives isolation at every height by the one-addition theorem.
+
+\subsection{A consequence for common starts}
+
+For $k$ speeds put $y=1/(k+1)$ and call a list \emph{blocked} if its optimum is at most $y$.
+This includes equality.
+We keep $m$ speeds and vary the remaining $r=k-m$.
+
+\begin{proposition}\label{prop:cs-cap}
+For $k\ge2$ there is an integer $A_k$ with the following property.
+If $1\le r\le m+1$, a list with core $C$ is blocked if and only if it is still blocked after deleting all additions greater than $A_k\max C$.
+If every proper sublist clears $y$ strictly, each blocked list can be recovered from any $\lfloor k/2\rfloor$ of its entries by one of finitely many rational linear maps depending only on $k$.
+There are $O_k(H^{\lfloor k/2\rfloor})$ such lists with entries at most $H$.
+\end{proposition}
+
+\begin{proof}
+Apply separation in $\R^k$ with score $\min_i\|x_i\|$, starting with the whole space and splitting every space having a point of score above $y$.
+Dimension decreases, so this gives finitely many rational spaces covering all blocked vectors, each space itself having score at most $y$ everywhere.
+Project each space onto the $m$ core coordinates.
+An added coordinate constant on the fibres is a rational linear function of the projected vector.
+Extend these functions to $\R^m$ and bound their absolute coefficient sums by one integer $A_k$ over all spaces and all coordinate choices.
+
+Choose a minimal obstruction $I$ on a space containing the list, always keeping the core tests.
+The argument for \eqref{eq:cs-support} works with the $m$ core coordinates held fixed along the direction.
+Since $2yr\le1$, each member of $I$ is constant on the fibres.
+The retained list is therefore blocked.
+The converse follows by restoring tests.
+For the last assertion take $m=\lfloor k/2\rfloor$.
+If no proper sublist blocks, every added coordinate belongs to $I$, making the projection injective.
+Count the choices of the $m$ retained entries.
+\end{proof}
+
+For example, if every $(r-1)$-addition to this particular core has score at least $1/(m+r)$, every shorter extension has at least that score as well.
+Hence all $r$-additions tying or missing $1/(m+r+1)$ have bounded speeds for $r\le m+1$.
+Already at $r=4$, $m\ge3$, the closed cutoff $1/8$ alone gives finiteness of the distinct scores in question by compactness.
+The proposition gives finiteness of the lists themselves.
+It supplies no small numerical value of $A_k$ and leaves the bounded cases to decide.
+
+\subsection{Two additions and a quarter of a lap}
+
+We give the main steps of the two sharpness proofs and of the improved inclusion for two additions.
+The full interval and divisibility arguments are formalized in Lean~4.
+The general bound is \texttt{FixedCore.Window.low\_iff}.
+The two sharp cutoff statements are \texttt{FixedCore.Quarter.cutoff} and \texttt{FixedCore.Third.Family.cutoff}.
+
+\paragraph{Why the equality extends to a quarter.}
+At $y=1/4$ take $t$ with $f_C(t)=1/4$ by continuity, and a speed $c\in C$ tight there.
+Adding $2c,3c$ preserves that value and the spacing of $0,ct,2ct,3ct$ prevents any larger one.
+Pad if a speed was already present.
+
+For $1/6<y<1/4$ suppose the equality fails.
+Every three members of $I$ support a nonzero integral direction by dimension, and all three must move by \eqref{eq:cs-support}.
+After clearing the other tests strictly, the three moving rows must cover the parameter circle with their bad intervals.
+The shifted three-runner theorem of Cslovjecsek, Malikiosis, Nasz\'odi and Schymura \cite[Theorem 4.8]{csthree} excludes three distinct absolute rates.
+If the repeated rate is $a$, its two rows clear strictly together on an open set repeated at intervals $1/a$.
+For a primitive direction the third rate is coprime to $a$.
+If $a\ge2$ its $a$ equally spaced phases cannot lie in a bad arc of length less than $1/2$.
+Thus the primitive absolute rates are $1,1,m$.
+
+Four members would support a plane of directions with every pair of coordinate forms independent.
+Take a largest absolute minor $D$ of the four forms.
+The triple restriction forces the two minors from each chosen form to the other two forms to have equal absolute values, say $A,B$ respectively.
+Each is $D$ or at most $D/2$.
+The determinant identity gives $DF=2AB$ for the complementary absolute minor $F$.
+If $A=D$ then $F=2B$ and one triple has a unique smallest minor, impossible.
+Likewise $B<D$.
+Put the two complementary phases at half-integers and correct the chosen phases by at most $1/4$ each to reach the good half-circle.
+The corrections change each complementary phase by at most $(A+B)/(4D)\le1/4$.
+This contradicts the obstruction.
+
+There remain just three rows, of the form $u,u+at,mu+bt$ after changes of signs, with $a,b\in\Z$.
+At the last weakly feasible time $t_0\in[0,1]$ some core speed $c$ is tight.
+Indeed if the core is slack, two independent tight rows can be improved together and two dependent ones permit increasing $t$ with their phases fixed.
+If all three are tight, moving $u$ by half a turn and then making a small adjustment clears all three.
+A tight unit-rate row at $t_0$ now settles the matter.
+Substitute $\pm ct$ for that row, matching its phase at $t_0$.
+The other two rows become integer speeds realizing $y$ after signs, removal of duplicates and padding.
+
+The delicate case is an isolated core peak at which both unit-rate rows are slack for every feasible $u$.
+Reflect so $A=\{at\}\le1/2$, and write $e=1/2-A$, $\delta=1/2-2y$.
+The main interval allowed by the first two rows has centre $(1-A)/2$ and length $\delta+e$.
+The third row maps this interval to one with centre $H=bt+m(1-A)/2$ and half-length $L=m(\delta+e)/2$.
+On $f_C(t)>y$ it must satisfy $\|H\|+L\le y$.
+At $t_0$ the endpoints fail and the image must contain a whole good band, forcing $\|H_0\|+L_0>1-y$.
+In deriving this one must also check the second interval, of length $\delta-e$ when $e\le\delta$, even when it is a point.
+For even $m$ its image is contained in the first image.
+For odd $m$ the centres differ by a half-turn, which forces $e\ge\delta$ on the strict core times and hence $m\delta\le y$.
+The second image is then too short to contain a good band.
+The final integer tests use the speeds $b-ma/2+2ia$ for $|i|\le\lfloor m/4\rfloor$ when $m$ is even.
+For odd $m\ge3$ the two tests are $b-(m/2\pm s)a$, with $s=3/2$ for $m=3,5$ and $s=7/2$ otherwise.
+The interval comparisons in the formal proof show that either a test already realizes $y$ or these centre bounds are incompatible.
+When $m=1$ an endpoint of the feasible interval supplies a tight unit-rate row directly.
+
+\paragraph{Why the next fraction can fail.}
+For $n\ge1$ set
+\[
+ Q=360n+1,\quad B=120n+2,\qquad
+ C_n=\{3\}\cup\{2,6,10,\ldots,B\},\qquad y=\frac{Q+1}{4Q}.
+\]
+The first example gives $181/722$.
+On $0\le t\le1/2$, the change $x=Q(1-4t)$ takes the weak core times exactly to
+$I=[1/3,(Q-1)/B]$.
+Indeed $2,3$ first give $y/2\le t\le(1-y)/3$, and each successive $c=6,10,\ldots,B$ lowers the upper endpoint in $x$ to $(Q-1)/c$.
+
+Adjoin $N,N+2,3N+Q+2$ for large multiples $N$ of $Q$.
+With $t_*=(Q-1)/(4Q)$ and $u=\{Nt\}$ the first two require $h=t_*-t\ge0$ and $y\le u\le y+2h$.
+The last residue is
+\[
+                         y+3(u-y)-(Q+2)h\pmod1.
+\]
+For $h>0$ this lies strictly between $-y$ and $y$ by the bounds on $I$.
+At $h=0$ the required $u=y$ is impossible.
+Yet $t=t_*+y/N$ gives convergence to $y$.
+Thus $y\in D S_3(C_n)$.
+
+For the exclusion of two speeds $v<w$ put $\epsilon=1/Q$ and $a=v/Q$.
+Every positive-length intersection with $I$ of a window
+\[
+ \left[\frac{k+\epsilon}{a},\frac{k+2-\epsilon}{a}\right],
+                  \qquad k\equiv v-3\pmod4,
+\]
+must lie in a single closed bad band of $w$.
+For a full window with centre $\mu$ this gives, with $h=w-v$,
+\[
+ \dist\big(h(1-\mu/Q),2+4\Z\big)\le 2\epsilon-(1-\epsilon)h/v .
+\]
+Comparing separated windows rules out a full window ending beyond $1$.
+At an opposite pair of contacts the sum of the speeds is $2Qb$ for some integer $b>0$ and $bx\equiv bQ\bmod 2$.
+The remaining truncated windows either give $b\le2$, leaving $x=1,2$, or leave one interval $[(kQ+1)/v,(Q-1)/B]$ with $k=1,2$.
+In the first case $x=1$ has insufficient denominator, and $x=2$ forces $2v=3Q+1$, for which the band is too short.
+In the last interval the left endpoint requires $2v\mid(3v-kQ-1)b$, and the right requires $B\mid b$.
+The length bound $2(Q+1)/w$ excludes both endpoint possibilities.
+This is the divisibility step of the formal proof.
+We obtain $y\notin S_2(C_n)$, and adjoining large multiples transfers the exception to every positive derivative depth.
+
+\subsection{Three additions and an eighth of a lap}
+
+The lower assertion follows already from \eqref{eq:cs-support}.
+For the other direction, four moving phases with absolute rates $1,1,2,2$ suffice.
+One needs a core that realizes the limit and also prevents every triple of ordinary speeds from attaining it.
+We describe the construction, including the order in which its parameters are chosen.
+
+For $n\ge100000$ put
+\[
+ J=10^6n,\quad M=2(48n-1)J,\quad L=(8J+2)M,\quad
+ T=\frac{(8J+2)(36n-1)J+J+1/2}{L+1}.
+\]
+Write $\delta=3/8-T$ and $Y=1/2-T$.
+For integers $a,b$ put $R(a,b)=\{2,6\}\cup\{|4i+1|:-a\le i\le b\}$.
+Start with
+\[
+ C_0=2R(6n,5n)\ \cup\ 2M R(J,J)\ \cup\ \{3M,M-2,M+6,7\}.
+\]
+The four additional phases in a free variable $u$ are
+\begin{equation}\label{eq:cs-four}
+             u,\quad u+4Mt,\quad 2u-3Mt,\quad 2u-(3M-2)t .
+\end{equation}
+The difference of the last two phases is exactly $2t$.
+
+Add to $C_0$ a fast speed $Q=L+5+2(L+1)a$, and set
+\[
+ \eta=\frac{1/8+5\delta}{Q+1},\qquad
+ \tau=T+\eta,\qquad y=Y-\eta.
+\]
+Then $Q\tau\equiv y\bmod 1$ and $1/8<y<1/8+1/(8(48n-1))$.
+The progression tests in $R$ localize the joint weak solutions of the core and \eqref{eq:cs-four} to $t\equiv\pm\tau$.
+At $\tau$ the last two phases can be put at $y,-y$ respectively and the first two clear $y$.
+The choice $u=0$ fails at both times.
+Thus any further core speeds clearing $y$ at $\tau$ preserve this construction.
+Put $u=Nt$ and let $N$ run through large multiples of the denominator of $\tau$.
+All four actual speeds are fresh and distinct.
+Equality fails, but by moving $t$ by $O(1/N)$ one can put $Nt$ at the required phase.
+The optima converge from below to $y$.
+
+\paragraph{Excluding a competing triple.}
+The following steps explain the role of the further core speeds.
+Apply finite separation at $Y$ with $C_0$ fixed.
+In a putative sequence of triples attaining $y$ as $Q$ grows, the extra core coordinates have successively separated orders of growth.
+No fixed nonzero integer relation involving only them and the time coordinate can persist.
+Projecting the resulting spaces therefore leaves these coordinates free.
+The obstruction on a fibre either fixes some of the three added rows or involves those three and one of the extra core rows.
+For the latter case the proof takes a finite family of four-coordinate spaces \emph{before} the extra speeds are chosen.
+On each moving line the phases have the form $b_i t+p_i u$ up to signs.
+The strict core times $t_0=3/8+1/(8M)$ and $9t_0$ reduce the rates to $p_i\in\{1,2\}$ with at least one unit rate.
+Fix an integer $F$ bounding the stationary speeds, $C_0$ and all $|p_l b_i-p_i b_l|$ in these spaces.
+
+Take $W=2(L+1)F!$.
+For $1\le i\le W$ put $u_i=i$ if $\|iT\|>0.126$ and this distance avoids both $[0.245,0.255]$ and $[0.370,0.380]$.
+Otherwise put $u_i=4$.
+The remaining core speeds are $u_i+Wq^i$ and we take $a=Wq^{W+1}$, with $q$ sufficiently large.
+Every one of these extra rows clears $y$ at $\tau$.
+If a competing time lies within $100\eta$ of $S$ with $WS\in\Z$, these rows force $S\equiv\pm T$.
+Indeed each allowed residue gives $\|iS\|>1/8$.
+Testing four multiples gives $\|iS\|\le1/32\Rightarrow\|iT\|\le0.032$.
+Iterating implies that every period of $S$ is a period of $T$.
+Writing $S=k/m$ in lowest terms and choosing $ck\equiv1\bmod m$, test $c,2c,\ldots,\lfloor m/32\rfloor c$ to obtain $m\|cT\|<2$.
+This leaves only the two signs.
+
+A stationary row or two facing endpoints of moving rows at a competing time give an inequality
+\[
+ -H\eta\le Kt-HY-z\le0,\qquad
+ 0<|K|\le F,\quad 1\le H\le4,\quad K,H,z\in\Z.
+\]
+For a pair one takes $K=p_l b_i-p_i b_l$ up to sign and $H=p_i+p_l$.
+This locates $t$ within $100\eta$ of the grid above.
+After reflection the edge of the core and the fast row force $t\ge T+\eta$.
+Repeating the contact test there gives $K=-H$, $H$ even and $t=T+\eta$.
+In particular a single stationary row, for which $H=1$, cannot suffice.
+The two contacts have equal rates and signed speeds differing by two.
+
+A unit-rate contact pair excludes any double rate by the remaining arc lengths.
+For a double-rate pair, every unit must have distance in $(0.2498,0.2502)$ and every double distance below $0.1259$.
+The chosen extra row violates those restrictions.
+If it is the fast row, its phase excludes a unit rate and the two strict core times half a turn apart exclude a double rate.
+Finally, for four unit rates the ordered gaps at $t_0$ differ from $1/4$ by multiples of $1/(4M)$.
+The contact pair gives deviation $-1/(4M)$.
+The largest positive deviation $b$ therefore satisfies $1/(4M)\le b\le2\delta$.
+Choose $l\equiv1\bmod8$ with $2\delta<lb\le20\delta$ and $l\le8M(11\delta/10)$.
+The core is still strict at $lt_0$.
+The quarter-turn parts are unchanged and the deviations multiply by $l$, so the largest gap exceeds $2Y$.
+Its midpoint escapes the putative cover.
+This finishes the exclusion in the formal proof.
+The core is now fixed while $N$ in \eqref{eq:cs-four} varies.
+As in the two-addition example the single value so obtained works at every positive derivative depth.

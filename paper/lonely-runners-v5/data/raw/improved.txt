@@ -1,0 +1,9 @@
+scales 520 windows 61 boundaries 24344 jumps 10064
+windows 61 late pieces 535 ordinary jumps 341
+analytic reciprocal 87.96615625348922
+d 8797/100
+terms 954150 retained 1966 reciprocal 87.96615625348922 H 72621910
+checks 137204 last gap at h 370527 n threshold 32595273
+scales 1236 windows 81 boundaries 38401 jumps 17015
+full checks 14418 last gap at h 30731 n threshold 2703429
+PASS

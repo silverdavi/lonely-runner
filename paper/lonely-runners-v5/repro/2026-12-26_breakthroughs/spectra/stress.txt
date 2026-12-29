@@ -1,0 +1,12 @@
+Finite averaging bounds and 99996 sample step sizes pass
+n=100000, D=1535999680003839999200000000002, core and amplified grid pass
+n=100001, D=1536045760458241580000376000002, core and amplified grid pass
+n=100003, D=1536137924131881413603432000002, core and amplified grid pass
+n=200000, D=12287998720015359998400000000002, core and amplified grid pass
+n=1000000, D=1535999968000383999992000000000002, core and amplified grid pass
+n=100000000000000, D=1535999999999999680003839999999999999200000000000000000002, core and amplified grid pass
+rates=(1, 1, 1, 1), surviving labelled contacts on the 128-grid=24
+rates=(1, 1, 1, 2), surviving labelled contacts on the 128-grid=0
+rates=(1, 1, 2, 2), surviving labelled contacts on the 128-grid=12
+rates=(1, 2, 2, 2), surviving labelled contacts on the 128-grid=0
+PASS

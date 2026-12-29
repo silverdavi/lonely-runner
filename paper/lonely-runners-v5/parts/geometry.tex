@@ -1,0 +1,434 @@
+\section{When does a strong zonotope fit?}\label{sec:geometry}
+
+Blanco, Criado and Santos drew twelve pairs of opposite lattice points in the plane to illustrate a difficulty with deleting a generator of a zonotope or taking a diagonal \cite[Figure~3 and Corollary~4.11]{bcs}.
+One could still hope to fit a smaller list of generators inside by choosing them afresh.
+This is the freedom allowed in their Question~1.17.
+Davis showed that even this freedom does not suffice in dimension~$36$ \cite{geoDavis}.
+An earlier example of ours has dimension~$12$ \cite[Section~9]{silverfour}.
+We return to the twelve pairs.
+They give an example in dimension~$10$ for which we can say exactly how far the outer body must expand before the inner one fits.
+
+For a spanning list $U=(u_1,\ldots,u_n)$ of integral vectors in $\R^d$, write
+\[
+ Z(U)=\sum_i[0,u_i],\qquad K(U)=\sum_i[-u_i,u_i].
+\]
+A translate of $Z(W)$ fits in $\rho Z(U)$ precisely when $K(W)\subseteq\rho K(U)$.
+Indeed, taking differences gives necessity, and matching centres gives sufficiency.
+We call $U$ \emph{cosimple} if it has a dependence with nonzero coefficients of pairwise distinct absolute values.
+A \emph{strong} list has $d+1$ columns and nonzero maximal minors of pairwise distinct absolute values.
+These minors, with alternating signs, give the dependence, hence the speeds in the zonotope formulation of the shifted problem \cite{geoHM,bcs}.
+
+Take for the columns of $P$ a basis of the integral kernel of $U$.
+Its rows $p_i$ form a Gale diagram of rank $n-d$.
+Cosimplicity says exactly that the rows are nonzero and distinct up to sign, since otherwise one of the forbidden equalities holds on the whole kernel, and a finite union of proper hyperplanes cannot cover it.
+Consider the $n^2$ labelled vectors
+\begin{equation}\label{eq:geo-label}
+ p_i,\qquad p_i+p_j,\qquad p_i-p_j\qquad (i<j\text{ for pairs}).
+\end{equation}
+A direction occurring just once is called a \emph{singleton}.
+This is the lonely vector test of Malikiosis, Santos and Schymura \cite[Definition~1.2]{geoMSS} in the form of \cite[Theorem~4.5]{bcs}.
+
+For example, a singleton $p_i-p_j$ permits replacing $u_i,u_j$ by $u_i+u_j$.
+The new dependences are the old ones with coefficients $a_i=a_j$, recorded only once.
+The kernel loses one dimension, so the rank of the columns is unchanged.
+Any further forced zero or equality up to sign would give a second label in the chosen direction.
+Thus the shorter list is cosimple.
+The other pair sign gives subtraction, and a singleton $p_i$ gives deletion.
+All three operations decrease $K(U)$ by inclusion.
+At length $d+1$ the cofactor formula makes a spanning cosimple list strong.
+
+\subsection{Twelve points and one extra segment}
+
+Take one representative $p_i=(x_i,y_i)$ per pair in \cite[Figure~3, left]{bcs}, using coordinates in the triangular lattice.
+\begin{equation}\label{eq:geo-ten}
+ P^{\mathsf T}=
+ \left(\begin{array}{*{12}{r}}
+ 0& 1& 1&1&1& 2& 2& 2&2&2& 3& 3\\
+ 2&-3&-2&1&2&-3&-2&-1&0&1&-2&-1
+ \end{array}\right).
+\end{equation}
+Let $u_i$ be the image of the $i$th coordinate vector in $\Z^{12}/P\Z^2$.
+Rows two and three have determinant one, so this quotient is a lattice of rank ten.
+\input{figures/gale}
+
+\begin{theorem}\label{thm:geo-ten}
+For this $U$ the least positive $\rho$ for which $\rho Z(U)$ contains a translate of a strong zonotope is $4/3$.
+In fact, for $0<\rho<4/3$ any spanning cosimple list of nonzero lattice vectors whose zonotope fits agrees with $U$ up to signs and permutation.
+\end{theorem}
+
+\begin{proof}
+Set $w=-\sum_{i=6}^{12}u_i$.
+The first coordinates in Figure~\ref{fig:geo-ten} give
+\[
+ 3w=u_2+u_3+u_4+u_5-u_6-u_7-u_8-u_9-u_{10}.
+\]
+Thus $w$ is integral, yet its segment costs only one third of the original body.
+Take
+\[
+ W=(u_1+u_2,u_3,u_4,u_5,u_6-u_7,u_8,u_9,u_{10},u_{11},u_{12},w).
+\]
+The first ten segments fit in $K(U)$, giving $K(W)\subseteq(4/3)K(U)$.
+Lifting a dependence to $U$ gives coefficients $a_i=sx_i+ty_i$ with $a_1=a_2$, hence $s=5t$.
+The last coefficient of the dependence on $W$ is $-(a_6+a_7)/2$.
+Taking $t=-2$ gives the unique relation up to scale,
+\[
+ (-4,-6,-12,-14,1,-3,-5,-7,-11,-13,15).
+\]
+This proves strength and works in any integral realization of the diagram.
+
+For the converse let $V$ fit at a smaller scale and put $b_V(f)=\sum_{v\in V}|f(v)|$.
+Every nonzero integral form has $b_V(f)\ge3$.
+Indeed, one nonzero evaluation would force a zero coefficient in every dependence, and two evaluations of magnitude one would force equal absolute coefficients.
+Use the lattice coordinates of the certificate \texttt{Ten.U}, in which each coordinate form has $b_U=3$.
+The change of basis is unimodular since columns $1,4,5,\ldots,12$ have determinant one.
+Each coordinate width on $V$ must therefore be three as well.
+As $|m|\equiv m\pmod 2$, the two sums of generators agree modulo two.
+For every integral $f$ with $0<b_U(f)\le6$ this gives
+\[
+ b_V(f)\equiv b_U(f)\pmod 2,\qquad
+ b_V(f)<\tfrac43 b_U(f)\le b_U(f)+2,
+ \qquad\text{so}\quad b_V(f)\le b_U(f).
+\]
+
+The finite certificate in \texttt{SharpTen.lean} uses $71$ such forms with positive weights to give a cost $F(v)=\sum_f c_f|f(v)|$ satisfying
+\[
+ F(\pm u_i)=2776,\qquad
+ F(v)\ge4200 \quad(v\in\Z^{10}\setminus\{0,\pm u_1,\ldots,\pm u_{12}\}).
+\]
+Here is how the second inequality is certified on the whole lattice.
+For $62$ integral forms $q$, including the coordinates, the certificate writes $2100q$ as a combination of the $f$ with coefficients bounded in magnitude by $c_f$.
+Thus $F(v)<4200$ forces every $q(v)$ into $\{-1,0,1\}$.
+It remains to check at most $3^{10}$ vectors, discarding partial assignments as soon as a further inequality fails.
+
+Summing over $V$ gives a budget of $12\cdot2776$.
+At length twelve equality holds, so all $71$ widths agree.
+The matrix $(|f(u_i)|)_{f,i}$ has a left inverse over $\Q$ (the certificate gives six times one), hence each multiplicity is one.
+Longer lists exceed the budget.
+At length eleven the list is strong and therefore has no parallel pair.
+Since $2\cdot4200>3\cdot2776$, it shares at least ten columns with $U$ up to sign.
+
+Remove ten shared columns, leaving $u_i,u_j$ on one side and $v$ on the other.
+For each of the $66$ pairs the certificate gives forms $f,g$ of outer width three taking values $(1,0)$ and $(0,1)$ on this pair.
+Equality of their widths forces $|f(v)|=|g(v)|=1$.
+For each coordinate form $e$, the certificate checks that
+$e-e(u_i)f-e(u_j)g$ has outer width at most six.
+It vanishes on both missing columns, so the width inequality forces it to vanish on $v$.
+Consequently $v=f(v)u_i+g(v)u_j$.
+This is precisely a signed grouping, which cannot give a strong list since every direction in \eqref{eq:geo-label} for this diagram occurs at least twice.
+Indeed, the second label forces a zero or a repeated absolute coefficient after grouping.
+A spanning cosimple list has at least eleven columns, completing the proof.
+\end{proof}
+
+The Lean proof adapts the width and cofactor arguments of Davis and OpenAI Codex \cite{geoDavisLean} and our dimension-twelve proof \cite{silverfour}.
+It checks the cost inequalities and the exclusions of the signed groupings in the kernel of Lean~4.
+
+
+\subsection{How small can the example be?}
+
+Take $n=d+2$ and set $D=\max_{i,j}|\det(p_i,p_j)|$.
+Changing the integral basis of the kernel leaves $D$ unchanged.
+
+\begin{theorem}\label{thm:geo-bounded}
+Among cosimple lists of length $d+2$ with $D\le19$, the least dimension in which unit containment can fail is ten.
+Among those with $d\le10$ and $D\le12$, the least uniform dilation is $4/3$.
+In the latter range every failure at unit scale has diagram \eqref{eq:geo-ten} up to signs, permutation and change of lattice basis.
+\end{theorem}
+
+\begin{proof}
+Choose rows $u,v$ with $\det(u,v)=D$ and map $p$ to $(\det(p,v),\det(u,p))$.
+Now $(D,0)$ and $(0,D)$ are compulsory, all points lie in $[-D,D]^2$, and all pair determinants are bounded in magnitude by $D^2$.
+The image lattice has index $D$, so it has a basis $(a,0),(b,c)$ with $ac=D$, $a,c>0$ and $0\le b<a$.
+
+On each such grid we exclude sets of rows by induction.
+A set containing an incompatible pair, or exceeding the cardinality bound, is excluded at once.
+In the twelve-row problem we may also set aside a full copy of \eqref{eq:geo-ten}.
+Otherwise choose a label already present.
+A completion without singletons must include the support of a second label in its direction.
+If each possible addition contains a previously excluded set, the current set is excluded too.
+The Lean certificates check these implications back to the two compulsory rows on all $297$ grids.
+For at most eleven rows and $D\le19$ there is no exception.
+For at most twelve rows and $D\le12$ the two exceptional grid presentations both give \eqref{eq:geo-ten}, with $D=8$.
+The construction of $W$ works for every embedding of this diagram, and Theorem~\ref{thm:geo-ten} gives sharpness in the quotient lattice.
+\end{proof}
+
+The proof of Theorem~\ref{thm:geo-bounded}, including both minima, is formalized in Lean~4.
+An independent integer enumeration extends the eleven-row conclusion to $D\le59$.
+Thus the first minimum also holds with $59$ in place of $19$.
+The distinction between a diagram and a lattice realization matters for the converse, since passing to a larger ambient lattice makes more inner generators available.
+
+\subsection{A short dependence or few missing pairs}
+
+There are two ways to let $D$ grow without limit.
+One controls the height of a strip containing the rows.
+The other asks how many lattice points are missing from their convex hull.
+In the same planar setting put
+\[
+ H=\min_{0\ne y\in\ker U\cap\Z^n}\max_i |y_i|,
+ \qquad
+ C=\operatorname{conv}\{\pm p_i\},
+ \qquad h=\frac{\#(C\cap\Z^2)-1}2-n .
+\]
+Thus $h$ counts missing antipodal pairs, including pairs on the boundary.
+
+\begin{theorem}\label{thm:geo-infinite}
+For cosimple lists with $n=d+2$, dilation $4/3$ suffices in every dimension if any one of the following holds.
+\begin{enumerate}
+\item $H\le4$.
+\item Some nonzero integral dependence has at most two distinct positive absolute values.
+\item $h\le18$ or $511h<n$.
+\end{enumerate}
+Under the third hypothesis, or if $H\le3$, unit scale suffices through dimension nine.
+In each of these two classes the first dimension of failure is ten and the uniform factor $4/3$ is sharp.
+Unit scale also suffices for $H\le2$ through dimension ten and for $H\le4$ through dimension eight.
+In dimension nine a dependence of height four suffices for unit scale if one of $1,2,3,4$ is absent among its absolute values.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+The extra segment in Theorem~\ref{thm:geo-ten} has a useful general form.
+Given an integral form $q$ on the plane, take $r_i\in\{-1,0,1\}$ congruent to $q(p_i)$ modulo three.
+Append the column
+\[
+ w=\frac13\sum_i r_i u_i
+   =-\sum_i\frac{q(p_i)-r_i}{3}u_i .
+\]
+The first expression bounds the cost, and the second proves integrality.
+The enlarged list has rational Gale rows $(p_i,r_i)$ and $(0,0,-3)$.
+We need two successive singleton operations.
+
+For instance, any singleton among just the labels in \eqref{eq:geo-label} divisible by three in both coordinates suffices.
+Choose $q$ nonzero modulo three on the primitive vector in this direction.
+On that line the lifted labels with last coordinate zero are precisely the divisible labels, since the last coordinate of an original label has magnitude at most two.
+No label involving the new row has last coordinate zero.
+After projection along the singleton, the positive absolute heights are one and a single three.
+Shear the high point to $(0,3)$ and reflect so that the largest absolute abscissa at height one is positive, or zero.
+Adding the largest absolute horizontal abscissa to it gives a unique largest slope (abscissa divided by height), since the high point only gives divisors two, three or four.
+An absent horizontal group contributes zero.
+The single-level case follows by the same extreme slope argument.
+
+For two positive levels take $q$ to be the height divided by its common divisor.
+If one level is divisible by three, the labels with last coordinate zero and nonzero original height come from that level and the horizontal rows.
+Their largest slope is unique.
+Otherwise sign both levels to have residue one.
+Only differences across the two levels contribute, again with a unique largest slope.
+Both choices leave the same one-high-point problem.
+
+For $H\le4$ write the rows as $(x_i,y_i)$ with $y_i\ge0$ and use the height as $q$.
+Only the extreme abscissas on each level are needed for the dilation bound.
+Indeed, include both signs and the origin.
+The slope of a chord crossing several level gaps is a weighted mean of consecutive slopes.
+Without a singleton the largest and smallest slopes must each occur on two different nonnegative gaps, since reflection gives the same label.
+In the lift, group the labels by the direction of their last two coordinates $(y,r)$ and divide each abscissa by the signed multiple of a fixed primitive representative.
+A unique extreme gives a first projection, after which the planar test applies again.
+For heights through three the consecutive slope comparisons suffice by hand.
+At height four there are twelve choices of occupied levels after removing the common divisor and allowing an empty horizontal group.
+The accompanying linear real arithmetic check with Z3 excludes all twelve systems in which the original test and every available two-step test fail.
+For unit scale the fixed-height enumeration described below works directly on the original rows in the stated dimensions.
+
+For the missing-pair assertion, the following criterion explains the role of lattice points.
+Write $A$ for the signed rows of residue zero modulo three under $q$, and $B$ for the representatives of residue one.
+Choose a generic linear form $f$, let $a$ maximize $f$ on $A$ and let $b_*$ maximize $|f|$ on $B$, reversing $q$ if necessary so $f(b_*)>0$.
+Assume both sets are nonempty and write $M=f(a)$, $N=f(b_*)$ with $2M>N$.
+Set $X=a+b_*$.
+Then $(X,1)$ is a singleton by maximality of its $f$-value divided by last coordinate.
+The projection $(p,r)\mapsto p-rX$ leaves the rows of $A$ except $\pm a$, one per pair, together with $B-X$ and $3X$.
+If $4X-b$ is primitive for any $b\in B$, group $3X$ with $b-X$ along their difference.
+Indeed, a parallel label on the remaining rows would be $p-jX=k(4X-b)$ for an integer $k\ne0$ and $j=0,1,2$ after orientation.
+The respective bounds on $|f(p)|$ are $2\max(M,N)$, $M+N$ and $2N$.
+All three contradict $f(4X-b)\ge4M+3N$ and $2M>N$.
+
+Choose the shortest height $y$, and let $[-R,R]$ be the central horizontal section of $C$.
+A supporting form $x-\sigma y$ there has absolute value at most $R$ on $C$.
+Rounding $\sigma$ to an integer gives $R\ge H/2$.
+The criterion forces holes whenever a potential $b=(x,j)$ of residue one satisfies
+$\gcd(4X_1-x,4X_2-j)=1$.
+The accompanying counting argument uses the section length $2R(1-|j|/H)$ as a lower bound and counts coprime abscissas by inclusion and exclusion.
+For $h\le18$ it reduces the remaining range to $4\le H<128$, $R<128$.
+Of the possible pairs $a,b_*$, $619$ reach the finite search, which requires partners for every selected label in the original, divisible and projected diagrams.
+None survive.
+Summing the coprime counts on odd levels $j$ of one fixed nonzero residue modulo three gives the further sufficient condition $h<RH/128$.
+By Pick's theorem $n+h\le\operatorname{area}(C)\le4RH$, so $511h<n$ suffices.
+
+Finally, $2D\le\operatorname{area}(C)$ by the diamond on two extremal rows.
+Pick's theorem gives $D\le n+h-1$, hence $D\le28$ in the missing-pair case with $d\le9$.
+The extended enumeration applies.
+The diagram \eqref{eq:geo-ten} has $H\le3$ and just three missing pairs, represented by $(1,0),(0,1),(1,-1)$.
+It proves both sharpness assertions.
+\end{proof}
+
+
+\subsection{Lifting from four dimensions}
+
+For arbitrary $n$ let $\Lambda=U\Z^n$ and denote the successive minima of $K(U)$ with respect to $\Lambda$ by $\lambda_i$.
+Write $w_0=\min_{0\ne f\in\Lambda^*} b_U(f)$, where $\Lambda^*$ denotes the integral dual.
+In dimensions through four, unit scale always suffices by the singleton reductions in \cite[Part~II]{silverchains}.
+We can lift these reductions even when the quotient loses several dimensions.
+
+\begin{proposition}\label{prop:geo-lift}
+For $d\ge5$ a spanning cosimple list of arbitrary length admits a strong list at both dilations
+\[
+ 1+3\sum_{j=1}^{d-4}\lambda_j,\qquad
+ \frac{3}{w_0}+4\sum_{j=1}^{d-1}\lambda_j .
+\]
+\end{proposition}
+
+\begin{proof}
+Choose independent $b_j\in\Lambda\cap\lambda_j K(U)$ for $1\le j\le t$ and project modulo their span.
+Suppose columns $w_i$ in $\Lambda$ project to a strong list, with $\sum_i a_i w_i=\sum_j c_j b_j$ lifting its dependence.
+Choose $m$ maximizing $|a_m|$.
+Changing $w_m$ by $\pm2b_1$ makes the first coefficient on the right have magnitude $|c_1|+2|a_m|$.
+Append the columns
+\[
+ b_1+2\epsilon_1 b_2,\ \ldots,\ b_{t-1}+2\epsilon_{t-1}b_t,\ b_t .
+\]
+Choose signs successively to make the new coefficients satisfy $|c'_{j+1}|=|c_{j+1}|+2|c'_j|$.
+Their magnitudes strictly increase beyond the largest $|a_i|$.
+The columns span, so the resulting list is strong.
+The added cost, including the first change, is at most $3\sum_{j\le t}\lambda_j$.
+
+With $t=d-4$ the quotient remains cosimple, as its kernel contains the original kernel.
+Take the four-dimensional signed groupings and lift the same disjoint sums, at initial cost one.
+With $t=d-1$ choose a primitive $f\in\Lambda^*$ vanishing on the $b_j$, set $s=b_U(f)$ and choose $x\in K(U)/s$ with $f(x)=1$.
+For $i=1,2$, take a lattice preimage of $i$ and subtract integral multiples of the $b_j$ by rounding its difference from $ix$ in that basis.
+This lifts the strong pair $1,2$ at initial cost at most $3/s+\sum_{j\le t}\lambda_j$.
+Now $s\ge w_0$ gives the second bound.
+\end{proof}
+
+\subsection{Five dimensions reduce to seven generators}
+
+Let $S$ be the sum of the absolute maximal minors in a basis of $\Lambda$.
+Equivalently, $S$ is the volume of $Z(U)$ in fundamental cells of $\Lambda$.
+The earlier five-dimensional result \cite[Part~II]{silverchains} gives dilation $4/3$ without restriction and unit scale for $S\le511$.
+At unit scale we can now remove the volume restriction altogether from the reduction to seven generators.
+
+\begin{theorem}\label{thm:geo-five}
+In dimension five every spanning cosimple integral list with at least seven columns reduces to seven by deletions and signed groupings, preserving rank and cosimplicity.
+Consequently the general unit containment question in dimension five is equivalent to its seven-column case.
+Unit containment holds for every number of generators when $S\le2047$.
+
+For seven columns it also holds if some nonzero integral dependence $y$ satisfies $\sum_i|y_i|\le63$.
+Independently of this bound, it suffices that the positive absolute values in a nonzero integral dependence take at most two distinct values, or three values $a<b<c$ satisfying at least one of
+\[
+ a+c=2b,\qquad a+b=c,\qquad 2a=b,\qquad 2a=c,\qquad 2b=c .
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the reduction]
+Write $k=n-5$.
+For $k\ge6$, the $k^2$ directions from a basis of Gale rows cannot all have partners.
+Each further row, by itself or paired with one basis vector, can meet at most three of these directions.
+In basis coordinates a row supported on three entries needs one cancellation, and larger support gives no match.
+With two entries it can meet both axes only if both entries have magnitude one, in which case it meets at most one diagonal.
+With one entry it can only meet its own axis.
+The five extra rows can therefore cover at most $15+2\binom52=35$ directions.
+
+For $3\le k\le5$ suppose there is no singleton.
+Some hyperplane spanned by its rows contains at least $k$ of them, since a partner for a unary label gives a dependent pair or triple.
+Orient the remaining rows to positive heights above it.
+Every singleton within the hyperplane needs an outside difference at equal heights.
+If the positive level sizes are $m_i$, this gives at most $\sum_i\binom{m_i}2$ such partners.
+
+One positive level is impossible by the extreme slope argument with a generic transverse linear form.
+For two levels $1,1+r$ write $A$ for the symmetric hull of the horizontal rows and $B,C$ for the transverse hulls at the two positive levels.
+The largest slopes across the two gaps must agree for every generic transverse form.
+Equality of support functions gives
+\begin{equation}\label{eq:geo-slice}
+ r(A+B)=C+(-B).
+\end{equation}
+In particular the right side is full dimensional.
+If one of $B,C$ is centrally symmetric up to translation, so is the other, by subtracting the support identities at opposite arguments.
+
+We use the two-singleton result for rank $s\ge2$ and $s+4$ rows from \cite[Part~II]{silverchains}, together with its small planar checks.
+For four or five planar rows there are also at least two singletons.
+For four rows and any designated pair there is one outside the two labels on that pair.
+These checks enumerate the cyclic orders of parallel classes, impose partner equations on the pair determinants and test the remaining cones against the Pl\"ucker relations.
+The same lower bounds pass to higher rank at fixed length by a generic rational projection preserving all distinct label directions.
+
+For $k=5$, five or six horizontal rows give at least $13$ or $8$ horizontal singletons by the basis count, against at most six available differences.
+Seven or eight horizontal rows give at least two against at most one.
+For $k=4$, four horizontal rows require at least six differences, forcing a $1+4$ split.
+Equation~\eqref{eq:geo-slice} would then make a three-dimensional symmetric polytope with at most four vertices.
+Five horizontal rows force two levels with only four points between them, so $C+(-B)$ has dimension at most two.
+Six or seven horizontal rows again require two differences with at most one available.
+
+For $k=3$ take any spanned plane containing at least three rows.
+At most four are possible by the same count.
+With four, the positive levels must split $2+2$, since a point and a triangle cannot satisfy \eqref{eq:geo-slice}.
+Here $B,C$ are independent segments, and \eqref{eq:geo-slice} makes $A$ a parallelogram with the same edge directions.
+Writing its vertices as $\pm u,\pm v$, the two available directions are $u+v$ and $u-v$, contrary to the designated-pair check.
+
+A spanning planar triple has at least three singletons, with equality only when the rows can be signed to sum to zero.
+This follows by testing the nine labels on $(1,0),(0,1),(a,b)$ for $a,b>0$.
+A parallel pair instead gives four singleton directions against the third row.
+For three horizontal rows, a $2+3$ split forces both transverse hulls to be segments by symmetry, giving only two directions.
+A $1+4$ split forces a parallelogram with vertices $\pm u,\pm v$ in the horizontal plane.
+The available directions are then $u,v,u+v,u-v$.
+Sign and order the vertices so the third row is $w=\alpha u+\beta v$ with $\alpha\ge0$, $\beta>0$, $\alpha+\beta\le1$.
+Then $u+w$ is a singleton of the triple in none of those directions.
+
+This leaves the split $3+1+1$.
+All three differences must cover the three singleton directions of a signed zero-sum triple, none parallel to a row of that triple.
+Thus no parallel pair exists, and every row belongs to such a triple by the unary partner condition.
+Two different triples cannot share two rows by the four-row exclusion.
+If they share one, the two other members of the second triple give an equal-height difference parallel to that shared row, also impossible.
+The triples would partition eight rows, a contradiction.
+
+We may thus reduce repeatedly to seven.
+The centred bodies shrink, while the generated lattice becomes a full-rank sublattice, so $S$ cannot increase.
+Six columns are already strong.
+\end{proof}
+
+\paragraph{The planar calculations.}
+For the seven remaining columns write $p_i=(x_i,y_i)$ and sign and sort the rows so the heights $y_i$ are nonnegative and increasing weakly.
+At a fixed height sort by abscissa.
+A label of \eqref{eq:geo-label} has coordinates $(v_i x,H_i)$ for a signed coordinate row $v_i$.
+Two nonhorizontal labels agree in direction precisely when
+\begin{equation}\label{eq:geo-pencil}
+ (H_jv_i-H_iv_j)x=0 .
+\end{equation}
+There are $49$ labels.
+One horizontal label alone settles the question.
+Otherwise each unpaired nonhorizontal slope needs a partner.
+At fixed heights this is a finite branching problem on open polyhedral cones, with the successive abscissa gaps within each level strictly positive.
+Each new independent tie cuts the dimension.
+After factoring out the free directions, intersecting a closed cone with an equation retains the rays on the equation and cuts the two-dimensional faces whose rays have opposite signs.
+A section is kept only if all required strict inequalities can still hold simultaneously.
+This checks all real transverse coordinates without bounding their denominators.
+
+For total height at most $63$, divide the heights by their common divisor.
+The fixed-height search on $\Profiles$ profiles visits $\States$ states with $\Leaves$ terminal leaves and finds no solution without a singleton.
+An independent enumeration writes the heights in successive gaps with costs $7,6,\ldots,1$ and recovers the same profiles.
+To see the volume consequence, recall from \cite[Part~II]{silverchains} that
+\[
+ S=\sum_{i<j}|\det(p_i,p_j)|,\qquad
+ \min_{0\ne z\in\Z^2}\sum_i|\langle p_i,z\rangle|\le\sqrt{2S}.
+\]
+Indeed the centred zonotope on the planar rows has area $4S$ by complementary minors.
+Its polar has area at least $2/S$ by Mahler's planar inequality \cite{geoMahler}, and Minkowski's theorem applies after dilation by $\sqrt{2S}$.
+Now $2\cdot2047<64^2$, so integrality gives the claimed height bound.
+
+For the unrestricted height ratios in Theorem~\ref{thm:geo-five}, the positive levels, up to scaling, run through the following six families with rational $r>0$.
+\[
+ \begin{array}{lll}
+ (1,1+r), & (1,1+r,1+2r), & (1,1+r,2+r),\\
+ (1,1+r,2+2r), & (1,2,2+r), & (1+r,1+2r,2+2r).
+ \end{array}
+\]
+Shear to put one positive-level abscissa at zero.
+The equations \eqref{eq:geo-pencil} now form a pencil of matrices with six columns.
+Over $\Q(r)$ append a partner equation for a label with no implied partner.
+At an actual parameter some child still contains the solution, even if the rank drops there.
+Every terminal system has generic rank six or forces a forbidden horizontal equality.
+A solution can therefore occur only at a root of a nonzero maximal minor of that system.
+Enumerating positive rational roots and clearing denominators gives $46\,647$ distinct exceptional profiles.
+The fixed-height calculation excludes all of them.
+The one-level case follows directly by the largest slope argument.
+This completes the computer-assisted part of Theorem~\ref{thm:geo-five}.
+
+The seven-column question remains open.
+In cyclic order around the projective line the multiplicities of parallel rows in a diagram without a singleton must, up to reversal and rotation, be
+\[
+ 1111111,\qquad 211111,\qquad 21211,\qquad 22111 .
+\]
+These are the four cases left by the determinant-cone calculation.
+Even finding a diagram without a singleton would still leave the possibility of a different inner list, as the extra segment in Theorem~\ref{thm:geo-ten} illustrates.
+

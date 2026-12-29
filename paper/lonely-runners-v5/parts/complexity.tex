@@ -1,0 +1,346 @@
+\section{The first speed that spoils a cover test}\label{sec:cs-complexity}
+
+Write the speeds $v_1,\ldots,v_m$ of a shifted cover in any order.
+Keep the radius $1/N$ fixed as we put the speeds back one at a time.
+The empty list leaves the whole circle free.
+The last list can cover it.
+Which speed first makes a cover possible?
+
+This question arises in the reduction of \cite[Theorem 8.1]{silverfour}.
+For a list $P$ of positive integers, write $C_N(P)$ for the bit
+\[
+  \forall s\in\T^{|P|}\quad\exists t\in\T\quad
+   \|v_i t+s_i\|\mathrel{\triangleright}1/N\qquad(1\le i\le |P|),
+\]
+where $\triangleright$ stands throughout for one of $\ge$ and $>$.
+Call the complementary test on a single row a \emph{hit}.
+Thus the hitting intervals are open for $\ge$ and closed for $>$.
+Our decision problem takes $k=N-1$ speeds in binary.
+The shorter lists in the proof still use the denominator $N$.
+
+Bonfioli studied congruence exclusions for decisions about loneliness \cite{csdecide}, the covering radius with a variable threshold \cite{csradius}, and the prescribed-start problem at $1/(k+1)$ \cite{bonfioli}.
+At this last threshold the prescribed rational starts give an $\mathrm{NP}$-complete problem, and allowing both prescribed and free starts gives a $\Pi_2^P$-complete problem \cite[Theorem 8.1]{silverfour}.
+With every start free, the earlier reduction queried several lists.
+We can arrange that their answers have the following special form.
+
+\begin{theorem}\label{thm:cs-parity}
+For each comparison, the all-starts problem belongs to $\Pi_2^P$.
+Every language in $\Pi_2^P$ reduces in deterministic polynomial time to pairs of lists of distinct speeds, all with the same $k$.
+On a negative input the two members of every pair give the same answer.
+On a positive input exactly one pair gives different answers, in the order $(1,0)$.
+In particular the parity of all the answers decides the input.
+
+If equal speeds may have independent starts, a single list suffices for a polynomial many-one reduction.
+For any fixed $\epsilon>0$ we can bound the multiplicity of each speed by
+\[
+  \exp\big((1+\epsilon)\sqrt{\log k\,\log\log k}\big).
+\]
+\end{theorem}
+
+\begin{proof}[Proof of membership]
+Cut $[0,1]$ at its endpoints and at the points
+$(j\pm 1/N-s_i)/v_i$ that lie in the interval.
+It suffices to take $-1\le j\le v_i+2$.
+The weak order of all these forms and the endpoints determines the answer at each cut and on each intervening interval.
+If some starts defeat every time, we can preserve their weak order with rational starts of polynomial bit length.
+Indeed, impose its ties as equalities in the closed unit cube, require a common slack $u\in[0,1]$ on all strict inequalities, and maximize $u$.
+The optimum is positive.
+Cramer's rule at a vertex uses only $k+1$ constraints, however many cuts there are.
+Conversely a successful time for rational starts can be chosen at a cut or halfway between two consecutive cuts.
+Both quantifiers therefore need only polynomially many bits.
+When the speeds are polynomially bounded we can sort all the cuts in polynomial time, giving membership in $\mathrm{coNP}$.
+\end{proof}
+
+\subsection{Replacing a speed by forbidden tuples}
+
+We use the finite game proved $\Pi_2^P$-complete in the supplement to \cite[Theorem 8.1]{silverfour}, \S5 of the proof of the complexity theorem.
+The input gives finite nonempty domains in unary and $c\ge1$ sets of variables, each of size two to ten.
+Sets may repeat.
+The adversary forbids one tuple on each set.
+The game $X$ is true if every such choice leaves a simultaneous assignment.
+For example, two copies of a set of two binary variables can remove at most two of the four pairs.
+Four copies can remove them all.
+
+Give a set of size $\ell$ its own variable with $\ell$ colours, called its centre.
+Join the centre to each variable of the set.
+Allow one forbidden pair per edge.
+Eliminating the centre can exclude at most one tuple, since all $\ell$ edges have to act and each must remove a different centre colour.
+Conversely we can forbid any one tuple by distributing the centre colours bijectively over the edges.
+
+Let $b$ be a speed we wish to replace.
+Give each variable, including each centre, a distinct prime $p$ exceeding its domain size $d$ and coprime to $b$.
+Write $L$ for the product of the primes.
+Replace a list $P$ by $LP$ and append rows
+\[
+ \frac{bLa}{R},\qquad
+ \begin{cases}
+ R=p,\quad 1\le a\le p-d &\text{at a variable},\\
+ R=pp',\quad a=1 &\text{on an edge}.
+ \end{cases}
+\]
+For now require $2R<N$.
+At a lift $t=(u+x)/L$ of a time $x$ for $P$, a row of phase $\theta$ hits when
+\begin{equation}\label{eq:cs-row}
+ \dist(abu+abx+R\theta,R\Z)\le R/N
+\end{equation}
+with a strict inequality for open hits.
+At most one residue of $bu$ modulo $R$ is lost.
+At least $d$ colours survive at every variable.
+The Chinese remainder theorem realizes any choice of surviving colours that satisfies the edge tests.
+
+In the other direction, fix a phase $\sigma$ for $b$.
+Whenever $bx+\sigma=n+e$ with $n\in\Z$ and $|e|\le1/N$, read the colours as $bu+n$.
+To remove the label $z\bmod R$ throughout this interval, take $\theta=a(\sigma-z)/R$.
+The distance in the original row is then at most $a|e|/R<1/N$ on that label.
+This lets us specify the surviving domains and forbid the tuples of any losing game with a single choice of starts.
+
+We can always fill a short list to $N-1$ rows without changing its bit, for large $N$.
+Take a prime $N/4<r<N/2$, multiply the list by $r^5$ and append as many of the speeds $ar^{5-i}$ as needed, in order of $i=1,\ldots,5$, $1\le a<r$.
+In lifting a time through multiplication by $r^5$, choose the base-$r$ digits of its integer translate from the least significant up.
+Each row of level $i$ excludes at most one choice for digit $i$, and earlier rows keep their values.
+Failure projects back to the old list.
+
+\subsection{Deleting a row according to the answer}
+
+\begin{lemma}\label{lem:cs-delete}
+In addition to the ordinary rows above, allow a pair of primes $p,q$ with
+\[
+  Q=pq=N/2+h,\qquad 0<h<\min(p,q),\qquad 2h(p+1)<N,
+\]
+where $N$ is even.
+For distinct $P,b$ there is a list of distinct speeds whose bit is $C_N(P)$ if $X$ is true and $C_N(P,b)$ otherwise, provided the ordinary rows satisfy $2R<N$ and the total length is at most $N-1$.
+\end{lemma}
+
+\begin{proof}
+Add two binary variables $A,B$ and a variable $Z$ with $2c$ colours.
+Take one ordinary set $AB$, $2c-1$ copies of $ABZ$ and the $c$ original sets each enlarged by $Z$.
+In addition allow a test removing up to two pairs on $AB$.
+
+If $X$ is true, a pair survives the two tests on $AB$ and some $Z$ survives the triples.
+The active original sets form a subfamily of a true game.
+Even if $X$ is false, two surviving pairs suffice.
+One of them activates at most $c-1$ triples, leaving at least $c+1$ colours of $Z$.
+One colour misses all $c$ enlarged sets.
+Conversely, if $X$ is false and the extra test removes two pairs, the ordinary pair can force a unique survivor.
+The triples then force one colour of $Z$, where we place the losing choice of tuples.
+
+Assign $p,q$ to $A,B$ and add the single exceptional row $bLh/Q$.
+All ordinary sets use private centres as before.
+The reduced denominators after division by $L$ distinguish the rows on different supports and separate them from $P$.
+For this extra row the interval in \eqref{eq:cs-row} has length $1+2h/N$.
+It can hit two labels only when
+\[
+   \|hbx+Q\theta-1/2\|\le h/N.
+\]
+In $bx\bmod 1$ these are $h$ arcs of radius $1/N$ with centres spaced $1/h$ apart.
+For failure the unary row $a=1$ at $A$ must also hit some colour, since otherwise at least three colours survive at $A$ and at least two pairs survive both pair tests.
+Writing $\phi$ for its phase gives $\|bx+p\phi\|\le p/N$.
+By $2h(p+1)<N$ this last arc meets at most one of the $h$ arcs.
+Consequently, for fixed starts, failure to lift a good $x$ is possible only if $X$ is false and $b$ hits with one fixed phase $\sigma$, the negative of that arc's centre.
+For open hits the exceptional inequality is strict as required.
+
+Conversely, use any adverse starts on $P$ if it already fails.
+If $X$ is false and $P,b$ fails, take adverse starts there and let $\sigma$ be the start on $b$.
+Set $\theta=(h\sigma-1/2)/Q$.
+On the whole hitting interval of $b$ the exceptional row removes both labels $h(bu+n)\equiv0,1\bmod Q$, since the distance in \eqref{eq:cs-row} is at most $1/2+h|e|$.
+Keep $0,h^{-1}$ at both primes.
+These labels remove the two diagonal pairs.
+The ordinary rows enforce the losing choice just described.
+Thus every lift fails.
+\end{proof}
+
+\begin{proof}[Proof of the parity assertion]
+Let $D\ge12$ bound the domain sizes, the number of variables and $c$.
+Take a sufficiently large power of two $w$ of order $D^4$.
+Sort products of primes $w<p<2w$, $2w<q<4w$ into intervals $(H,H+w/2]$ with $H$ a multiple of $w/2$.
+Choose a fullest interval and set $N=2H$.
+By the prime number theorem it contains $\gg w/\log^2 w$ products, with no shared prime by the interval width.
+The hypotheses on $h$ hold, and for any $b\le2N$ we can choose a pair avoiding its divisors.
+Use further primes between $\sqrt w$ and $w/2$ coprime to $b$ for all other variables.
+Every ordinary edge contains a centre with one of these smaller primes, so $2R<N$.
+The added rows cost $O(Dw)=o(N)$.
+
+Use the shifted cover obtained from Poliakova's substitution \cite{polia} in \cite[proof supplement, \S2]{silverfour}.
+Starting with $2,4,\ldots,2N$, each scale $a\le N/96$ coprime to six saves one row.
+The resulting ordered list has $m\le N-\lfloor N/288\rfloor$ distinct speeds at most $2N$ and admits a strict cover.
+Let $A_i$ be its prefix bits, with $A_0=1$ and $A_m=0$.
+For the first $i-1$ rows and $b=v_i$ let $B_i$ be the bit from Lemma~\ref{lem:cs-delete}.
+Pad all tests to $N-1$ rows.
+Then
+\[
+    B_i-A_i=[X](A_{i-1}-A_i),\qquad
+    \sum_{i=1}^m(B_i-A_i)=[X].
+\]
+The nonincreasing sequence $A_i$ drops just once.
+All lists are computed before any answer is known.
+The argument leaves open how to locate the drop in polynomial time for a reduction to a single list of distinct speeds.
+\end{proof}
+
+\subsection{One list when speeds may repeat}
+
+\begin{proof}[Proof of the many-one assertion]
+Set $N=2m-1$.
+Any $m-1$ rows have total hitting measure at most $2(m-1)/N<1$, whatever the starts.
+We construct $m$ rows that cover strictly, then replace the last by the ordinary forbidden-tuple construction.
+Thus we know where the bit drops.
+
+In the coordinate $y=mBt$, a row of speed $B/q$ can put an interval of length $q$ anywhere modulo $mq$ at radius $1/(2m)$.
+Here $B$ will be the least common multiple of all denominators used.
+Reserve $[0,1)$ modulo $m$ for the last row of speed $b=B$.
+Write $y=mj+x$ with $0\le x<m$.
+A task $(q,z,a,T)$ asks us to tile
+\[
+ j\equiv z\pmod q,\qquad a\le x<a+qT\le m.
+\]
+Start at $(1,0,1,m-1)$.
+For $T=1$ take one row.
+If $T=dU+eV$, split the band into consecutive widths $qdU$ and $qeV$.
+For the first width split the class $z$ into its $d$ refinements modulo $qd$, each of task size $U$.
+For the second use $e$ refinements modulo $qe$ with size $V$.
+This conserves total task size and ends with $m-1$ rows besides the reserved one.
+
+Put $P_0=1$.
+For level $i$ take $2P_{i-1}$ primes in $[H_i,2H_i)$, with largest $P_i$.
+Start $H_i$ at $200P_{i-1}i\lceil\log_2(i+1)\rceil^2$ and double until enough primes occur.
+The pools are disjoint and their total reciprocal sum is less than $1/10$.
+By the prime number theorem, $\log P_i\sim i\log i$.
+Indeed the increments are at most $\log(i\log^2(i+1)+\log P_{i-1})+O(1)$,
+giving first $\log P_i=O(i\log(i+1))$ by induction and then increments $\log i+O(\log\log(i+2))$ by the lower bound on $H_i$.
+
+Take
+\[
+  m=m_h=1+1000\,4^h P_h\prod_{i=1}^h P_i .
+\]
+At level $i$ assign disjoint pairs $d,e$ of pool primes to all tasks with the same denominator $q$.
+Choose $dU\equiv T\bmod e$ with $|U-T/(2d)|\le e$ and put $V=(T-dU)/e$.
+Both child sizes lie between $T/(4P_i)$ and $2T/P_i$, since $T\ge4P_i^2$ by induction from the choice of $m$.
+Unique factorization identifies the parent denominator and the chosen prime.
+Thus each new denominator occurs at most $P_i$ times, justifying the supply of pairs.
+
+At the end $1000P_h\le T\le1000\,8^h P_h$.
+Split once more with $d+e=T$, $T/3\le d<T/2$ and $U=V=1$.
+Avoid every pool prime as a divisor of either number and all earlier final choices of either number at this $q$.
+For each prime $p$ at most $2(T/(6p)+1)$ candidates are forbidden.
+In all at most $T/30+6P_h$ of at least $T/6-1$ candidates are lost.
+The pool factors recover $q$, and the remaining factor identifies a single batch of identical speeds.
+Their multiplicity is at most $1000\,8^hP_h$.
+As $\log m\sim h^2\log h/2$, this bound has logarithm at most
+$(1+o(1))\sqrt{\log m\,\log\log m}$.
+
+Take the first sufficiently large $m_h>D^4$.
+Successive terms satisfy $m_{h+1}=m_h^{1+o(1)}$, so the construction costs polynomial time.
+All prime divisors of $B$ are at most $1000\,8^hP_h=m^{o(1)}$.
+Choose the $O(D)$ ordinary game primes between $m^{1/3}/2$ and $m^{1/3}$.
+The ordinary rows cost $o(m)$ and have $2R<N$.
+Dilate the $m-1$ nonreserved rows by $L$, add these game rows and pad as above.
+For a true game every choice of starts has a good prefix time and a successful lift.
+For a false game choose the tiled starts.
+The reserved row hits wherever the prefix clears, since $1/(2m)<1/N$.
+Its entire hitting interval is blocked by the losing tuples.
+The game rows and padding add no repeated speeds.
+\end{proof}
+
+\subsection{Why short periods cost repetitions}
+
+Could we make all the speeds of the tiling distinct while keeping the periods short?
+The coefficient one in the exponent is sharp for this construction.
+We give the estimate in a form that allows completely unrelated speeds on nearly half the rows.
+The proof uses the prime coordinates familiar from covering systems \cite{cshough} and the resampling argument of Moser and Tardos \cite{csmt}, including the estimate for events outside the resampled family \cite{cshss}.
+
+\begin{proposition}\label{prop:cs-period}
+Fix $c,\gamma\ge0$ with $c+\gamma<1$, $C>0$ and $0<\eta<1$.
+Let $s=\sqrt{\log n\log\log n}$.
+Take at most $Cn$ rows and write $v_i/L=a_i/q_i$ in lowest terms for a common positive integer $L$.
+Suppose that, apart from at most $(1-\eta)n/(2C)$ rows, we have
+\[
+  q_i\le n e^{\gamma s},\qquad \#\{i:q_i=q\}\le e^{cs}
+                         \quad\text{for every }q
+\]
+on the remaining list.
+For all sufficiently large $n$ and arbitrary starts a positive fraction of the circle clears $C/n$ strictly, uniformly in the speeds and starts.
+\end{proposition}
+
+Taking $L$ a common multiple, $q_i=L/v_i\le n$ and no exceptions gives the short-period assertion.
+The $m$ tiles above, with $n=m$, have these periods and cover at radius $1/(2m)$.
+For the original decision problem take $C=1$ and $n=k+1$.
+The proposition applies also when all starts are zero.
+
+\begin{proof}
+Write $t=(J+U)/L$ with $J$ uniform modulo $L$ and $U$ independent uniform in $[0,1)$.
+The prime-power coordinates of $J$ are independent.
+Put $x=\log n$, $\lambda=2C/n$, and choose $c+\gamma<c'<c''<1$.
+Among the nonexceptional rows discard $q_i<ne^{-2s}$ at total measure cost $o(1)$.
+
+Choose a fixed fine mesh $b_j=j\Delta$, $0\le j\le l$, ending above $2$.
+For a denominator $q$ let $\alpha_j$ be the contribution of primes in $(e^{b_{j-1}s},e^{b_js}]$ to $\log q$, with multiplicity, divided by $x$.
+Put $T_i(q)=\sum_{j>i}\alpha_j/(2b_j)$.
+Assign $q$ to a cutoff $b=b_i$ with some prime above $e^{bs}$ and $b+T_i(q)\ge c''$.
+A prime above the mesh allows the last cutoff.
+Otherwise $\Delta\sum_iT_i(q)=\tfrac12\sum_j\alpha_j\ge1/2-o(1)$.
+Failure at every cutoff bounds this sum by $(c'')^2/2+O(\Delta)$, a contradiction.
+
+In one group put $\tau=\max(0,c''-b)$.
+For each prime $p>e^{bs}$, summing over distinct $d\le ne^{\gamma s}$ with $p\mid d$ and $T_i(d)\ge\tau$ gives
+\[
+       \sum_d d^{-1}\le p^{-1}\exp\big(-(1-\zeta)\tau s+o(s)\big)
+\]
+for any fixed small $\zeta>0$.
+Indeed remove $p$ and weight the remaining reciprocal sum by $\exp((1-\zeta)sT_i(d/p))$.
+Removal costs $O(s^2/x)=o(s)$ in the exponent.
+The Euler product has logarithm $O(x^{(1-\zeta)/2}\log x)=o(s)$ since the prime weights are at most $x^{(1-\zeta)/2}$ and the exponent added to $p^{-1}$ is $o(1)$ uniformly.
+Choose $\zeta$ so $b+(1-\zeta)\tau\ge c'$.
+Even counting repetitions, the reciprocal sum is at most $e^{-(\gamma+\kappa)s}$ for some $\kappa>0$.
+This holds for full denominators and for their large-prime parts at any fixed small-prime part.
+
+Expose $U$ and the prime coordinates up to $e^{bs}$.
+Write $q_r=h_r d_r$ for the small and large parts, and $P_r$ for the conditional probability of a hit.
+For two rows, resampling the unexposed coordinates independently gives
+\[
+ \mathbb E(P_rP_v)\le\lambda^2+
+       \lambda\,\frac{\gcd(h_r,h_v)}{\max(q_r,q_v)}.
+\]
+Indeed only $U$ and the common residue modulo $\gcd(h_r,h_v)$ need be shared.
+On the larger denominator count equally spaced phases using coprimality, then integrate the other row.
+For each unexposed prime put $B_p=\sum_{r:p\mid d_r}P_r$ and let $n_p$ count its rows.
+We have $n_p\le n e^{-\kappa s}$.
+For $w_h=\sum_{r:h_r=h,\ p\mid d_r}d_r^{-1/2}$ the second term uses
+\[
+ \sum_{h,g}\frac{\gcd(h,g)}{\sqrt{hg}}w_hw_g
+ \le e^{O(\sqrt x)}\sum_h w_h^2
+ \le e^{O(\sqrt x)}n_p e^{-(\gamma+\kappa)s}.
+\]
+For the first inequality expand the gcd over common divisors, giving at most $\sum_d(\sum_m w_{dm}/\sqrt m)^2$.
+Use Cauchy--Schwarz with weights $f(m)/\sqrt m$ for the completely multiplicative $f$ given by $f(p)=\min(1,\sqrt x/(\sqrt p\log p))$.
+The Euler product for the sum of weights costs $e^{O(\sqrt x)}$ since $\sum_p1/(p\log p)<\infty$.
+The other factor on $w_h^2$ is $\sum_{m\mid h}1/(f(m)\sqrt m)$.
+Primes with $f(p)=1$ contribute $O(\sqrt x)$ to its logarithm, and the others contribute at most $(\log h)/\sqrt x$.
+The second inequality follows from the fixed-small-part reciprocal sum.
+Since $\sum_p n_p=O(nx)$, we obtain $\mathbb E\sum_p B_p^2\le e^{-(\kappa-o(1))s}$.
+
+Outside exposures of measure $o(1)$ every $B_p\le e^{-\kappa s/4}$.
+Resample the unexposed coordinates of any hit in this group until none remain.
+For an event of probability $P$ the total weight of witness trees rooted there is bounded by $P\prod_r(1+2P_r)$ over neighbouring rows.
+Indeed each tree contributes at most the product of its node probabilities by the independent resampling table, siblings have distinct labels, and induction bounds each row subtree by $2P_r$ since each row uses $O(x)$ primes.
+In particular the expected number of resamplings is finite.
+A test on at most $e^{\kappa s/8}$ coordinates which first becomes true during resampling needs a nonempty set of children.
+Subtracting the empty term bounds this probability by $o(1)P$.
+
+Suppose previously treated rows clear jointly with probability $\rho>0$ and each uses at most that many coordinates.
+On exposures of measure at least $\rho/4$ their conditional clearance probability is at least $\rho/2$, all loads satisfy the bound and the sum of old and new conditional hit probabilities is bounded by a constant $K=K(C,\rho)$, by Markov's inequality.
+Old clearance is lost with probability at most $o(1)K$.
+At termination joint clearance thus has probability at least $\rho/4$.
+Applying the tree bound to this joint event gives original conditional probability at least $(\rho/4)e^{-2K}$.
+Integrate and iterate over the fixed number of cutoffs.
+
+Finally let $A=\lceil x^4\rceil$.
+Among disjoint bands $(H,AH]$ with $H=A^j$, $j\ge1$ and $AH\le e^{\kappa s/8}$, one contains the prime support sizes of only $o(n)$ exceptional rows.
+Discard those temporarily.
+Start the iteration with all exceptional rows of support at most $H$, which clear with probability at least $\eta$ by measure.
+Let $G$ be joint clearance after adding the regular groups.
+For any remaining row choose its $\lceil3\log_2 n\rceil$ least used primes among its more than $AH$ primes.
+Only $O(nx/A)=o(n)$ rows defining $G$ touch these primes.
+Dropping them enlarges $G$ by measure $o(1)$ and frees a grid of at least $n^3$ phases.
+Consequently the hit probability conditional on $G$ is at most $(1+o(1))\lambda$.
+The union bound over the remaining exceptional rows leaves at least $(\eta-o(1))\Pr(G)$.
+All discarded rows together cost $o(1)$.
+\end{proof}

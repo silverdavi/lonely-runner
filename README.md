@@ -2,16 +2,29 @@
 
 <h1>The lonely runner conjecture holds for up to twenty runners: proofs, subproblems, barriers, and Lean 4 formalizations</h1>
 
-[![DOI v3.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
+[![Zenodo series](https://zenodo.org/badge/DOI/10.5281/zenodo.25305946.svg)](https://doi.org/10.5281/zenodo.25305946)
+[![v5.0.0 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25771794.svg)](https://doi.org/10.5281/zenodo.25771794)
 [![20-Runner Paper](https://img.shields.io/badge/20--runner%20paper-PDF%20(12%20pp)-0F766E)](./lrc20/lonely_runner_up_to_twenty_runners.pdf)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-15%20packages%20%C2%B7%200%20sorry-1D4ED8)](./lean_sota/)
 [![Finite Frontier](https://img.shields.io/badge/verified-k%20%E2%89%A4%2019%20(20%20runners)-6D28D9)](./lrc20/)
 [![DOI k<=18](https://zenodo.org/badge/DOI/10.5281/zenodo.24822931.svg)](https://doi.org/10.5281/zenodo.24822931)
 [![License: MIT](https://img.shields.io/badge/license-MIT-334155)](./LICENSE)
 
+[**Lonely runners at equality and with shifted starts (PDF, 29 pp)**](./paper/lonely-runners-v5/main.pdf)
+
 [**Doubling Chains & 5D Zonotopes (PDF, 10 pp)**](./paper/lonely-runner-doubling-chains-and-5d-zonotopes.pdf) · [**Shifted Covers > 1/88 (PDF, 7 pp)**](./paper/lonely-runner-shifted-beyond-1-88.pdf) · [**Unified Map Paper v4.0 (PDF, 14 pp)**](./paper/lonely-runner-unified-map-v4.pdf) · [**20-Runner Paper (PDF)**](./lrc20/lonely_runner_up_to_twenty_runners.pdf) · [**`lrc20/` Archive**](./lrc20/) · [**Panoramic Survey (PDF)**](./paper/lonely-runner-subproblems-barriers-sota.pdf) · [**Lean 4 Suite (`lean_sota/`)**](./lean_sota/) · [**`K = 18` Release (`k18-v1.0.0`)**](https://github.com/silverdavi/lonely-runner/releases/tag/k18-v1.0.0) · [**Zenodo (`K <= 17`)**](https://doi.org/10.5281/zenodo.24641893)
 
 </div>
+
+## Lonely runners at equality and with shifted starts
+
+The runners of speeds one and two clear a third of a lap twice per period, for a total time of zero. Give the faster runner a head start of a tenth of a lap. The observer gains time.
+
+[Read the paper](./paper/lonely-runners-v5/main.pdf) · [Source and proofs](./paper/lonely-runners-v5/) · [Verification record](./paper/lonely-runners-v5/repro/verification/) · [Release v5.0.0](https://github.com/silverdavi/lonely-runner/releases/tag/v5.0.0) · [Zenodo](https://doi.org/10.5281/zenodo.25771794)
+
+The 29 December 2026 paper gives sharp uniform fixed-core cutoffs of $1/4$ and $1/8$, a shifted excess coefficient above $1/87.93572$ and a ten-dimensional example with exact dilation $4/3$. In dimension five, unit containment holds through normalized volume 2,047. The decision result uses parity for distinct speeds and a many-one reduction for independent repeated speeds. The proposed $0.565/k$ estimate in Section 3 remains conditional.
+
+## Earlier releases
 
 > **New in `v4.2.0` (27 December 2026):** Adds the 10-page paper [*Linearly Many Doubling Chains in the Lonely Runner Problem and Dilation-4/3 Containment for Five-Dimensional Cosimple Zonotopes*](./paper/lonely-runner-doubling-chains-and-5d-zonotopes.pdf) ([LaTeX](./paper/lonely-runner-doubling-chains-and-5d-zonotopes.tex)) and two new zero-`sorry`, zero-`native_decide` Lean 4 packages:
 > - **[`lean_sota/DoublingChainsN13/`](./lean_sota/DoublingChainsN13/)** (7 modules, **100% Lean FULL**): strict clearance above $1/N$ for $\le \lfloor N/13\rfloor$ doubling chains (clear-time measure $> 1/625$ for integer speeds, elementary pigeonhole extension to arbitrary positive real speeds, and all 830 kernel-checked projection tests), plus audited $\le \lfloor N/100\rfloor$ $\{3, 3/2\}$-chain partition corollary ($> 7/10000$).
@@ -123,6 +136,19 @@ In addition to the literature cited in the manuscript, two earlier public Lean 4
 - **[`ElVec1o/lonely-runner-eight-and-nine-runners`](https://github.com/ElVec1o/lonely-runner-eight-and-nine-runners)** ([doi:10.5281/zenodo.24359604](https://doi.org/10.5281/zenodo.24359604)): independent Lean 4 kernel proofs for $8$ and $9$ runners ($k = 7, 8$).
 
 ## Citation
+
+For the v5.0.0 paper use [its version DOI](https://doi.org/10.5281/zenodo.25771794).
+
+```bibtex
+@misc{silver2026equality,
+  author       = {Silver, David H.},
+  title        = {Lonely runners at equality and with shifted starts},
+  year         = {2026},
+  version      = {5.0.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25771794}
+}
+```
 
 See [`CITATION.cff`](./CITATION.cff). If you cite the panoramic survey, barriers, or Lean 4 libraries, please cite:
 

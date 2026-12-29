@@ -1,0 +1,18 @@
+k=3 n=7 states=828999 leaves=4282
+k=3 checked=4282 axes=844 univariate=3438
+k=4 n=8 states=882589 leaves=2
+k=4 checked=2 axes=2 univariate=0
+d=5 M=45 distinct nonzero minors=6 dilation at most=30377/30375
+d=6 M=108 distinct nonzero minors=7 dilation at most=104977/104976
+d=10 M=540 distinct nonzero minors=11 dilation at most=4374001/4374000
+d=20 M=2880 distinct nonzero minors=21 dilation at most=248832001/248832000
+d=32 M=8064 distinct nonzero minors=33 dilation at most=3121348609/3121348608
+standard and ternary certificates valid, forced lift verified on 289 lists
+profiles 23 nodes 4289432 leaves 161 distinct 12 refutations {'mod2': 62, 'poly2': 71, 'quadratic1': 16, 'quadratic2': 12}
+profiles 12 nodes 8412654 leaves 156 distinct 11 refutations {'poly2': 156}
+profiles 23 nodes 80149962 leaves 276 distinct 26 refutations {'mod2': 69, 'poly2': 171, 'quadratic1': 20, 'quadratic2': 16}
+height 2 through n 12 profiles 282 nodes 17392119 survivors 0
+height 3 through n 11 profiles 922 nodes 55767314 survivors 0
+height 2 through n 12 profiles 282 nodes 17901995 survivors 0
+height 3 through n 10 profiles 647 nodes 84529063 survivors 0
+Reproduced six-row census

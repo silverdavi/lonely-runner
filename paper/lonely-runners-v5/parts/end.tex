@@ -1,0 +1,31 @@
+\section{Back to the two clocks}
+For speeds $1,2$, move the second clock forward by a small $h>0$.
+The faster runner gains $2h$ laps.
+The interval of good times is $[2/3-h,2/3]$.
+Set the clock $h$ behind instead and the interval is $[1/3,1/3+h]$.
+
+With more speeds, Proposition~\ref{ord:clocks} still lets us count isolated contacts by moving just two clocks.
+The obstacle is that one must know there is a contact to count.
+For example, the alternative in Theorem~\ref{ord:slope} distinguishes a sequence of small positive slopes from a uniform lower bound on those slopes.
+If there is no clear time, compactness gives a positive shortfall everywhere.
+The probability of clearance after a Gaussian perturbation is then exponentially small in $1/\sigma^2$.
+Counting contacts will not tell us how to rule out that shortfall.
+
+\subsection*{Proofs and computations}
+The manuscript, the proof files and the programs are available in the
+\href{https://github.com/silverdavi/lonely-runner/tree/v5.0.0/paper/lonely-runners-v5}{GitHub release}
+and the \href{https://doi.org/10.5281/zenodo.25305946}{Zenodo series} \cite{silverarchive}.
+Version~5.0.0 is archived at \href{https://doi.org/10.5281/zenodo.25771794}{doi:10.5281/zenodo.25771794}.
+The accompanying files contain the rational phase lists, the two evaluations of \eqref{eq:density}, the finite checks and the enumeration programs for dimension five.
+The Lean~4 sources give the fixed-core cutoffs, including the long exclusions in Section~\ref{sec:cs-spectra}, and the proofs of Theorems~\ref{thm:geo-ten} and~\ref{thm:geo-bounded}.
+The higher-column and planar searches in dimension five use separate programs.
+The estimates identified as conditional in Section~\ref{ord:holes} need their stated mathematical inputs even when a numerical check succeeds.
+
+\subsection*{Acknowledgements and declarations}
+The planar example is due to Blanco, Criado and Santos.
+The containment formalization builds on the work of Cinna Davis and OpenAI Codex \cite{geoDavisLean}, whose license accompanies the sources.
+Bonfioli's public ledger \cite{ledger} records independent checks of the earlier shifted calculations.
+OpenAI Codex assisted with the mathematical arguments, software, literature checks and writing of this manuscript.
+
+The author received no funding for this work.
+The author declares no competing interests.

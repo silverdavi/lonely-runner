@@ -1,0 +1,12 @@
+rules 78 interval checks 19308 additional 4354
+n 474 helpers 0 saved 0 ordinary 6 total 6 radius 1/481
+n 10000 helpers 2 saved 12 ordinary 101 total 113 radius 1/10114
+n 100000 helpers 27 saved 112 ordinary 1025 total 1137 radius 1/101138
+n 1000000 helpers 280 saved 1061 ordinary 10311 total 11372 radius 1/1011373
+n 1646316 helpers 449 saved 1634 ordinary 17074 total 18708 radius 1/1665025
+n 1787820 helpers 500 saved 1937 ordinary 18385 total 20322 radius 1/1808143
+n 2703429 helpers 752 saved 2925 ordinary 27806 total 30731 radius 1/2734161
+n 10000000 helpers 2817 saved 11066 ordinary 102646 total 113712 radius 1/10113713
+n 100000000 helpers 28192 saved 110680 ordinary 1026527 total 1137207 radius 1/101137208
+n 500000000 helpers 140931 saved 552434 ordinary 5133562 total 5685996 radius 1/505685997
+PASS

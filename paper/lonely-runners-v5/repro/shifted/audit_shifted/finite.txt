@@ -1,0 +1,9 @@
+n 474 helpers 0 saved 0 ordinary 6 total 6 radius 1/481
+n 10000 helpers 2 saved 12 ordinary 101 total 113 radius 1/10114
+n 100000 helpers 26 saved 89 ordinary 1047 total 1136 radius 1/101137
+n 1000000 helpers 277 saved 989 ordinary 10380 total 11369 radius 1/1011370
+n 1787820 helpers 494 saved 1792 ordinary 18524 total 20316 radius 1/1808137
+n 10000000 helpers 2794 saved 10420 ordinary 103269 total 113689 radius 1/10113690
+n 100000000 helpers 27957 saved 104478 ordinary 1032489 total 1136967 radius 1/101136968
+n 500000000 helpers 139759 saved 522299 ordinary 5162512 total 5684811 radius 1/505684812
+PASS

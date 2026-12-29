@@ -1,0 +1,285 @@
+\begin{thebibliography}{10}
+
+\bibitem{ordalvarez}
+Alejandro Alvarez.
+\newblock Tight {Lonely Runner} sets near the consecutive speeds.
+\newblock Version~2, {Lean} formalization, revision \texttt{b77cb0f}, 2026.
+\newblock URL:
+  \url{https://github.com/Gusanidas/lonely-runner-classification/tree/b77cb0f06523976f3d42c71545c3163dce3c2b1d}.
+
+\bibitem{ordbeck}
+Matthias Beck and Samuel Everett.
+\newblock Lonely runner relations.
+\newblock Preprint, arXiv:2609.06259v3, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2609.06259v3}.
+
+\bibitem{bienia}
+W.~Bienia, L.~Goddyn, P.~Gvozdjak, A.~Seb{\H{o}}, and M.~Tarsi.
+\newblock Flows, view obstructions, and the lonely runner.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 72:1--9, 1998.
+
+\bibitem{bcs}
+M{\'o}nica Blanco, Francisco Criado, and Francisco Santos.
+\newblock Coloopless zonotopes and counterexamples to the shifted {Lonely
+  Runner Conjecture}.
+\newblock arXiv:2603.24784v4, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2603.24784v4}.
+
+\bibitem{csradius}
+Vico Bonfioli.
+\newblock Approximating the covering radius of lonely-runner zonotopes is
+  {$\Pi_2$}-hard in the weak sense.
+\newblock Zenodo, version 1.0.0, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25553524}
+  {\path{doi:10.5281/zenodo.25553524}}.
+
+\bibitem{csdecide}
+Vico Bonfioli.
+\newblock Deciding loneliness is {NP}-complete: papers, {Lean} 4 sources and
+  exact checks.
+\newblock Zenodo, version 1.2.1, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25549988}
+  {\path{doi:10.5281/zenodo.25549988}}.
+
+\bibitem{ledger}
+Vico Bonfioli.
+\newblock Lonely runner status ledger.
+\newblock Entries {SHIFT-003}, {SHIFT-005} and {SHIFT-006}, December 29, 2026.
+\newblock URL:
+  \url{https://github.com/ElVec1o/lonely-runner-status-ledger/blob/cade06e6e9d03fa8fe0dd3d8568a68c61c0cdd8d/ledger.tsv}.
+
+\bibitem{bonfioli}
+Vico Bonfioli.
+\newblock {NP}-hardness of the shifted lonely runner problem at the threshold
+  {$1/(n+1)$} of the conjecture.
+\newblock Zenodo, version 1.3.0, 2026.
+\newblock URL: \url{https://doi.org/10.5281/zenodo.25694142}.
+
+\bibitem{cstight}
+Vico Bonfioli.
+\newblock Tight sets and one added speed in the lonely runner problem, with
+  {Lean}-certified spectrum values.
+\newblock Zenodo, version 1.0.2, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25723084}
+  {\path{doi:10.5281/zenodo.25723084}}.
+
+\bibitem{csthree}
+Jana Cslovjecsek, Romanos~Diogenes Malikiosis, M{\'a}rton Nasz{\'o}di, and
+  Matthias Schymura.
+\newblock Computing the covering radius of a polytope with an application to
+  lonely runners.
+\newblock arXiv:2009.12080, 2020.
+\newblock URL: \url{https://arxiv.org/abs/2009.12080}.
+
+\bibitem{cusick}
+Thomas~W. Cusick.
+\newblock View-obstruction problems.
+\newblock {\em Aequationes Mathematicae}, 9:165--170, 1973.
+
+\bibitem{geoDavis}
+Cinna Davis.
+\newblock Cosimple zonotopes need not contain a strong lonely runner zonotope,
+  2026.
+\newblock URL:
+  \url{https://itsdavis.com/solved-conjectures/results/cosimple-zonotope-containment/proof/}.
+
+\bibitem{geoDavisLean}
+Cinna Davis and {OpenAI Codex}.
+\newblock Cosimple zonotope containment.
+\newblock Lean~4 formalization, revision \texttt{018a0c0}, 2026.
+\newblock URL:
+  \url{https://github.com/1337isnot1337/solved-conjectures/blob/018a0c0abe4f9dc2893a243a117bd18b4736949a/lean/Conjectures/CosimpleZonotopeContainment.lean}.
+
+\bibitem{orddubats}
+Daniel Dubats.
+\newblock Lonely runner \& additive combinatorics, {Lean} 4 formalizations.
+\newblock Zenodo software archive, \texttt{gain55}, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25406094}
+  {\path{doi:10.5281/zenodo.25406094}}.
+
+\bibitem{orddn}
+Bogdan Dumitru and Mihai Nacu.
+\newblock The lonely runner conjecture for speeds slightly above twice the
+  number of runners.
+\newblock Preprint, arXiv:2612.35780, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2612.35780}.
+
+\bibitem{fang}
+Chengyi Fang.
+\newblock Compatible local replacements for shifted lonely runners.
+\newblock Hexagon 2611.01188v1, 2026.
+\newblock URL: \url{https://hexagonmath.org/2611.01188v1}.
+
+\bibitem{csgiri}
+Vikram Giri and Noah Kravitz.
+\newblock The structure of {Lonely Runner} spectra.
+\newblock arXiv:2304.01462, 2023.
+\newblock URL: \url{https://arxiv.org/abs/2304.01462}.
+
+\bibitem{ordgw}
+Luis Goddyn and Erick~B. Wong.
+\newblock Tight instances of the lonely runner.
+\newblock {\em Integers}, 6:A38, 2006.
+\newblock \href {https://doi.org/10.5281/zenodo.8275490}
+  {\path{doi:10.5281/zenodo.8275490}}.
+
+\bibitem{cshss}
+Bernhard Haeupler, Barna Saha, and Aravind Srinivasan.
+\newblock New constructive aspects of the {Lov{\'a}sz Local Lemma}.
+\newblock arXiv:1001.1231, 2010.
+\newblock URL: \url{https://arxiv.org/abs/1001.1231}.
+
+\bibitem{geoHM}
+Matthias Henze and Romanos-Diogenes Malikiosis.
+\newblock On the covering radius of lattice zonotopes and its relation to
+  view-obstructions and the lonely runner conjecture.
+\newblock {\em Aequationes Mathematicae}, 91(2):331--352, 2017.
+\newblock \href {https://doi.org/10.1007/s00010-016-0458-3}
+  {\path{doi:10.1007/s00010-016-0458-3}}.
+
+\bibitem{cshough}
+Bob Hough.
+\newblock Solution of the minimum modulus problem for covering systems.
+\newblock arXiv:1307.0874, 2013.
+\newblock URL: \url{https://arxiv.org/abs/1307.0874}.
+
+\bibitem{ordhu}
+Xiyu Hu and Yifan Jing.
+\newblock Near optimal gap in the {Lonely Runner Conjecture}.
+\newblock Preprint, arXiv:2610.23790, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2610.23790}.
+
+\bibitem{csjain}
+Vanshika Jain and Noah Kravitz.
+\newblock Relative {Lonely Runner} spectra.
+\newblock arXiv:2411.12684, 2024.
+\newblock URL: \url{https://arxiv.org/abs/2411.12684}.
+
+\bibitem{geoMahler}
+Kurt Mahler.
+\newblock Ein {Minimalproblem} f{\"u}r konvexe {Polygone}.
+\newblock {\em Mathematica (Zutphen)}, 7:118--127, 1938.
+
+\bibitem{geoMSS}
+Romanos~Diogenes Malikiosis, Francisco Santos, and Matthias Schymura.
+\newblock Linearly-exponential checking is enough for the {Lonely Runner
+  Conjecture} and some of its variants.
+\newblock {\em Forum of Mathematics, Sigma}, 13:e164, 1--32, 2025.
+\newblock \href {https://doi.org/10.1017/fms.2025.10107}
+  {\path{doi:10.1017/fms.2025.10107}}.
+
+\bibitem{csmt}
+Robin~A. Moser and G{\'a}bor Tardos.
+\newblock A constructive proof of the general {Lov{\'a}sz Local Lemma}.
+\newblock arXiv:0903.0544, 2009.
+\newblock URL: \url{https://arxiv.org/abs/0903.0544}.
+
+\bibitem{ordrank}
+Jaan Olev.
+\newblock Quantitative relation-rank growth, {Gaussian} localization, and
+  independent-clock coupling for the {Lonely Runner Conjecture}.
+\newblock Zenodo preprint, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25719434}
+  {\path{doi:10.5281/zenodo.25719434}}.
+
+\bibitem{ordthermal}
+Jaan Olev.
+\newblock Thermal signatures, modular resonances and relation-lattice zeta
+  functions for the {Lonely Runner Conjecture}.
+\newblock Zenodo preprint, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25722228}
+  {\path{doi:10.5281/zenodo.25722228}}.
+
+\bibitem{ordpeng}
+Fei Peng.
+\newblock Reflections and lonely runners.
+\newblock Preprint, arXiv:2612.20846v2, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2612.20846v2}.
+
+\bibitem{survey}
+Guillem Perarnau and Oriol Serra.
+\newblock The {Lonely Runner Conjecture} turns 60.
+\newblock arXiv:2409.20160, 2024.
+\newblock URL: \url{https://arxiv.org/abs/2409.20160}.
+
+\bibitem{polia}
+Daria Poliakova.
+\newblock More (shifted) runners, less loneliness.
+\newblock arXiv:2609.23952, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2609.23952}.
+
+\bibitem{ordren}
+Jiaxuan Ren.
+\newblock A reduced-height bound for near covers by lonely runner arcs.
+\newblock Research Note~II, revision \texttt{0e34d99}, 2026.
+\newblock URL:
+  \url{https://github.com/Jiaxuanren030125/lonely-runner-quantitative-bounds/blob/0e34d99328ac8817110d9908bbf4719c2a334401/supplements/height/height.tex}.
+
+\bibitem{silverchains}
+David~H. Silver.
+\newblock Linearly many doubling chains and dimension-five cosimple zonotopes.
+\newblock Version 4.2.0, 2026.
+\newblock URL:
+  \url{https://github.com/silverdavi/lonely-runner/releases/tag/v4.2.0}.
+
+\bibitem{silverthree}
+David~H. Silver.
+\newblock The lonely runner conjecture holds for up to twenty runners.
+\newblock Version 3.0.0, 2026.
+\newblock URL:
+  \url{https://github.com/silverdavi/lonely-runner/releases/tag/v3.0.0}.
+
+\bibitem{silverarchive}
+David~H. Silver.
+\newblock The lonely runner conjecture: manuscripts, proofs and verification
+  programs.
+\newblock Zenodo, series archive, 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25305946}
+  {\path{doi:10.5281/zenodo.25305946}}.
+
+\bibitem{silverfour}
+David~H. Silver.
+\newblock A map of the lonely runner conjecture.
+\newblock Version 4.0.0, 2026.
+\newblock URL:
+  \url{https://github.com/silverdavi/lonely-runner/releases/tag/v4.0.0}.
+
+\bibitem{silvercover}
+David~H. Silver.
+\newblock Shifted lonely runner covers beyond {$1/88$}.
+\newblock Version 4.1.0, 2026.
+\newblock URL:
+  \url{https://github.com/silverdavi/lonely-runner/releases/tag/v4.1.0}.
+
+\bibitem{su}
+{S.U.}
+\newblock Saving one runner per 95 and the limits of two 473-runner layouts.
+\newblock Research note, English edition, December 18, 2026.
+\newblock URL:
+  \url{https://github.com/SU-sakana/inazuma-474-en/blob/7c757bb59dbd74e01d5b4b208f45e304d00458b3/research-notes.md}.
+
+\bibitem{cstrak}
+Tanupat Trakulthongchai.
+\newblock Arithmetic structure of {Lonely Runner} spectra.
+\newblock arXiv:2611.38398, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2611.38398}.
+
+\bibitem{ordwang}
+Taixiang Wang.
+\newblock Ten arbitrary replacements in the lonely runner problem.
+\newblock Manuscript and finite verification, revision \texttt{6d5b539}, 2026.
+\newblock URL:
+  \url{https://github.com/fireicecup/lonely-runner-replacements/blob/6d5b5392f916b3b66b2358aa7e5a9c237c4e1f19/PROOF.md}.
+
+\bibitem{wills}
+J{\"o}rg~M. Wills.
+\newblock Zur simultanen homogenen diophantischen {Approximation}. {I}.
+\newblock {\em Monatshefte f{\"u}r Mathematik}, 72:254--263, 1968.
+
+\bibitem{ordyi}
+Hyunjun Yi, Karam Gill, Rayoon Kim, and Bryan Bu.
+\newblock Barely lonely runners: four to seven speeds and short odd relations.
+\newblock Preprint, arXiv:2610.40694v3, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2610.40694v3}.
+
+\end{thebibliography}

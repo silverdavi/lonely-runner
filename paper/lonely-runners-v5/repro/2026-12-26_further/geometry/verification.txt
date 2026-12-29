@@ -1,0 +1,18 @@
+profiles 11 nodes 57874252 leaves 169 distinct 14 refutations {'mod2': 62, 'poly2': 79, 'quadratic1': 16, 'quadratic2': 12}
+checked 12994 profiles, 9872365 states, zero survivors
+checked 8992 profiles, 64127644 states, zero survivors
+500000 2748
+1000000 8656
+k=3 n=7 states=1498780 leaves=13942
+k=3 checked=13942 axes=892 univariate=12058
+Counter({'univariate': 12058, 'bivariate': 992, 'axes': 892})
+500000 2
+k=4 n=8 states=882589 leaves=2
+k=4 checked=2 axes=2 univariate=0
+Counter({'axes': 2})
+Reproduced all 37,991,251 input profiles and 8,992 additional targets.
+Matched the completed exterior run against planar6.txt.
+Matched the completed base slope run after discarding times.
+checked 12994 profiles, 9872365 states, zero survivors
+checked 8992 profiles, 64127644 states, zero survivors
+Matched all three completed extra slope shards after discarding times and sorting.

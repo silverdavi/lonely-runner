@@ -1,0 +1,24 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.47cm,font=\small]
+\foreach \x in {0,1,2,3}{
+ \draw[grayline] (\x,-3.45)--(\x,2.55);
+ \node[above] at (\x,2.55) {$\x$};}
+\foreach \y in {-3,...,2}{
+ \draw[grayline] (-.4,\y)--(3.35,\y);
+ \node[left] at (-.45,\y) {$\y$};}
+\foreach \i/\x/\y/\c in {1/0/2/muted,2/1/-3/accent,3/1/-2/accent,4/1/1/accent,5/1/2/accent,6/2/-3/indigo,7/2/-2/indigo,8/2/-1/indigo,9/2/0/indigo,10/2/1/indigo,11/3/-2/muted,12/3/-1/muted}{
+ \fill[\c] (\x,\y) circle (2.6pt);
+ \node[anchor=west,text=\c,fill=white,inner sep=1pt] at (\x+.09,\y) {\scriptsize $\i$};}
+\node[align=left,anchor=west,inner sep=0pt] at (4.35,.03) {
+$\begin{array}{c@{\qquad}l}
+ x_i\bmod 3 & \text{Contribution to }3w\\[4pt]
+ \color{accent} 1 & \color{accent}u_2+u_3+u_4+u_5\\[3pt]
+ \color{indigo}-1 & \color{indigo}-u_6-u_7-u_8-u_9-u_{10}\\[3pt]
+ 0 & 0
+\end{array}$};
+\end{tikzpicture}
+\caption{One point from each opposite pair in the diagram of Blanco, Criado and Santos \cite[Figure~3]{bcs}, redrawn with the indices of \eqref{eq:geo-ten}.
+Reading the first coordinates modulo three produces a lattice segment at one third the cost.}
+\label{fig:geo-ten}
+\end{figure}

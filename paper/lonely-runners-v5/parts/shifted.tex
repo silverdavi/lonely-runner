@@ -1,0 +1,196 @@
+\section{Getting two jobs out of one runner}\label{sec:shifted}
+In the example at the beginning we helped the observer.
+With five moving runners one can already do the opposite.
+Blanco, Criado and Santos \cite{bcs} give starts and speeds for which even the best time falls short of a sixth of a lap.
+
+Count only the moving runners, and put
+\[
+ \Gamma(n)=\inf_{V,s}\ML(V;s),\qquad E(n)=\Gamma(n)^{-1}-(n+1),
+\]
+where $V$ has $n$ distinct positive integral speeds.
+A cover at radius $1/(n+h+1)$ means that at each time some runner is within that distance of the observer, endpoints included.
+It proves $E(n)\ge h$.
+One can think of $h$ as the number of runners we were able to send home.
+
+Poliakova \cite{polia} proved $E(n)\ge\lfloor n/287\rfloor$ by replacing small groups of runners.
+Fang \cite{fang} combined compatible replacements to obtain the asymptotic coefficient $577511/69406489$.
+S.U. \cite{su} obtained $498607/46541393$ and gave a particularly economical example, $474$ runners at radius $1/481$.
+Bonfioli \cite[Remark~23]{bonfioli} discusses extensions of two local rules.
+The construction with $68$ rules in \cite{silvercover} gives a coefficient greater than $1/87.95392$.
+Here are the gains from ten more.
+
+\begin{theorem}\label{thm:shift}
+With distinct positive integral speeds,
+\[
+ \liminf_{n\to\infty}\frac{E(n)}n>\frac1{\ShiftDenom}.
+\]
+We also have $E(n)\ge\lfloor n/88\rfloor$ for every $n\ge\SeedStart$.
+The other three floor bounds in Table~\ref{tab:floors} hold from the indicated counts.
+\end{theorem}
+
+\subsection{The first speed to come close}
+Start with $2,4,\ldots,2M$ at the origin and put $\delta=1/(M+1)$.
+Two of $0,2t,\ldots,2Mt$ are within $\delta$ of one another.
+Choose the \emph{least} positive even speed $w\le 2M$ with $\|wt\|\le\delta$.
+Write $wt=j+\delta z$, $|z|\le1$.
+If $4\mid w$, then $j$ is odd, since otherwise $w/2$ would do.
+
+A replacement specifies a threshold $T$, a set $B$ of multiples of four at most $2T$ to remove and a set $I$ of speeds to install.
+Every even speed in $I$ belongs to $B$.
+The saving is $g=|B|-|I|$.
+For $(c,210)=1$ and $cT\le M$ remove $cB$ and install each $cv$, $v\in I$, with start $(a_v+b_v\delta)/4$.
+If the chosen speed was $cq$, then
+\[
+ cvt+\frac{a_v+b_v\delta}4
+ =\frac{mj+a_v}4+\delta\frac{mz+b_v}4,\qquad m=\frac{4v}q.
+\]
+Thus when $m$ is integral and $mj+a_v\equiv0\pmod4$, this installation takes care of
+\begin{equation}\label{eq:interval}
+ [-1,1]\cap\left[\frac{-4-b_v}{m},\frac{4-b_v}{m}\right].
+\end{equation}
+For each $q\in B$ and $j=1,3$ modulo four, sort these intervals by left endpoint and advance the right endpoint as long as they touch.
+Reaching $1$ from $-1$ proves the replacement.
+All $\PhaseChecks$ tests succeed, including $\NewChecks$ for the ten new rules.
+The earlier computations checked in \cite[entry SHIFT-006]{ledger} concern the first $68$ rules.
+
+Call the factor left after stripping $2,3,5,7$ from a speed its \emph{label}.
+If a rule uses labels $H$, the scaled rule uses $cH$.
+Disjoint label sets suffice to keep all speeds distinct.
+A runner charged to one label can cover an interval left open on another.
+
+At budget $2610$ a missing runner leaves a gap up to $-3/5$ at $q=756,\ j=3$.
+The speeds $4347$ and $5481$ have labels $23$ and $29$.
+Take $(a,b)=(3,19),(1,17)$, respectively.
+Then $m=23,29$ in \eqref{eq:interval}.
+Neither interval will do alone.
+Together they cover a little more than we need.
+At $q=972,\ j=1$ a third label, $11$, supplies $2673$ with $(a,b)=(1,7)$ and covers $[-1,-3/11]$.
+\input{figures/intervals}
+
+How much freedom do we have to move a runner already employed elsewhere?
+Writing $b_v=-B_v$, the obligation to cover $[l,r]$ imposes precisely
+\[
+ mr-4\le B_v\le ml+4
+\]
+under the congruence above.
+Intersect these ranges for the old obligations and move to the end of the remaining interval that reaches furthest into the new gap.
+This also explains a less obvious choice of starting point.
+At $q=300,\ j=3$, the speeds $1275$ and $2175$ with $(a,b)=(1,13),(1,193/17)$ give intervals meeting \emph{exactly} at $-9/17$.
+Rounding the second phase in the wrong direction would lose that contact.
+
+\subsection{Paying for the other labels}
+We recall the accounting from \cite[Sections~2--4]{silvercover}.
+On one label let $F(x)$ be the saving with the old single-label rules at budget $x$.
+Each such rule occupies $\ell$ consecutive powers of seven, needs budget $t$ and saves $u$.
+Starting at the lowest power gives the recursion
+\[
+ F(x)=\max\bigl(\{0,F(\lfloor x/7\rfloor)\}
+        \cup\{u+F(\lfloor x/7^\ell\rfloor):t\le x\}\bigr)
+ \quad (x\ge1),\qquad F(0)=0.
+\]
+Here one may skip the lowest power.
+The triples are the threshold, saving and span of each of the old patterns.
+It suffices to take the jumps used in \cite{silvercover}, since discarding a further saving is always allowed.
+
+Let $P$ consist of the $28$ auxiliary primes of the construction.
+Write $c=bm$, where $m$ has its prime factors in $P$ and $b$ is prime to $210\prod_{p\in P}p$.
+At $X=M/b$, a rule with $mT\le X$ occupies $mH$ within this group and has additional value
+\[
+ g-\sum_{h\in H} F\bigl(\lfloor X/(mh)\rfloor\bigr).
+\]
+The subtracted sum pays for all the single-label savings displaced by this choice.
+Two different $b$'s cannot interfere.
+Write $D_i(X)$ for the maximum sum of these values over disjoint choices from the first $i$ rules, allowing the empty choice.
+Delete the nonpositive values and pick any remaining set.
+Either omit it or take its value and omit every intersecting set.
+The larger answer gives the maximum by induction.
+
+The least threshold is $624$.
+Put $Y=624(10^6+1)$.
+Below $Y$ every eligible $m$ is at most $10^6$.
+Above and at $Y$ retain the old schedule.
+If $A_0$ is the saving per initial runner from the million-scale calculation of \cite{silvercover}, the new saving per initial runner tends to
+\begin{equation}\label{eq:density}
+ A=A_0+\frac8{35}\prod_{p\in P}(1-1/p)
+       \int_0^Y\bigl(D_{78}(X)-D_{68}(X)\bigr)\frac{dX}{X^2}.
+\end{equation}
+Indeed a jump $d$ at $x$ counts $d$ times the admissible $b\le M/x$.
+Their density is the prefactor in \eqref{eq:density}.
+Sum $d/x$ over the finitely many jumps, including the return to zero at $Y$.
+The two evaluations, by intervals and by a sweep through changes of the sets, give the same rational $A$ and
+\[
+ 87.93571<1/A-1<\ShiftDenom.
+\]
+For $0<s<A/(1-A)$ take $h=\lfloor sn\rfloor$ and $M=n+h$.
+Since $h/M\le s/(1+s)<A$, we can save at least $h$ runners for all sufficiently large $n$.
+Add unused speeds if necessary.
+This proves the asymptotic assertion of Theorem~\ref{thm:shift}.
+
+There is little to gain by doing the same computation longer.
+Write $\theta=\prod_{p\in P}(1-1/p)$ and let $I_1$ be the integral over all $X$ of the best extra saving at $m=1$ against $dX/X^2$.
+For a single $m$ it is $I_1/m$ by substitution.
+Ignoring conflicts for $m>130000$ therefore adds at most
+\[
+ \frac8{35}\left(1-\theta\sum_{\substack{m\le130000\\p\mid m\Rightarrow p\in P}}\frac1m\right)I_1
+\]
+to the density optimized over the retained scales, using the Euler product for $1/\theta$.
+Even this upper estimate gives reciprocal excess greater than $\MenuLimit$.
+Reaching $1/87$ would require changing the rules, the single-label schedule or the insistence on reserving whole labels.
+
+\subsection{Where do the floor bounds start?}
+A limiting density gives no starting point.
+Here is how to certify one without solving a new packing problem for every $n$.
+
+\begin{table}[ht]
+\centering
+\caption{For every $n$ from the last column onwards the saving is at least $\lfloor n/d\rfloor$.
+The direct count is needed only for $\lfloor n/d\rfloor<H$.}
+\label{tab:floors}
+\input{tables/floors}
+\end{table}
+
+First optimize over the nine primes $11,13,17,19,23,29,31,41,43$ and $m\le350000$, leaving the thirteen lower-priority rules of \cite{silvercover} until last.
+For each of these last rules split its range at every possible collision with a higher-priority placement.
+A collision between labels $ch$ and $c'h'$ requires $h'/\gcd(h,h')\mid c$ and $c'=ch/h'$.
+On each resulting range $x\le M/c<y$ this gives a fixed list of forbidden divisors.
+Subtract the multiples of each of them among the admissible $c$.
+For $d=87.97$ use one refinement.
+Choose the least forbidden divisor $e_0$ when the list is nonempty and add back multiples of $\lcm(e_0,e)$ for every other divisor $e$.
+At a multiple of $e_0$ the resulting contribution is exactly zero.
+Elsewhere it is the old union bound.
+
+Inclusion and exclusion on the nine primes now give, with the first $341$ single-label jumps, a lower bound
+\[
+ \sum_v d_v C(M/v),\qquad C(u)=\#\{1\le c\le u:(c,210)=1\}.
+\]
+For the small $v$ use $|C(u)-8u/35|\le53/35$, checked over a period.
+Cut at $30{,}000{,}000$ for the first three rows of Table~\ref{tab:floors} and $340{,}295{,}120$ for the fourth.
+In the tail, pair negative units with available earlier positive units.
+Each pair contributes at least zero by monotonicity.
+Unpaired negative units cost at most $M/v$ each.
+The resulting bound $aM-e$ suffices when $h=\lfloor n/d\rfloor$ satisfies
+\[
+ h\ge H=\left\lceil\frac{e}{(d+1)a-1}\right\rceil,\qquad M=n+h.
+\]
+
+Below $H$, start each untested block at $n=\lceil dh\rceil$.
+A saving of $k\ge h$ there suffices through the block with target $k$.
+Keep every replacement, add the new even seeds and change $\delta$ in the starts.
+Every old even installation was already among the old seeds, and \eqref{eq:interval} is unchanged.
+This justifies skipping blocks even when the signed lower bound decreases.
+Use the full $78$ rules below the last gap in this count, evaluating the jumps with exact counts of admissible $b$.
+Testing the individual integers in the last unresolved block gives Table~\ref{tab:floors} and finishes the proof.
+
+\begin{table}[ht]
+\centering
+\caption{Direct checks at the same sizes as in \cite{silvercover}.
+A saving $h$ gives a cover of radius $1/(n+h+1)$.
+The gains compare constructions, with no assertion of optimality.}
+\label{tab:finite}
+\input{tables/finite}
+\end{table}
+
+There is a shorter check for any one line of Table~\ref{tab:finite}.
+At $M=n+h$ list the chosen placements, reject any repeated label, sum the savings and add $F(\lfloor M/c\rfloor)$ on untouched labels.
+At $500$ million speeds the gain is $1{,}185$ runners.
+The first line ties S.U.'s example.

@@ -1,0 +1,30 @@
+v4.0.0 77ba9c82f88daa93e3e0cbf6e91252538e9fa035
+14 identical FixedCore files
+'FixedCore.GlobalAudit.finite_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked isolated high-side dependency.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FixedCore.Third.Family.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Third.Family.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+All next-round project axiom checks passed.
+'FixedCore.Exposure.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Exposure.bounded_rosters' depends on axioms: [propext, Classical.choice, Quot.sound]
+770 project declarations with project edges, 4627 edges
+Shortest project paths. FixedCore. omitted.
+
+ Third.Family.cutoff 792 project names including root
+Third.Family.cutoff -> Third.Family.cutoff_of_exclude -> Third.eighth -> Window.low_iff
+Third.Family.cutoff -> Third.Family.cutoff_of_exclude -> Third.eighth -> Window.low_iff -> Window.fixed_witness -> Window.obstruction -> Window.rescue
+Third.Family.cutoff -> Third.Family.exclude_profiles -> Third.Family.uniform_catalogue -> Third.catalogue -> Third.finite_caps
+No project path to Exposure.cap
+
+ Third.Family.sharp 739 project names including root
+Third.Family.sharp -> Third.Family.exclude_profiles -> Third.Family.uniform_catalogue -> Third.catalogue -> Third.finite_caps
+Third.Family.sharp -> Third.Family.sharp_of_exclude -> Third.Family.screened_or_profile -> Third.Family.profile_of_rivals -> Third.profiles -> Third.saturated_returns
+Third.Family.sharp -> Third.Family.sharp_of_exclude -> Third.Family.screened_or_profile -> Third.Family.profile_of_rivals -> Third.profiles -> Third.saturated_returns -> separation
+No project path to Window.low_iff, Third.eighth, Window.obstruction, Window.rescue, Exposure.cap
+
+ Exposure.bounded_rosters 91 project names including root
+Exposure.bounded_rosters -> Exposure.cap -> Exposure.blocked_cap -> Window.obstruction -> Window.rescue
+Exposure.bounded_rosters -> Exposure.cap -> Exposure.reduce -> separation
+No project path to Third.finite_caps, Window.low_iff, Third.eighth
+Checked

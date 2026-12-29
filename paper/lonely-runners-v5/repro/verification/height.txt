@@ -1,0 +1,2 @@
+total 472658 990330250 442631252 0
+Every height profile and all per-sum counter digests reproduced.

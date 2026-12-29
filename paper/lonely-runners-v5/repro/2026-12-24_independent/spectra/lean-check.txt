@@ -1,0 +1,32 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Base
+Checking Peak
+Checking G1
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wave
+'FixedCore.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Derived
+'FixedCore.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fibre
+'FixedCore.fibre_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.fibre_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'FixedCore.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Main
+'FixedCore.G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Point
+Checking Limit
+'FixedCore.Example.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finite
+'FixedCore.Example.checked' does not depend on any axioms
+Checking Bands
+'FixedCore.Example.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Example.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counterexample
+'FixedCore.Example.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Example.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Last
+'FixedCore.last_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 14 modules passed.
